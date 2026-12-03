@@ -1,7 +1,7 @@
 {
   "consult": [
     {
-      "price": "$30",
+      "price": "",
       "name": "In-clinic consultation",
       "promo_on": false,
       "promo_price": "",
@@ -624,7 +624,7 @@
       ],
       "show": true,
       "duration_note": "3 sessions",
-      "minutes": null,
+      "minutes": "",
       "first_available_link": ""
     },
     {
@@ -730,7 +730,7 @@
       ],
       "show": true,
       "duration_note": "",
-      "minutes": null,
+      "minutes": "",
       "first_available_link": ""
     },
     {
@@ -1325,7 +1325,7 @@
       ],
       "show": true,
       "duration_note": "",
-      "minutes": null,
+      "minutes": "",
       "first_available_link": ""
     },
     {
@@ -1342,7 +1342,7 @@
       ],
       "show": true,
       "duration_note": "",
-      "minutes": null,
+      "minutes": "",
       "first_available_link": ""
     }
   ],
