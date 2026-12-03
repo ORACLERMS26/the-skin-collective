@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Clinic dashboard · The Skin Collective</title>
+<link rel="icon" href="/img/badge.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+:root{--bg:#F6F5F4;--bg2:#EFEDEB;--line:#E6E4E3;--line2:#D9D4D0;--taupe:#BBAEA5;--esp:#584C45;--esp2:#463c36;--ink:#323232;--mute:#7b716b;--card:#fff;--ok:#2f6b45;--okbg:#e7f1ea;--bad:#9b3b31;--badbg:#f8e9e6;--serif:'EB Garamond',Georgia,'Times New Roman',serif;--sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--r:16px;--sh:0 1px 2px rgba(50,40,35,.06),0 6px 20px -8px rgba(50,40,35,.12)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hh,65px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+a{color:var(--esp)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--esp);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);border:0;background:none;padding:0;text-align:left}
+.brand img{width:40px;height:40px}
+.brand b{display:block;font:500 15px/1.1 var(--serif);letter-spacing:.16em;text-transform:uppercase}
+.brand span{display:block;font-size:12px;color:var(--mute);letter-spacing:.02em}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav button{position:relative;border:0;background:none;padding:9px 14px;border-radius:999px;font-weight:500;font-size:14px;color:var(--mute);white-space:nowrap}
+.nav button:hover{color:var(--ink);background:var(--bg)}
+.nav button.on{color:#fff;background:var(--esp)}
+.nav button.dirty::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#c9822f;box-shadow:0 0 0 2px #fff}
+.tools{display:flex;align-items:center;gap:8px}
+.site-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);white-space:nowrap}
+.site-link:hover{border-color:var(--esp)}
+.acct{position:relative}
+.acct>button{width:38px;height:38px;border-radius:50%;border:0;background:var(--esp);color:#fff;font:500 16px/1 var(--serif)}
+.acct-menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:8px;min-width:230px}
+.acct-menu p{margin:4px 8px 8px;font-size:13px;color:var(--mute);word-break:break-all}
+.acct-menu button,.acct-menu a{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 8px;border-radius:8px;font-size:14px;text-decoration:none;color:var(--ink)}
+.acct-menu button:hover,.acct-menu a:hover{background:var(--bg)}
+
+main{max-width:1120px;margin:0 auto;padding:28px 24px 140px}
+.vh{margin:6px 0 22px}
+.vh h1{font:400 34px/1.1 var(--serif);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.vh p{margin:0;color:var(--mute);max-width:640px}
+h2{font:500 20px/1.2 var(--serif);letter-spacing:.08em;text-transform:uppercase;margin:0}
+.sec{margin:34px 0 0}
+.sec>.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.sec>.sh p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+
+/* buttons, switches, fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--esp);background:var(--esp);color:#fff;border-radius:999px;padding:11px 22px;font-weight:500;font-size:14px;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
+.btn:hover{background:var(--esp2)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--esp)}
+.btn.sm{padding:8px 14px;font-size:13px}
+.btn.danger{background:#fff;color:var(--bad);border-color:#e3c3bd}
+.btn.danger:hover{background:var(--badbg)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.sw{position:relative;width:48px;height:28px;border-radius:999px;border:0;background:#d6d0cb;flex:none;transition:background .2s;padding:0}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.sw.on{background:var(--esp)}
+.sw.on i{transform:translateX(20px)}
+.sw.sm{width:40px;height:24px}
+.sw.sm i{width:18px;height:18px}
+.sw.sm.on i{transform:translateX(16px)}
+.swl{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.f{display:block;margin:0 0 18px}
+.f>span{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.f>small{display:block;font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.45}
+.in,select.in,textarea.in{width:100%;border:1px solid var(--line2);background:#fff;border-radius:10px;padding:11px 13px;font-size:15px;transition:border-color .15s,box-shadow .15s}
+.in:focus{outline:0;border-color:var(--esp);box-shadow:0 0 0 3px rgba(88,76,69,.14)}
+textarea.in{resize:vertical;min-height:90px;line-height:1.55}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--bg2);color:var(--mute);vertical-align:middle}
+.tag.promo{background:#f5e7d8;color:#8a5a26}
+.tag.off{background:var(--badbg);color:var(--bad)}
+
+/* home */
+.hello h1{font:400 40px/1.1 var(--serif);margin:0 0 6px}
+.hello p{margin:0 0 26px;color:var(--mute)}
+.hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.hcard{display:flex;gap:18px;align-items:center;text-align:left;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:#fff;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s,border-color .2s}
+.hcard:hover{transform:translateY(-2px);border-color:var(--taupe)}
+.hcard .ic{width:56px;height:56px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none;color:var(--esp)}
+.hcard .ic svg{width:28px;height:28px}
+.hcard b{display:block;font:500 21px/1.2 var(--serif);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.hcard span{display:block;color:var(--mute);font-size:14px}
+.how{margin-top:26px;padding:20px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;background:var(--bg2);border-radius:var(--r)}
+.how div{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.how i{font:500 15px/28px var(--serif);font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;text-align:center;flex:none}
+
+/* promo banner card */
+.banner{padding:18px 20px;margin-bottom:26px;display:grid;grid-template-columns:1fr auto;gap:12px 18px;align-items:center}
+.banner h2{font-size:17px}
+.banner p{margin:3px 0 0;font-size:13.5px;color:var(--mute)}
+.banner textarea{grid-column:1/-1;min-height:0}
+.banner.off textarea{opacity:.55}
+
+/* prices */
+.pbar{position:sticky;top:var(--hh,65px);z-index:10;background:var(--bg);padding:10px 0 12px;margin:0 0 8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
+.pills::-webkit-scrollbar{display:none}
+.pill{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:500;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
+.pill span{font-size:12px;color:var(--mute);font-weight:500}
+.pill.on{background:var(--esp);border-color:var(--esp);color:#fff}
+.pill.on span{color:#e6dcd5}
+.search{position:relative;flex:0 1 260px}
+.search input{width:100%;border:1px solid var(--line2);border-radius:999px;padding:9px 14px 9px 38px;background:#fff;font-size:14px}
+.search svg{position:absolute;left:13px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--mute)}
+.plist{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto auto;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 8px;box-shadow:0 1px 2px rgba(50,40,35,.05)}
+.row.off{background:#fbfaf9}
+.row.off .rn{color:var(--mute)}
+.row.nogrip{grid-template-columns:minmax(0,1fr) auto auto auto;padding-left:18px}
+.rn{display:block;border:0;background:none;padding:0;text-align:left;font-weight:600;font-size:15.5px;line-height:1.35}
+.rn:hover{text-decoration:underline;text-underline-offset:3px}
+.rm{font-size:13px;color:var(--mute);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.rp{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.price{width:150px;text-align:right;border:1px solid transparent;background:var(--bg);border-radius:10px;padding:8px 12px;font:600 18px/1.2 var(--sans);transition:border-color .15s,background .15s}
+.price:hover{border-color:var(--line2)}
+.price:focus{outline:0;background:#fff;border-color:var(--esp);box-shadow:0 0 0 3px rgba(88,76,69,.14)}
+.price::placeholder{color:#a99f98;font-weight:500;font-style:italic;font-size:14px}
+.price{max-width:100%}
+.price.was{color:var(--mute);text-decoration:line-through;font-weight:500;font-size:15px;width:120px}
+.price.pp{background:#fbf1e6;color:#7a4e1f}
+.arrow{color:var(--mute)}
+.promo-sw{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.edit{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500}
+.edit:hover{border-color:var(--esp)}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:1.5px dashed var(--line2);background:transparent;border-radius:14px;padding:16px;font-weight:500;color:var(--esp)}
+.add:hover{border-color:var(--esp);background:#fff}
+.empty{padding:40px;text-align:center;color:var(--mute);background:#fff;border-radius:14px;border:1px solid var(--line)}
+
+/* drag & sort */
+.grip{width:30px;height:40px;border:0;background:none;border-radius:8px;color:#a89d96;display:grid;place-items:center;cursor:grab;touch-action:none;padding:0}
+.grip:hover{background:var(--bg);color:var(--esp)}
+.grip svg{width:16px;height:16px}
+.dragging{box-shadow:0 18px 40px -12px rgba(50,40,35,.35)!important;outline:2px solid var(--esp);position:relative;z-index:5;opacity:.97}
+body.sorting,body.sorting *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+
+/* drop targets */
+[data-drop]{position:relative}
+.dropmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;background:rgba(88,76,69,.78);color:#fff;font-weight:600;font-size:14px;opacity:0;transition:opacity .15s;pointer-events:none;border-radius:inherit}
+.over .dropmsg{opacity:1}
+.over{outline:3px dashed var(--esp);outline-offset:3px}
+
+/* team */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.tcard.off .tph img{filter:grayscale(1) opacity(.6)}
+.tph{position:relative;aspect-ratio:4/5;background:var(--bg2);border-radius:0}
+.tph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.tph .ini{position:absolute;inset:0;display:grid;place-items:center;font:400 64px/1 var(--serif);color:var(--taupe)}
+.tph .pick{position:absolute;left:10px;bottom:10px;border:0;border-radius:999px;background:rgba(255,255,255,.92);padding:7px 12px;font-size:12.5px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tcard .grip{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.12);color:var(--esp)}
+.tb{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:2px}
+.tb h3{margin:4px 0 0;font:500 19px/1.2 var(--serif)}
+.tb p{margin:0;font-size:13px;color:var(--mute)}
+.tb .btn{margin-top:12px;align-self:flex-start}
+.addcard{border:1.5px dashed var(--line2);border-radius:var(--r);background:transparent;display:grid;place-items:center;align-content:center;gap:10px;min-height:300px;color:var(--esp);font-weight:500}
+.addcard:hover{border-color:var(--esp);background:#fff}
+.addcard svg{width:34px;height:34px}
+
+/* photos */
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 8px}
+.page-h{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:22px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(50,40,35,.05);display:flex;flex-direction:column}
+.tim{position:relative;overflow:hidden;min-height:0;aspect-ratio:4/3;background:var(--bg2);border:0;padding:0;width:100%;display:block;cursor:pointer}
+.tim img{width:100%;height:100%;object-fit:cover}
+.tim.tall{aspect-ratio:9/16}
+.tim.sq{aspect-ratio:1}
+.tim .none{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;color:var(--mute);font-size:13px;padding:12px}
+.tim .none svg{width:30px;height:30px;color:var(--taupe);margin:0 auto}
+.tim .hover{position:absolute;right:10px;bottom:10px;border-radius:999px;background:rgba(255,255,255,.94);padding:6px 11px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.12);color:var(--ink)}
+.tl{padding:11px 13px 13px;display:flex;flex-direction:column;gap:7px}
+.tl b{font-size:14px;font-weight:600;line-height:1.3}
+.tl .x{display:flex;gap:8px;align-items:center}
+.tl .in{padding:8px 10px;font-size:13.5px;border-radius:8px}
+.tl .in.nudge{border-color:#c9822f;box-shadow:0 0 0 3px rgba(201,130,47,.18)}
+.rm-x{border:0;background:none;color:var(--mute);border-radius:8px;width:34px;height:34px;display:grid;place-items:center;flex:none}
+.rm-x:hover{background:var(--badbg);color:var(--bad)}
+.rm-x svg{width:16px;height:16px}
+.vtiles{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.vbadge{position:absolute;left:10px;top:10px;border-radius:999px;background:rgba(50,50,50,.75);color:#fff;font-size:11.5px;font-weight:600;padding:5px 10px;display:inline-flex;gap:6px;align-items:center}
+.vbadge.nov{background:rgba(255,255,255,.92);color:var(--mute)}
+.tile .grip{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2}
+.addtile{border:1.5px dashed var(--line2);border-radius:14px;background:transparent;display:grid;place-items:center;align-content:center;gap:8px;min-height:180px;color:var(--esp);font-weight:500;padding:16px;text-align:center}
+.addtile:hover,.addtile.over{border-color:var(--esp);background:#fff}
+.addtile svg{width:30px;height:30px}
+.addtile small{display:block;color:var(--mute);font-weight:400;font-size:12.5px}
+.note{font-size:13.5px;color:var(--mute);margin:0 0 14px;max-width:700px}
+
+/* clinic info */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cgrid .card{padding:20px 22px 4px}
+.cgrid .card h2{font-size:17px;margin-bottom:16px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(40,32,28,.32);z-index:60;opacity:0;transition:opacity .2s}
+.scrim.show{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:61;display:flex;flex-direction:column;box-shadow:-20px 0 60px -20px rgba(40,32,28,.3);transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.drawer.show{transform:none}
+.dh{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h2{flex:1;font-size:19px}
+.close{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center}
+.close svg{width:18px;height:18px}
+.db{flex:1;overflow-y:auto;padding:22px;-webkit-overflow-scrolling:touch}
+.df{display:flex;gap:10px;justify-content:space-between;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.box{background:var(--bg);border-radius:12px;padding:16px;margin:0 0 18px}
+.box .row2{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.box .row2 b{font-size:14px}
+.box .row2 small{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:4px 14px 4px 4px;font-size:14px;font-weight:500;transition:all .15s}
+.chip .a{width:30px;height:30px;border-radius:50%;background:var(--bg2);overflow:hidden;display:grid;place-items:center;font:400 15px/1 var(--serif);color:var(--esp)}
+.chip .a img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.chip.on{border-color:var(--esp);background:var(--esp);color:#fff}
+.chip.on::after{content:"✓";font-size:13px}
+details.adv{border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+details.adv summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--esp);list-style:none;display:flex;gap:8px;align-items:center}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::before{content:"+";font-size:18px;line-height:1;width:18px}
+details.adv[open] summary::before{content:"–"}
+details.adv .inner{padding-top:14px}
+.ph-slots{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-bottom:20px}
+.slot{display:flex;flex-direction:column;gap:6px}
+.slot>span{font-size:13px;font-weight:600}
+.slot .tim{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.slot .tim.round{border-radius:50%;aspect-ratio:1;max-width:150px}
+.slot small{font-size:12px;color:var(--mute)}
+.linkbtn{border:0;background:none;padding:0;color:var(--esp);font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px;align-self:flex-start}
+
+/* save bar */
+.savebar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;z-index:50;width:min(760px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:18px;padding:12px 12px 12px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 50px -12px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.savebar.show{transform:translate(-50%,0);visibility:visible}
+.savebar .msg{flex:1;min-width:0}
+.savebar .msg b{display:block;font-weight:600;font-size:14.5px}
+.savebar .msg span{display:block;font-size:12.5px;color:#cfc6bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.savebar .btn{background:#fff;color:var(--ink);border-color:#fff}
+.savebar .btn:hover{background:#efe9e5}
+.savebar .btn.ghost{background:transparent;color:#fff;border-color:#6b625d}
+.savebar.good{background:var(--ok)}
+.savebar.bad{background:var(--bad)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite;flex:none}
+.savebar .btn .spin{border-color:rgba(0,0,0,.15);border-top-color:var(--ink)}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* toast + modal */
+.toasts{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);animation:tin .25s ease-out}
+.toast.bad{background:var(--bad)}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(40,32,28,.4)}
+.modal .card{max-width:440px;width:100%;padding:24px}
+.modal h2{font-size:19px;margin-bottom:10px}
+.modal p{margin:0 0 20px;color:var(--mute);font-size:14.5px}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+/* login + loading */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login .card{max-width:420px;width:100%;padding:40px 32px;text-align:center}
+.login img{width:84px;height:84px;margin:0 auto 18px}
+.login h1{font:400 30px/1.15 var(--serif);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.login p{color:var(--mute);margin:0 0 24px}
+.login .btn{width:100%;padding:14px}
+.login small{display:block;margin-top:16px;color:var(--mute);font-size:12.5px}
+.loading{min-height:60vh;display:grid;place-items:center;color:var(--mute)}
+.loading .spin{width:34px;height:34px;border-color:var(--line2);border-top-color:var(--esp);margin:0 auto 14px}
+
+@media (max-width:900px){
+ .top-in{flex-wrap:wrap;gap:8px 12px;padding:10px 16px 8px}
+ .brand{flex:1 1 0;min-width:0}
+ .brand>div{min-width:0}
+ .brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .nav{order:3;margin:0 -16px;padding:0 12px 2px;overflow-x:auto;scrollbar-width:none;flex:none;width:calc(100% + 32px)}
+ .nav::-webkit-scrollbar{display:none}
+ .tools{margin-left:auto;flex:none}
+ .site-link .t{display:none}
+}
+@media (max-width:720px){
+ main{padding:20px 14px 150px}
+ .vh h1{font-size:28px}
+ .hello h1{font-size:32px}
+ .hgrid,.cgrid,.how{grid-template-columns:1fr}
+ .hcard{padding:18px}
+ .row{grid-template-columns:28px minmax(0,1fr) auto;padding:12px 12px 12px 4px;gap:10px 10px}
+ .row.nogrip{grid-template-columns:minmax(0,1fr) auto;padding-left:14px}
+ .row .grip{grid-row:span 2}
+ .row .ri{grid-column:2/4}
+ .row.nogrip .ri{grid-column:1/3}
+ .row .rp{grid-column:2;justify-content:flex-start}
+ .row.nogrip .rp{grid-column:1}
+ .row .promo-sw{flex-direction:row;gap:8px}
+ .row .edit{display:none}
+ .price{width:118px;font-size:17px}
+ .price.was{width:92px}
+ .tgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .tb{padding:10px 12px 12px}
+ .tb h3{font-size:17px}
+ .tiles{grid-template-columns:repeat(2,1fr);gap:12px}
+ .ph-slots{grid-template-columns:1fr 1fr}
+ .f2{grid-template-columns:1fr}
+ .search{flex:1 1 100%}
+ .savebar{bottom:calc(10px + env(safe-area-inset-bottom));padding:10px 10px 10px 16px;gap:10px}
+ .savebar .ghost{display:none}
+ .brand span{display:none}
+ .brand img{width:34px;height:34px}
+ .brand b{font-size:13px;letter-spacing:.12em}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="loading"><div><div class="spin"></div>Loading…</div></div></div>
+<input type="file" id="picker" hidden>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+(()=>{'use strict';
+/* ================= basics ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const txt=v=>v==null?'':String(v).trim();
+const slug=s=>txt(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const clone=o=>JSON.parse(JSON.stringify(o));
+const DEMO=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const GW='/.netlify/git/github';
+const FILES={services:'data/services.json',team:'data/team.json',media:'data/media.json',settings:'data/settings.json'};
+const FILE_LABEL={services:'Prices',team:'Team',media:'Photos & videos',settings:'Clinic info'};
+const CATS=[['consult','Consultations'],['inj','Injectables'],['boost','Skin boosters'],['skin','Skin rejuvenation'],['facial','Facials & peels'],['lash','Lash & brow'],['well','Wellness injections'],['pro','For injectors']];
+const CATNAME=Object.fromEntries(CATS);
+const GROUPS=[['featured','Featured (large section at the top)'],['inj','Nurse injectors'],['skin','Skin team'],['care','Patient care']];
+const GSHORT={featured:'Featured',inj:'Nurse injector',skin:'Skin team',care:'Patient care'};
+const SLOTS=[['hero','Top photo','Homepage'],['about','“I’m Shania” photo','Homepage'],['teamArch','Meet the Collective photo','Homepage'],['injecting','Excellence section · photo 1','Homepage'],['chair','Excellence section · photo 2','Homepage'],['receptionArch','Consultation banner background','Homepage'],['teamGroup','Top photo','Team page'],['shelf','Top photo','Shop page'],['shelfReach','Skin assessment photo','Shop page'],['storefront','Main photo','Visit page'],['reception','Small photo 1','Visit page'],['lounge','Small photo 2','Visit page'],['room','Small photo 3','Visit page']];
+const MAX_VIDEO_MB=25,IG_MAX=9,BA_MAX=3;
+const I={
+ grip:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="3" r="1.4"/><circle cx="11" cy="3" r="1.4"/><circle cx="5" cy="8" r="1.4"/><circle cx="11" cy="8" r="1.4"/><circle cx="5" cy="13" r="1.4"/><circle cx="11" cy="13" r="1.4"/></svg>',
+ x:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>',
+ photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',
+ video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
+ search:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>',
+ tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
+ people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.3c2.6.1 4.4 1.8 5 4.7"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ ext:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3h4v4M13 3L7 9M12 9.5V13H3V4h3.5"/></svg>'};
+const S={data:{},orig:{},sha:{},uploads:{},view:'home',cat:'consult',q:'',edit:null,saving:false,status:null,user:null};
+
+/* ================= helpers ================= */
+const money=v=>{const t=txt(v),m=t.replace(/[$,\s]/g,'');if(/^\d+(\.\d{1,2})?$/.test(m)&&/^\$?\s*[\d,]+(\.\d{1,2})?$/.test(t)){const n=Number(m);return '$'+n.toLocaleString('en-CA',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}return t};
+const getP=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],S.data);
+function setP(p,v){const ks=p.split('.'),last=ks.pop(),o=ks.reduce((o,k)=>o[k],S.data);if(o)o[last]=v}
+const src=p=>{const k=txt(p).replace(/^\/+/,'');if(!k)return '';const u=S.uploads[k];return u?u.preview:'/'+k};
+const imgTag=(p,cls)=>p?'<img src="'+esc(src(p))+'" alt="" loading="lazy" decoding="async"'+(cls?' class="'+cls+'"':'')+' onerror="this.style.visibility=\'hidden\'">':'';
+const members=()=>S.data.team.members;
+const memberBy=first=>members().find(m=>txt(m.first_name)===first);
+const firstOf=m=>txt(m.first_name)||txt(m.name).split(/[\s,]+/)[0]||'';
+const listJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' & '+a[a.length-1];
+function toast(msg,bad){const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),bad?5200:2600)}
+function ask(title,body,ok,danger){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card" role="dialog" aria-modal="true"><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p><div class="acts"><button class="btn ghost" data-r="0">Cancel</button><button class="btn'+(danger?' danger':'')+'" data-r="1">'+esc(ok)+'</button></div></div>';document.body.appendChild(m);$('[data-r="1"]',m).focus();
+ m.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b||e.target===m){m.remove();res(!!(b&&b.dataset.r==='1'))}});
+ m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.remove();res(false)}})})}
+
+/* ================= data ================= */
+const TREAT_DEF={id:'',name:'',price:'',promo_on:false,promo_price:'',minutes:'',duration_note:'',offered_by:[],first_available_link:'',show:true};
+const MEMBER_DEF={name:'',first_name:'',title:'',group:'inj',photo:'',face_photo:'',photo_description:'',bio:'',instagram:'',jane_link:'',show:true};
+function fill(o,def){o=o&&typeof o==='object'?o:{};Object.keys(def).forEach(k=>{if(o[k]==null)o[k]=Array.isArray(def[k])?[]:def[k]});return o}
+function normalize(k,d){d=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
+ if(k==='services'){CATS.forEach(([c])=>{d[c]=(Array.isArray(d[c])?d[c]:[]).map(t=>{t=fill(t,TREAT_DEF);t.offered_by=(Array.isArray(t.offered_by)?t.offered_by:[]).filter(Boolean);return t})})}
+ if(k==='team'){d.members=(Array.isArray(d.members)?d.members:[]).map(m=>fill(m,MEMBER_DEF))}
+ if(k==='media'){d.page_photos=d.page_photos||{};SLOTS.forEach(([s])=>{d.page_photos[s]=fill(d.page_photos[s],{image:'',description:''})});
+  d.category_photos=d.category_photos||{};CATS.forEach(([c])=>{if(d.category_photos[c]==null)d.category_photos[c]=''});
+  ['videos','instagram_grid','before_after'].forEach(x=>{d[x]=Array.isArray(d[x])?d[x].filter(Boolean):[]});
+  d.videos.forEach(v=>fill(v,{video:'',poster:'',title:'',tag:''}));d.instagram_grid.forEach(v=>fill(v,{image:'',label:''}));d.before_after.forEach(v=>fill(v,{image:'',description:''}))}
+ if(k==='settings'){fill(d,{phone:'',email:'',instagram:'',address_line_1:'',address_line_2:'',booking_site:'',booking_fee:'',cancellation_hours:48});d.promo_banner=fill(d.promo_banner,{show:false,text:''})}
+ return d}
+const dirtyKeys=()=>Object.keys(FILES).filter(k=>JSON.stringify(S.data[k])!==S.orig[k]);
+function pendingUploads(){const all=Object.keys(FILES).map(k=>JSON.stringify(S.data[k])).join('\n');return Object.keys(S.uploads).filter(p=>!S.uploads[p].saved&&all.includes('/'+p))}
+
+/* ================= GitHub via Netlify Git Gateway ================= */
+const b64enc=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(String(b).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const blobB64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(new Error('read'));r.readAsDataURL(blob)});
+async function jwt(){const u=window.netlifyIdentity&&netlifyIdentity.currentUser();if(!u){const e=new Error('signed out');e.status=401;throw e}return u.jwt()}
+async function gh(path,opt){opt=opt||{};const t=await jwt();let r;
+ try{r=await fetch(GW+path,{method:opt.method||'GET',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:opt.body?JSON.stringify(opt.body):undefined})}catch(e){const x=new Error('network');x.status=0;throw x}
+ if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}const x=new Error(m||('HTTP '+r.status));x.status=r.status;throw x}
+ return r.status===204?null:r.json()}
+async function readFile(path){
+ if(DEMO){const r=await fetch('/'+path+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load '+path);return {text:await r.text(),sha:'demo'}}
+ const j=await gh('/contents/'+path+'?ref=main');return {text:b64dec(j.content),sha:j.sha}}
+async function commitFiles(files,message,progress){
+ if(DEMO){window.__commits=window.__commits||[];window.__commits.push({message,files:files.map(f=>({path:f.path,bytes:f.b64.length,text:f.text||null}))});for(let i=0;i<files.length;i++){await new Promise(r=>setTimeout(r,150));progress&&progress(i+1,files.length)}return 'demo'}
+ let head,base;try{const br=await gh('/branches/main');head=br.commit.sha;base=br.commit.commit.tree.sha}catch(e){if(e.status!==404&&e.status!==403)throw e;let r=await gh('/git/refs/heads/main');if(Array.isArray(r))r=r.find(x=>x.ref==='refs/heads/main');head=r.object.sha;base=(await gh('/git/commits/'+head)).tree.sha}
+ const tree=[];let n=0;
+ for(const f of files){const b=await gh('/git/blobs',{method:'POST',body:{content:f.b64,encoding:'base64'}});f.sha=b.sha;tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha});progress&&progress(++n,files.length)}
+ const t=await gh('/git/trees',{method:'POST',body:{base_tree:base,tree}});
+ const c=await gh('/git/commits',{method:'POST',body:{message,tree:t.sha,parents:[head]}});
+ await gh('/git/refs/heads/main',{method:'PATCH',body:{sha:c.sha}});
+ return c.sha}
+
+/* ================= photos & videos ================= */
+function loadImg(url){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('decode'));i.src=url})}
+async function prepImage(file,max){max=max||2000;
+ const url=URL.createObjectURL(file);let img;
+ try{img=await loadImg(url)}catch(e){URL.revokeObjectURL(url);throw new Error('photo')}
+ const w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,max/Math.max(w,h)),cw=Math.round(w*s),ch=Math.round(h*s);
+ const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cw,ch);cx.drawImage(img,0,0,cw,ch);URL.revokeObjectURL(url);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.84));if(!blob)throw new Error('photo');
+ return addUpload(blob,'img/uploads/'+(slug(file.name.replace(/\.[^.]+$/,'')).slice(0,40)||'photo'),'jpg')}
+async function addUpload(blob,base,ext){const path=base+'-'+Date.now().toString(36)+'.'+ext;S.uploads[path]={b64:await blobB64(blob),preview:URL.createObjectURL(blob),bytes:blob.size};return '/'+path}
+async function prepVideo(file){
+ if(file.size>MAX_VIDEO_MB*1048576)throw new Error('big');
+ const ext=(file.name.match(/\.([a-z0-9]+)$/i)||[,'mp4'])[1].toLowerCase();
+ const path=await addUpload(file,'img/videos/'+(slug(file.name.replace(/\.[^.]+$/,'')).slice(0,40)||'video'),ext);
+ let poster='';try{poster=await videoFrame(file)}catch(e){}
+ return {path,poster}}
+function videoFrame(file){return new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const url=URL.createObjectURL(file);let done=false;
+ const fail=()=>{if(done)return;done=true;URL.revokeObjectURL(url);rej(new Error('frame'))};setTimeout(fail,8000);
+ v.onloadeddata=()=>{try{v.currentTime=Math.min(1,(v.duration||2)/3)}catch(e){fail()}};
+ v.onseeked=async()=>{if(done)return;try{const w=v.videoWidth,h=v.videoHeight,s=Math.min(1,1400/Math.max(w,h));const cv=document.createElement('canvas');cv.width=Math.round(w*s);cv.height=Math.round(h*s);cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+  const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.82));done=true;URL.revokeObjectURL(url);if(!b)return rej(new Error('frame'));res(await addUpload(b,'img/uploads/'+(slug(file.name.replace(/\.[^.]+$/,'')).slice(0,40)||'video')+'-cover','jpg'))}catch(e){fail()}};
+ v.onerror=fail;v.src=url})}
+const isImg=f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name);
+const isVid=f=>/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm)$/i.test(f.name);
+
+/* ================= rendering: shell ================= */
+function shell(){
+ const u=S.user||{},name=txt(u.user_metadata&&u.user_metadata.full_name),email=txt(u.email)||'demo@localhost';
+ $('#app').innerHTML='<header class="top"><div class="top-in">'+
+  '<button class="brand" data-act="go" data-v="home" aria-label="Dashboard home"><img src="/img/badge.svg" alt=""><div><b>The Skin Collective</b><span>Clinic dashboard</span></div></button>'+
+  '<nav class="nav" aria-label="Sections">'+[['prices','Prices & promos'],['team','Team'],['media','Photos & videos'],['clinic','Clinic info']].map(([v,l])=>'<button data-act="go" data-v="'+v+'" data-nav="'+v+'">'+l+'</button>').join('')+'</nav>'+
+  '<div class="tools"><a class="site-link" href="/" target="_blank" rel="noopener">'+I.ext+'<span class="t">View website</span></a>'+
+  '<div class="acct"><button data-act="acct" aria-label="Account" aria-expanded="false">'+esc((name||email).charAt(0).toUpperCase())+'</button><div class="acct-menu" hidden><p>Signed in as<br><b>'+esc(email)+'</b></p><a href="/" target="_blank" rel="noopener">View website</a><a href="/admin/classic.html">Advanced editor</a><button data-act="logout">Sign out</button></div></div></div>'+
+  '</div></header><main id="main"></main>'+
+  '<div class="scrim" id="scrim" hidden></div><aside class="drawer" id="drawer" aria-modal="true" role="dialog" hidden></aside>'+
+  '<div class="savebar" id="savebar" role="status"></div>';
+ renderMain();updateBar()}
+function renderMain(keepScroll){const y=scrollY;const v=S.view;
+ $$('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));setHH();const on=$('.nav .on');if(on){const n=on.parentNode;n.scrollLeft=Math.max(0,on.offsetLeft-n.clientWidth/2+on.offsetWidth/2)}
+ $('#main').innerHTML=v==='prices'?vPrices():v==='team'?vTeam():v==='media'?vMedia():v==='clinic'?vClinic():vHome();
+ $$('textarea.in').forEach(grow);fitAll();
+ if(keepScroll)scrollTo(0,y)}
+function go(v){S.view=v;S.q='';closeDrawer(true);renderMain();scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
+const setHH=()=>{const t=$('.top');if(t)document.documentElement.style.setProperty('--hh',t.offsetHeight+'px')};addEventListener('resize',setHH);
+const fitPrice=i=>{const n=(i.value||i.placeholder||'').length;i.style.width=Math.min(Math.max(n+3,i.classList.contains('was')?7:8),23)+'ch'};
+const fitAll=()=>$$('input.price').forEach(fitPrice);
+const grow=t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,60)+'px'};
+
+/* ================= home ================= */
+function vHome(){
+ const sv=S.data.services,all=CATS.flatMap(([c])=>sv[c]),promos=all.filter(t=>t.promo_on&&txt(t.promo_price)).length;
+ const team=members().filter(m=>m.show!==false).length,vids=S.data.media.videos.filter(v=>txt(v.video)).length;
+ const u=S.user||{},first=txt(u.user_metadata&&u.user_metadata.full_name).split(' ')[0];
+ const h=new Date().getHours(),hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+ const card=(v,ic,t,s)=>'<button class="hcard" data-act="go" data-v="'+v+'"><span class="ic">'+ic+'</span><span><b>'+t+'</b><span>'+s+'</span></span></button>';
+ return '<section class="hello"><h1>'+hi+(first?', '+esc(first):'')+'</h1><p>What would you like to update on your website?</p></section><div class="hgrid">'+
+  card('prices',I.tag,'Prices & promos',all.length+' treatments'+(promos?' · '+promos+' on promotion':'')+(S.data.settings.promo_banner.show?' · banner on':''))+
+  card('team',I.people,'Team',team+' '+(team===1?'person':'people')+' on the website')+
+  card('media',I.photo,'Photos & videos',SLOTS.length+' page photos · '+(vids?vids+' videos':'no videos yet'))+
+  card('clinic',I.pin,'Clinic info',esc(txt(S.data.settings.phone)||'Phone, email & address'))+
+  '</div><div class="how"><div><i>1</i><span>Make your changes. Nothing goes live until you save.</span></div><div><i>2</i><span>Press <b>Save &amp; publish</b> at the bottom of the screen.</span></div><div><i>3</i><span>Your website updates in about a minute.</span></div></div>'}
+
+/* ================= prices ================= */
+function bannerCard(){const b=S.data.settings.promo_banner;
+ return '<section class="card banner'+(b.show?'':' off')+'"><div><h2>Promotion banner</h2><p>'+(b.show?'Showing at the top of the Treatments page.':'Turned off. Switch it on to show a message above your prices.')+'</p></div>'+
+ '<button class="sw'+(b.show?' on':'')+'" role="switch" aria-checked="'+!!b.show+'" aria-label="Show the promotion banner" data-toggle="settings.promo_banner.show"><i></i></button>'+
+ '<textarea class="in" rows="2" data-path="settings.promo_banner.text" placeholder="e.g. Holiday promotions are on now: lip filler, Botox and more.">'+esc(b.text)+'</textarea></section>'}
+function vPrices(){
+ return '<header class="vh"><h1>Prices &amp; promos</h1><p>Click any price to change it. Turn on <b>Promo</b> to show a sale price; the regular price appears crossed out next to it. Drag <span aria-hidden="true">⠿</span> to change the order.</p></header>'+bannerCard()+
+ '<div class="pbar"><div class="pills" role="tablist">'+CATS.map(([k,l])=>'<button class="pill" role="tab" data-act="cat" data-k="'+k+'" data-pill="'+k+'">'+l+'<span>'+S.data.services[k].length+'</span></button>').join('')+'</div>'+
+ '<label class="search">'+I.search+'<span class="sr">Find a treatment</span><input type="search" id="q" placeholder="Find a treatment" value="'+esc(S.q)+'" autocomplete="off"></label></div>'+
+ '<div id="plist-wrap">'+plistHTML()+'</div>'}
+function plistHTML(){const q=S.q.trim().toLowerCase(),sv=S.data.services;let rows;
+ setTimeout(()=>$$('[data-pill]').forEach(p=>{const on=!q&&p.dataset.pill===S.cat;p.classList.toggle('on',on);p.setAttribute('aria-selected',on)}));
+ if(q)rows=CATS.flatMap(([c])=>sv[c].map((t,i)=>[c,i,t])).filter(r=>r[2].name.toLowerCase().includes(q));
+ else rows=sv[S.cat].map((t,i)=>[S.cat,i,t]);
+ return '<div class="plist" '+(q?'':'data-sort="services.'+S.cat+'"')+'>'+(rows.length?rows.map(r=>rowHTML(r[0],r[1],r[2],!!q)).join(''):'<div class="empty">'+(q?'No treatments match “'+esc(S.q)+'”.':'No treatments in this category yet.')+'</div>')+'</div>'+
+ (q?'':'<button class="add" data-act="addTreat">'+I.plus.replace('<svg','<svg width="20" height="20"')+' Add a treatment to '+esc(CATNAME[S.cat])+'</button>')}
+function rowHTML(c,i,t,search){const p='services.'+c+'.'+i,promo=!!t.promo_on;
+ const who=t.offered_by.map(o=>txt(o.member)).filter(Boolean),len=+t.minutes>0?t.minutes+' min':txt(t.duration_note);
+ const meta=[search?esc(CATNAME[c]):'',who.length?'With '+esc(listJoin(who)):'<span style="color:var(--bad)">No one assigned</span>',len?esc(len):''].filter(Boolean).join(' · ');
+ return '<div class="row'+(search?' nogrip':'')+(t.show===false?' off':'')+'" data-sort-item data-i="'+i+'">'+
+  (search?'':'<button class="grip" data-grip aria-label="Drag to reorder '+esc(t.name)+'. Or use the arrow keys.">'+I.grip+'</button>')+
+  '<div class="ri"><button class="rn" data-act="editTreat" data-c="'+c+'" data-i="'+i+'">'+(esc(t.name)||'<i>Untitled treatment</i>')+'</button><div class="rm">'+meta+(promo?'<span class="tag promo">Promo</span>':'')+(t.show===false?'<span class="tag off">Hidden</span>':'')+'</div></div>'+
+  '<div class="rp"><label><span class="sr">Regular price for '+esc(t.name)+'</span><input class="price'+(promo?' was':'')+'" value="'+esc(t.price)+'" data-path="'+p+'.price" data-money placeholder="Add price"></label>'+
+  (promo?'<span class="arrow" aria-hidden="true">→</span><label><span class="sr">Promotion price</span><input class="price pp" value="'+esc(t.promo_price)+'" data-path="'+p+'.promo_price" data-money placeholder="Promo price"></label>':'')+'</div>'+
+  '<div class="promo-sw"><button class="sw sm'+(promo?' on':'')+'" role="switch" aria-checked="'+promo+'" aria-label="Promotion for '+esc(t.name)+'" data-toggle="'+p+'.promo_on"><i></i></button>Promo</div>'+
+  '<button class="edit" data-act="editTreat" data-c="'+c+'" data-i="'+i+'">Edit</button></div>'}
+function refreshList(){const w=$('#plist-wrap');if(w)w.innerHTML=plistHTML();fitAll()}
+
+function treatDrawer(){const {c,i}=S.edit,t=S.data.services[c][i];if(!t)return closeDrawer();const p='services.'+c+'.'+i;
+ const chosen=new Set(t.offered_by.map(o=>txt(o.member)));
+ const chips=members().filter(m=>firstOf(m)).map(m=>{const f=firstOf(m),ph=m.face_photo||m.photo;return '<button class="chip'+(chosen.has(f)?' on':'')+'" data-act="who" data-m="'+esc(f)+'" aria-pressed="'+chosen.has(f)+'"><span class="a">'+(ph?imgTag(ph):esc(f.charAt(0)))+'</span>'+esc(f)+'</button>'}).join('');
+ const links=t.offered_by.map((o,j)=>'<label class="f"><span>'+esc(o.member)+'’s booking link</span><input class="in" value="'+esc(o.jane_link)+'" data-path="'+p+'.offered_by.'+j+'.jane_link" placeholder="https://nurseshania.janeapp.com/#/staff_member/…" inputmode="url"></label>').join('');
+ return dHead(S.edit.isNew?'New treatment':'Edit treatment')+'<div class="db">'+
+  '<label class="f"><span>Treatment name</span><input class="in" value="'+esc(t.name)+'" data-path="'+p+'.name" placeholder="e.g. Lip filler, full syringe"></label>'+
+  '<label class="f"><span>Regular price</span><input class="in" value="'+esc(t.price)+'" data-path="'+p+'.price" data-money placeholder="$350"><small>A number becomes a price automatically (350 → $350). Words work too: “$10 per unit”, “From $475”, “Quoted at visit”.</small></label>'+
+  '<div class="box"><div class="row2"><div><b>Promotion</b><small>Shows the promo price with the regular price crossed out.</small></div><button class="sw'+(t.promo_on?' on':'')+'" role="switch" aria-checked="'+!!t.promo_on+'" aria-label="Promotion on" data-toggle="'+p+'.promo_on"><i></i></button></div>'+
+  (t.promo_on?'<label class="f" style="margin:14px 0 0"><span>Promotion price</span><input class="in" value="'+esc(t.promo_price)+'" data-path="'+p+'.promo_price" data-money placeholder="$299"></label>':'')+'</div>'+
+  '<div class="f2"><label class="f"><span>Length (minutes)</span><input class="in" type="number" min="0" step="5" inputmode="numeric" value="'+esc(t.minutes)+'" data-path="'+p+'.minutes" data-type="int" placeholder="e.g. 60"></label><label class="f"><span>…or a note instead</span><input class="in" value="'+esc(t.duration_note)+'" data-path="'+p+'.duration_note" placeholder="e.g. 3 sessions"></label></div>'+
+  '<div class="f"><span>Who does this treatment?</span><div class="chips">'+(chips||'<small>Add team members on the Team page first.</small>')+'</div><small>Clients can book with anyone selected here.</small></div>'+
+  '<label class="f"><span>Category</span><select class="in" data-act-change="moveCat">'+CATS.map(([k,l])=>'<option value="'+k+'"'+(k===c?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
+  '<div class="box"><div class="row2"><div><b>Show on the website</b><small>Turn off to hide it without deleting it.</small></div><button class="sw'+(t.show!==false?' on':'')+'" role="switch" aria-checked="'+(t.show!==false)+'" aria-label="Show on the website" data-toggle="'+p+'.show"><i></i></button></div></div>'+
+  '<details class="adv"><summary>Online booking links (Jane)</summary><div class="inner"><p class="note">These send clients straight to this treatment on your Jane booking site. Leave a link empty and the client goes to that person’s Jane page instead. To get a link: open the treatment on Jane, choose the person, and copy the address from your browser.</p>'+links+
+  '<label class="f"><span>“First available” link (optional)</span><input class="in" value="'+esc(t.first_available_link)+'" data-path="'+p+'.first_available_link" placeholder="https://nurseshania.janeapp.com/#/discipline/…" inputmode="url"><small>Shows everyone who offers this treatment. Leave empty to hide the “First available” choice.</small></label></div></details>'+
+  '</div><div class="df"><button class="btn danger" data-act="delTreat">Delete treatment</button><button class="btn" data-act="closeDrawer">Done</button></div>'}
+
+/* ================= team ================= */
+const groupOf=m=>['featured','inj','skin','care'].includes(m.group)?m.group:'inj';
+const GHEAD={featured:['Featured','The large sections at the top of the Team page.'],inj:['Nurse injectors',''],skin:['Skin team',''],care:['Patient care','Shown as smaller cards with a round photo.']};
+function vTeam(){const L=members();
+ const card=(m,i)=>{const ph=groupOf(m)==='care'?(m.face_photo||m.photo):(m.photo||m.face_photo),f=firstOf(m);
+  return '<article class="tcard'+(m.show===false?' off':'')+'" data-sort-item data-i="'+i+'"><div class="tph" data-drop="team.members.'+i+'.photo" data-drop-clear="team.members.'+i+'.face_photo">'+(ph?imgTag(ph):'<span class="ini">'+esc(f.charAt(0)||'?')+'</span>')+
+   '<button class="pick" data-pick="team.members.'+i+'.photo" data-pick-clear="team.members.'+i+'.face_photo">'+(ph?'Change photo':'Add photo')+'</button><span class="dropmsg">Drop to use this photo</span>'+
+   '<button class="grip" data-grip aria-label="Drag to reorder '+esc(m.name)+'. Or use the arrow keys.">'+I.grip+'</button></div>'+
+   '<div class="tb">'+(m.show===false?'<span><span class="tag off">Hidden from website</span></span>':'')+'<h3>'+(esc(m.name)||'<i>No name</i>')+'</h3><p>'+esc(m.title)+'</p><button class="btn ghost sm" data-act="editMember" data-i="'+i+'">Edit</button></div></article>'};
+ const secs=GROUPS.map(([g])=>[g,L.map((m,i)=>[m,i]).filter(x=>groupOf(x[0])===g)]).filter(x=>x[1].length);
+ return '<header class="vh"><h1>Team</h1><p>Drop a new photo onto someone’s card to replace it. Drag <span aria-hidden="true">⠿</span> to change the order within a section. Click <b>Edit</b> to change a bio, title or section.</p></header>'+
+ secs.map(([g,list])=>'<section class="sec"><div class="sh"><div><h2>'+GHEAD[g][0]+'</h2>'+(GHEAD[g][1]?'<p>'+GHEAD[g][1]+'</p>':'')+'</div></div><div class="tgrid" data-sort="team:'+g+'">'+list.map(x=>card(x[0],x[1])).join('')+'</div></section>').join('')+
+ '<section class="sec"><button class="add" data-act="addMember" style="max-width:420px">'+I.plus.replace('<svg','<svg width="20" height="20"')+' Add a team member</button></section>'}
+function applyOrder(key,order){
+ if(key.indexOf('team:')===0){const L=members(),slots=order.slice().sort((a,b)=>a-b),items=order.map(i=>L[i]);slots.forEach((p,k)=>{L[p]=items[k]});return}
+ const arr=getP(key),copy=order.map(k=>arr[k]);arr.splice(0,arr.length,...copy)}
+function memberDrawer(){const i=S.edit.i,m=members()[i];if(!m)return closeDrawer();const p='team.members.'+i;
+ const main=m.photo,face=m.face_photo;
+ return dHead(S.edit.isNew?'New team member':'Edit '+(firstOf(m)||'team member'))+'<div class="db">'+
+  '<div class="ph-slots"><div class="slot"><span>Main photo</span><button class="tim" style="aspect-ratio:4/5" data-drop="'+p+'.photo" data-pick="'+p+'.photo" aria-label="Change main photo">'+(main?imgTag(main):'<span class="none">'+I.photo+'Drop a photo or click to choose</span>')+'<span class="hover">'+(main?'Change':'Choose')+'</span><span class="dropmsg">Drop to use this photo</span></button><small>Shown on the Team page.</small></div>'+
+  '<div class="slot"><span>Round photo</span><button class="tim round" data-drop="'+p+'.face_photo" data-pick="'+p+'.face_photo" aria-label="Change round photo">'+((face||main)?imgTag(face||main):'<span class="none">'+I.photo+'</span>')+'<span class="dropmsg">Drop</span></button><small>'+(face?'A close-up used in small circles.':'Uses the main photo.')+'</small>'+(face?'<button class="linkbtn" data-act="clearFace">Use the main photo instead</button>':'')+'</div></div>'+
+  '<label class="f"><span>Full name, as shown</span><input class="in" value="'+esc(m.name)+'" data-path="'+p+'.name" placeholder="e.g. Natasha Blackley, RN"></label>'+
+  '<div class="f2"><label class="f"><span>First name</span><input class="in" value="'+esc(m.first_name)+'" data-path="'+p+'.first_name" placeholder="Natasha"><small>Used on “Book with …” buttons.</small></label>'+
+  '<label class="f"><span>Title</span><input class="in" value="'+esc(m.title)+'" data-path="'+p+'.title" placeholder="Nurse injector"></label></div>'+
+  '<label class="f"><span>Section on the Team page</span><select class="in" data-path="'+p+'.group">'+GROUPS.map(([k,l])=>'<option value="'+k+'"'+(k===m.group?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
+  '<label class="f"><span>Bio</span><textarea class="in" rows="6" data-path="'+p+'.bio" placeholder="A few sentences about them…">'+esc(m.bio)+'</textarea><small>Leave a blank line between paragraphs.</small></label>'+
+  '<label class="f"><span>Instagram (optional)</span><input class="in" value="'+esc(m.instagram)+'" data-path="'+p+'.instagram" placeholder="nurse.shania" autocapitalize="off"></label>'+
+  '<div class="box"><div class="row2"><div><b>Show on the website</b><small>Turn off to hide them without deleting.</small></div><button class="sw'+(m.show!==false?' on':'')+'" role="switch" aria-checked="'+(m.show!==false)+'" aria-label="Show on the website" data-toggle="'+p+'.show"><i></i></button></div></div>'+
+  '<details class="adv"><summary>More settings</summary><div class="inner">'+
+  '<label class="f"><span>Jane booking page</span><input class="in" value="'+esc(m.jane_link)+'" data-path="'+p+'.jane_link" placeholder="https://nurseshania.janeapp.com/#/staff_member/…" inputmode="url"><small>Open this person on your Jane booking site and copy the address from your browser.</small></label>'+
+  '<label class="f"><span>Photo description</span><input class="in" value="'+esc(m.photo_description)+'" data-path="'+p+'.photo_description" placeholder="e.g. Natasha smiling in the treatment room"><small>A few words read aloud to visitors who use screen readers.</small></label></div></details>'+
+  '</div><div class="df"><button class="btn danger" data-act="delMember">Remove from website</button><button class="btn" data-act="closeDrawer">Done</button></div>'}
+
+/* ================= photos & videos ================= */
+function photoTile(path,label,sub,opt){opt=opt||{};const v=getP(path);
+ return '<div class="tile'+(opt.sort?'" data-sort-item data-i="'+opt.i:'')+'"><button class="tim'+(opt.shape?' '+opt.shape:'')+'" data-drop="'+path+'" data-pick="'+path+'"'+(opt.desc?' data-desc="'+opt.desc+'"':'')+' aria-label="Replace photo: '+esc(label)+'">'+(v?imgTag(v):'<span class="none">'+I.photo+'Drop a photo<br>or click to choose</span>')+(v?'<span class="hover">Replace</span>':'')+'<span class="dropmsg">Drop to use this photo</span></button>'+
+  (opt.sort?'<button class="grip" data-grip aria-label="Drag to reorder">'+I.grip+'</button>':'')+
+  '<div class="tl">'+(label?'<b>'+esc(label)+'</b>':'')+(sub||'')+'</div></div>'}
+function vMedia(){const md=S.data.media;
+ const pages=[...new Set(SLOTS.map(s=>s[2]))];
+ const pagePhotos=pages.map(pg=>'<p class="page-h">'+esc(pg)+'</p><div class="tiles">'+SLOTS.filter(s=>s[2]===pg).map(([k,l])=>photoTile('media.page_photos.'+k+'.image',l,'<input class="in" value="'+esc(md.page_photos[k].description)+'" data-path="media.page_photos.'+k+'.description" placeholder="Describe the photo (optional)" aria-label="Description for '+esc(l)+'" data-descfor="media.page_photos.'+k+'.image">',{desc:'media.page_photos.'+k+'.description'})).join('')+'</div>').join('');
+ const vids=md.videos.map((v,i)=>{const p='media.videos.'+i;
+  return '<div class="tile" data-sort-item data-i="'+i+'"><button class="tim tall" data-drop="'+p+'" data-drop-kind="video" data-pick="'+p+'" data-pick-kind="video" aria-label="Add or replace video: '+esc(v.title)+'">'+(v.poster?imgTag(v.poster):'<span class="none">'+I.video+'</span>')+
+   '<span class="vbadge'+(v.video?'':' nov')+'">'+(v.video?'▶ Video':'Cover photo only')+'</span><span class="hover">'+(v.video?'Replace video':'Add video')+'</span><span class="dropmsg">Drop a video, or a photo for the cover</span></button>'+
+   '<button class="grip" data-grip aria-label="Drag to reorder">'+I.grip+'</button>'+
+   '<div class="tl"><input class="in" value="'+esc(v.title)+'" data-path="'+p+'.title" placeholder="Title" aria-label="Video title"><div class="x"><input class="in" value="'+esc(v.tag)+'" data-path="'+p+'.tag" placeholder="Small label, e.g. Injectables" aria-label="Small label"><button class="rm-x" data-act="rmItem" data-list="media.videos" data-i="'+i+'" aria-label="Remove video">'+I.x+'</button></div>'+
+   '<button class="linkbtn" data-pick="'+p+'.poster">Change cover photo</button></div></div>'}).join('');
+ const ig=md.instagram_grid.map((t,i)=>photoTile('media.instagram_grid.'+i+'.image','','<div class="x"><input class="in" value="'+esc(t.label)+'" data-path="media.instagram_grid.'+i+'.label" placeholder="Label, e.g. Lip filler" aria-label="Label"><button class="rm-x" data-act="rmItem" data-list="media.instagram_grid" data-i="'+i+'" aria-label="Remove photo">'+I.x+'</button></div>',{shape:'sq',sort:1,i})).join('');
+ const ba=md.before_after.map((t,i)=>photoTile('media.before_after.'+i+'.image','','<div class="x"><input class="in" value="'+esc(t.description)+'" data-path="media.before_after.'+i+'.description" placeholder="e.g. Lip filler, 1 syringe" aria-label="Description"><button class="rm-x" data-act="rmItem" data-list="media.before_after" data-i="'+i+'" aria-label="Remove photo">'+I.x+'</button></div>',{shape:'sq',sort:1,i})).join('');
+ const addTile=(kind,label,small,max,len)=>len>=max?'':'<button class="addtile" data-drop="'+kind+'" data-drop-kind="'+kind+'" data-pick="'+kind+'" data-pick-kind="'+kind+'">'+I.plus+'<span>'+label+'<small>'+small+'</small></span><span class="dropmsg">Drop to add</span></button>';
+ return '<header class="vh"><h1>Photos &amp; videos</h1><p>Drop a photo onto any picture to replace it, or click the picture to choose one from your computer or phone. Photos are resized for the web automatically.</p></header>'+
+ '<div class="subnav">'+[['ph-site','Website photos'],['ph-vid','Homepage videos'],['ph-cat','Treatment photos'],['ph-ig','Instagram grid'],['ph-ba','Before & after']].map(([a,l])=>'<button class="pill" data-act="jump" data-to="'+a+'">'+l+'</button>').join('')+'</div>'+
+ '<section class="sec" id="ph-site"><div class="sh"><div><h2>Website photos</h2><p>Every photo on the site, grouped by page.</p></div></div>'+pagePhotos+'</section>'+
+ '<section class="sec" id="ph-vid"><div class="sh"><div><h2>Homepage videos</h2><p>The scrolling film strip on the homepage. Vertical (9:16) MP4 videos under '+MAX_VIDEO_MB+' MB work best.</p></div></div><div class="tiles vtiles" data-sort="media.videos">'+vids+addTile('newVideo','Add a video','Drop a video file here',20,md.videos.length)+'</div></section>'+
+ '<section class="sec" id="ph-cat"><div class="sh"><div><h2>Treatment category photos</h2><p>The photo shown for each category on the Treatments page.</p></div></div><div class="tiles">'+CATS.map(([k,l])=>photoTile('media.category_photos.'+k,l,'')).join('')+'</div></section>'+
+ '<section class="sec" id="ph-ig"><div class="sh"><div><h2>Instagram grid</h2><p>Up to '+IG_MAX+' photos on the Social page. Drop several at once to add them all.</p></div></div><div class="tiles" data-sort="media.instagram_grid">'+ig+addTile('newIg','Add photos','Drop photos here',IG_MAX,md.instagram_grid.length)+'</div></section>'+
+ '<section class="sec" id="ph-ba"><div class="sh"><div><h2>Before &amp; after</h2><p>Up to '+BA_MAX+' photos on the Treatments page. Only use photos your client has given permission to share.</p></div></div><div class="tiles" data-sort="media.before_after">'+ba+addTile('newBa','Add a photo','Drop a photo here',BA_MAX,md.before_after.length)+'</div></section>'}
+
+/* ================= clinic info ================= */
+function vClinic(){const s=S.data.settings,f=(k,l,ph,hint,attrs)=>'<label class="f"><span>'+l+'</span><input class="in" value="'+esc(s[k])+'" data-path="settings.'+k+'" placeholder="'+esc(ph)+'"'+(attrs||'')+'>'+(hint?'<small>'+hint+'</small>':'')+'</label>';
+ return '<header class="vh"><h1>Clinic info</h1><p>Your contact details, address and booking policy, as shown across the website.</p></header>'+bannerCard()+
+ '<div class="cgrid"><section class="card"><h2>Contact</h2>'+f('phone','Phone','519-630-3558','',' inputmode="tel"')+f('email','Email','hello@example.com','',' inputmode="email" autocapitalize="off"')+f('instagram','Clinic Instagram','skincollectiveclinic','Just the handle, without the @.',' autocapitalize="off"')+'</section>'+
+ '<section class="card"><h2>Address</h2>'+f('address_line_1','Street','2386 Main Street East, Unit 5')+f('address_line_2','City, province, postal code','London, Ontario N6P 1A9')+'</section>'+
+ '<section class="card"><h2>Booking</h2>'+f('booking_fee','Booking fee','$50 + tax','Shown in the booking steps.')+'<label class="f"><span>Cancellation notice (hours)</span><input class="in" type="number" min="0" inputmode="numeric" value="'+esc(s.cancellation_hours)+'" data-path="settings.cancellation_hours" data-type="int"></label></section>'+
+ '<section class="card"><h2>Jane booking site</h2>'+f('booking_site','Jane web address','https://nurseshania.janeapp.com','Where all the “Book” buttons go.',' inputmode="url" autocapitalize="off"')+'</section></div>'}
+
+/* ================= drawer ================= */
+const dHead=t=>'<div class="dh"><h2>'+esc(t)+'</h2><button class="close" data-act="closeDrawer" aria-label="Close">'+I.x+'</button></div>';
+function openDrawer(edit){S.edit=edit;const d=$('#drawer'),sc=$('#scrim');renderDrawer();d.hidden=false;sc.hidden=false;requestAnimationFrame(()=>{d.classList.add('show');sc.classList.add('show')});
+ setTimeout(()=>{const f=$('.db input,.db textarea',d);if(f&&edit.isNew)f.focus()},260)}
+function renderDrawer(){if(!S.edit)return;const d=$('#drawer'),st=$('.db',d)?$('.db',d).scrollTop:0;d.innerHTML=S.edit.type==='treat'?treatDrawer():memberDrawer();const db=$('.db',d);if(db)db.scrollTop=st;$$('textarea.in',d).forEach(grow)}
+function closeDrawer(silent){const e=S.edit;if(!e){return}
+ if(e.type==='treat'){const L=S.data.services[e.c],t=L&&L[e.i];if(t&&e.isNew&&!txt(t.name)&&!txt(t.price))L.splice(e.i,1)}
+ if(e.type==='member'){const m=members()[e.i];if(m){if(e.isNew&&!txt(m.name)&&!m.photo)members().splice(e.i,1);else if(!txt(m.first_name)&&txt(m.name)){m.first_name=firstOf(m)}}}
+ S.edit=null;const d=$('#drawer'),sc=$('#scrim');if(d){d.classList.remove('show');sc.classList.remove('show');setTimeout(()=>{if(!S.edit){d.hidden=true;sc.hidden=true;d.innerHTML=''}},260)}
+ if(!silent)renderMain(true);updateBar()}
+
+/* ================= actions ================= */
+const ACT={
+ go:el=>go(el.dataset.v),
+ cat:el=>{S.cat=el.dataset.k;S.q='';const q=$('#q');if(q)q.value='';refreshList()},
+ jump:el=>{const t=document.getElementById(el.dataset.to);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},
+ acct:el=>{const m=el.nextElementSibling;m.hidden=!m.hidden;el.setAttribute('aria-expanded',!m.hidden)},
+ logout:async()=>{if((dirtyKeys().length||pendingUploads().length)&&!await ask('Sign out?','You have changes that aren’t saved yet. They’ll be lost if you sign out now.','Sign out',true))return;S.orig={};if(window.netlifyIdentity)netlifyIdentity.logout();else location.reload()},
+ editTreat:el=>openDrawer({type:'treat',c:el.dataset.c,i:+el.dataset.i}),
+ addTreat:()=>{const L=S.data.services[S.cat];L.push(Object.assign(clone(TREAT_DEF),{offered_by:[]}));refreshList();openDrawer({type:'treat',c:S.cat,i:L.length-1,isNew:true})},
+ delTreat:async()=>{const {c,i}=S.edit,t=S.data.services[c][i];if(!await ask('Delete this treatment?','“'+(txt(t.name)||'Untitled')+'” will be removed from your website when you save. To hide it for now instead, turn off “Show on the website”.','Delete',true))return;S.data.services[c].splice(i,1);S.edit=null;closeDrawerHard();toast('Treatment deleted')},
+ who:el=>{const {c,i}=S.edit,t=S.data.services[c][i],f=el.dataset.m,j=t.offered_by.findIndex(o=>txt(o.member)===f);if(j>=0)t.offered_by.splice(j,1);else{t.offered_by.push({member:f,jane_link:''});const order=members().map(firstOf);t.offered_by.sort((a,b)=>order.indexOf(a.member)-order.indexOf(b.member))}changed();renderDrawer()},
+ editMember:el=>openDrawer({type:'member',i:+el.dataset.i}),
+ addMember:()=>{members().push(clone(MEMBER_DEF));renderMain(true);openDrawer({type:'member',i:members().length-1,isNew:true})},
+ delMember:async()=>{const i=S.edit.i,m=members()[i],f=firstOf(m);if(!await ask('Remove '+(f||'this person')+'?',(f||'They')+' will be taken off the Team page and off every treatment they’re listed on when you save. To hide them for now instead, turn off “Show on the website”.','Remove',true))return;
+  members().splice(i,1);if(f)CATS.forEach(([c])=>S.data.services[c].forEach(t=>{t.offered_by=t.offered_by.filter(o=>txt(o.member)!==f)}));S.edit=null;closeDrawerHard();toast((f||'Team member')+' removed')},
+ clearFace:()=>{members()[S.edit.i].face_photo='';changed();renderDrawer()},
+ closeDrawer:()=>closeDrawer(),
+ rmItem:async el=>{const L=getP(el.dataset.list),i=+el.dataset.i;if(!await ask('Remove this?','It will be taken off your website when you save.','Remove',true))return;L.splice(i,1);changed();renderMain(true)},
+ save:()=>save(),
+ discard:async()=>{if(!await ask('Undo all changes?','Everything you’ve changed since your last save will be put back the way it was.','Undo changes',true))return;Object.keys(FILES).forEach(k=>{S.data[k]=JSON.parse(S.orig[k])});closeDrawer(true);renderMain(true);updateBar();toast('Changes undone')},
+ retry:()=>save(),
+ dismiss:()=>{S.status=null;updateBar()}};
+function closeDrawerHard(){const d=$('#drawer'),sc=$('#scrim');d.classList.remove('show');sc.classList.remove('show');setTimeout(()=>{if(!S.edit){d.hidden=true;sc.hidden=true;d.innerHTML=''}},260);changed();renderMain(true)}
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{
+ const menu=$('.acct-menu');if(menu&&!menu.hidden&&!e.target.closest('.acct')){menu.hidden=true}
+ const tg=e.target.closest('[data-toggle]');if(tg){const p=tg.dataset.toggle,cur=getP(p);setP(p,!(cur===true||(cur!==false&&p.endsWith('.show'))));changed();
+  if(S.edit&&tg.closest('#drawer'))renderDrawer();
+  if(tg.closest('.row')){const row=tg.closest('.row');row.outerHTML=rowHTML(...rowKey(p));fitAll();if(getP(p)===true&&p.endsWith('promo_on')){const r=$('[data-path="'+p.replace(/promo_on$/,'promo_price')+'"]');if(r&&!r.value)r.focus()}}
+  else if(tg.closest('.banner'))$$('.banner').forEach(b=>b.outerHTML=bannerCard());
+  else if(!tg.closest('#drawer'))renderMain(true);
+  return}
+ const pk=e.target.closest('[data-pick]');if(pk&&!e.target.closest('[data-grip]')){e.preventDefault();pick(pk);return}
+ const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a,e)}
+ if(e.target.id==='scrim')closeDrawer()});
+function rowKey(p){const m=p.match(/^services\.(\w+)\.(\d+)\./);const c=m[1],i=+m[2];return [c,i,S.data.services[c][i],!!S.q.trim()]}
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='q'){S.q=t.value;refreshList();return}
+ if(t.matches('textarea.in'))grow(t);if(t.matches('input.price'))fitPrice(t);
+ const p=t.dataset.path;if(!p)return;let v=t.value;
+ if(t.dataset.type==='int')v=t.value===''?'':Math.max(0,parseInt(t.value,10)||0);
+ const fm=p.match(/^team\.members\.(\d+)\.first_name$/);const old=fm?txt(getP(p)):null;
+ setP(p,v);
+ if(fm&&old!==txt(v)){CATS.forEach(([c])=>S.data.services[c].forEach(x=>x.offered_by.forEach(o=>{if(txt(o.member)===old&&old)o.member=txt(v)})))}
+ if(p==='settings.promo_banner.text')$$('textarea[data-path="'+p+'"]').forEach(x=>{if(x!==t){x.value=v;grow(x)}});
+ changed()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.matches('[data-money]')){const v=money(t.value);if(v!==t.value){t.value=v;setP(t.dataset.path,v);changed()}if(t.matches('input.price'))fitPrice(t)}
+ if(t.matches('select[data-path]')){setP(t.dataset.path,t.value);changed()}
+ if(t.dataset.actChange==='moveCat'){const {c,i}=S.edit,to=t.value;if(to===c)return;const [it]=S.data.services[c].splice(i,1);S.data.services[to].push(it);S.edit={type:'treat',c:to,i:S.data.services[to].length-1,isNew:S.edit.isNew};S.cat=to;changed();renderMain(true);renderDrawer();toast('Moved to '+CATNAME[to])}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&S.edit&&!$('.modal'))closeDrawer();
+ const g=e.target.closest&&e.target.closest('[data-grip]');if(g&&/^Arrow(Up|Down|Left|Right)$/.test(e.key)){e.preventDefault();const item=g.closest('[data-sort-item]'),list=item.closest('[data-sort]'),key=list.dataset.sort,items=$$(':scope>[data-sort-item]',list),i=items.indexOf(item),j=i+(/Up|Left/.test(e.key)?-1:1);
+  if(j<0||j>=items.length)return;const order=items.map(n=>+n.dataset.i),t=order[i];order[i]=order[j];order[j]=t;applyOrder(key,order);changed();renderMain(true);const ng=$$('[data-sort="'+key+'"]>[data-sort-item]')[j];if(ng)$('[data-grip]',ng).focus()}
+ if(e.key==='Enter'&&e.target.matches('.price'))e.target.blur()});
+window.addEventListener('beforeunload',e=>{if(S.orig.services&&(dirtyKeys().length||pendingUploads().length)){e.preventDefault();e.returnValue=''}});
+
+/* drag to reorder (mouse + touch) */
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g||e.button>0)return;
+ const item=g.closest('[data-sort-item]'),list=item&&item.closest('[data-sort]');if(!list)return;e.preventDefault();
+
+ let moved=false;const sy=e.clientY,sx=e.clientX;
+ const move=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<4)return;if(!moved){moved=true;item.classList.add('dragging');document.body.classList.add('sorting')}
+  const el=document.elementFromPoint(ev.clientX,ev.clientY),over=el&&el.closest('[data-sort-item]');
+  if(over&&over!==item&&over.parentNode===list){const items=$$(':scope>[data-sort-item]',list),a=items.indexOf(item),b=items.indexOf(over);
+   const rects=new Map(items.map(n=>[n,n.getBoundingClientRect()]));list.insertBefore(item,a<b?over.nextSibling:over);
+   items.forEach(n=>{if(n===item)return;const r0=rects.get(n),r1=n.getBoundingClientRect(),dx=r0.left-r1.left,dy=r0.top-r1.top;if(dx||dy){n.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:180,easing:'ease-out'})}})}
+  if(ev.clientY<90)scrollBy(0,-14);else if(ev.clientY>innerHeight-110)scrollBy(0,14)};
+ const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);item.classList.remove('dragging');document.body.classList.remove('sorting');if(!moved)return;
+  const order=$$(':scope>[data-sort-item]',list).map(n=>+n.dataset.i);if(order.every((v,k)=>!k||order[k-1]<v))return;
+  applyOrder(list.dataset.sort,order);changed();renderMain(true);toast('Order updated')};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+
+/* drop files */
+let dragDepth=0;
+const dropTarget=e=>e.target.closest&&e.target.closest('[data-drop]');
+document.addEventListener('dragover',e=>{e.preventDefault();const t=dropTarget(e);$$('.over').forEach(x=>{if(x!==t)x.classList.remove('over')});if(t){t.classList.add('over');e.dataTransfer.dropEffect='copy'}else if(e.dataTransfer)e.dataTransfer.dropEffect='none'});
+document.addEventListener('dragleave',e=>{const t=dropTarget(e);if(t&&!t.contains(e.relatedTarget))t.classList.remove('over')});
+document.addEventListener('drop',e=>{e.preventDefault();$$('.over').forEach(x=>x.classList.remove('over'));const t=dropTarget(e);if(!t)return;const files=Array.from(e.dataTransfer.files||[]);if(files.length)handleFiles(t.dataset.drop,t.dataset.dropKind||'image',files,t.dataset.dropClear,t)});
+function pick(el){const kind=el.dataset.pickKind||'image',inp=$('#picker');inp.value='';inp.accept=kind==='image'||kind==='newIg'||kind==='newBa'?'image/*':kind==='newVideo'?'video/*':'image/*,video/*';inp.multiple=kind==='newIg';
+ inp.onchange=()=>{const files=Array.from(inp.files||[]);if(files.length)handleFiles(el.dataset.pick,kind,files,el.dataset.pickClear,el)};inp.click()}
+async function handleFiles(target,kind,files,clear,el){
+ const busy=setTimeout(()=>toast('Preparing…'),350);
+ try{
+  if(kind==='image'){const f=files.find(isImg);if(!f)throw new Error(files.some(isVid)?'wantphoto':'photo');const path=await prepImage(f);setP(target,path);if(clear)setP(clear,'');toast('Photo updated')}
+  else if(kind==='video'){const f=files[0];
+   if(isVid(f)){const r=await prepVideo(f);setP(target+'.video',r.path);if(r.poster)setP(target+'.poster',r.poster);toast('Video added')}
+   else if(isImg(f)){setP(target+'.poster',await prepImage(f,1400));toast('Cover photo updated')}else throw new Error('video')}
+  else if(kind==='newVideo'){const f=files.find(isVid);if(!f)throw new Error('video');const r=await prepVideo(f);S.data.media.videos.push({video:r.path,poster:r.poster||'',title:f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim(),tag:''});toast('Video added. Give it a title.')}
+  else if(kind==='newIg'||kind==='newBa'){const L=kind==='newIg'?S.data.media.instagram_grid:S.data.media.before_after,max=kind==='newIg'?IG_MAX:BA_MAX;const imgs=files.filter(isImg);if(!imgs.length)throw new Error('photo');let n=0;
+   for(const f of imgs){if(L.length>=max)break;const path=await prepImage(f);L.push(kind==='newIg'?{image:path,label:''}:{image:path,description:''});n++}
+   toast(n+' photo'+(n===1?'':'s')+' added'+(imgs.length>n?' (that’s the limit)':''))}
+  changed();renderMain(true);if(S.edit)renderDrawer();
+  const desc=el&&el.dataset.desc;if(desc){const d=$('[data-path="'+desc+'"]');if(d){d.classList.add('nudge');d.placeholder='Describe the new photo (optional)';}}
+ }catch(err){const m=err.message;toast(m==='big'?'That video is over '+MAX_VIDEO_MB+' MB. Please use a shorter or smaller video.':m==='wantphoto'?'That’s a video. Please choose a photo here.':m==='video'?'Please choose a video file (MP4 works best).':'That file couldn’t be opened as a photo. Try a JPG or PNG.',true)}
+ finally{clearTimeout(busy)}}
+
+/* ================= save ================= */
+function changed(){updateBar()}
+function summary(keys,ups){const parts=keys.map(k=>FILE_LABEL[k]);const ph=ups.filter(p=>!/^img\/videos\//.test(p)).length,vi=ups.length-ph;if(ph)parts.push(ph+' new photo'+(ph>1?'s':''));if(vi)parts.push(vi+' new video'+(vi>1?'s':''));return parts}
+function updateBar(){const b=$('#savebar');if(!b)return;const keys=dirtyKeys(),ups=pendingUploads(),dirty=keys.length||ups.length;
+ const navMap={prices:['services'],team:['team'],media:['media'],clinic:['settings']};$$('[data-nav]').forEach(n=>n.classList.toggle('dirty',navMap[n.dataset.nav].some(k=>keys.includes(k))));
+ let cls='',html='';
+ if(S.saving){html='<span class="spin"></span><div class="msg"><b>Publishing your changes…</b><span>'+esc(S.saving===true?'Please keep this page open.':S.saving)+'</span></div>'}
+ else if(dirty){html='<div class="msg"><b>You have unsaved changes</b><span>'+esc(summary(keys,ups).join(' · '))+'</span></div><button class="btn ghost sm" data-act="discard">Undo all</button><button class="btn" data-act="save">Save &amp; publish</button>'}
+ else if(S.status&&S.status.t==='wait'){html='<span class="spin"></span><div class="msg"><b>Saved. Your website is updating…</b><span>This usually takes under a minute.</span></div>'}
+ else if(S.status&&S.status.t==='live'){cls='good';html='<div class="msg"><b>✓ Your website is updated</b><span>Changes are live for everyone.</span></div><a class="btn sm" href="/" target="_blank" rel="noopener">View website</a><button class="btn ghost sm" data-act="dismiss">Close</button>'}
+ else if(S.status&&S.status.t==='slow'){html='<div class="msg"><b>Saved</b><span>The website is taking longer than usual to update. Check it again in a few minutes.</span></div><button class="btn ghost sm" data-act="dismiss">Close</button>'}
+ else if(S.status&&S.status.t==='err'){cls='bad';html='<div class="msg"><b>Couldn’t save</b><span>'+esc(S.status.m)+'</span></div><button class="btn sm" data-act="retry">Try again</button>'}
+ b.className='savebar'+(html?' show':'')+(cls?' '+cls:'');b.innerHTML=html}
+async function save(){if(S.saving)return;const keys=dirtyKeys(),ups=pendingUploads();if(!keys.length&&!ups.length)return;
+ const act=document.activeElement;if(act&&act.matches&&act.matches('[data-money]'))act.blur();
+ S.status=null;S.saving=true;updateBar();
+ try{
+  if(!DEMO){for(const k of keys){const j=await gh('/contents/'+FILES[k]+'?ref=main');if(j.sha!==S.sha[FILES[k]]){S.saving=false;updateBar();
+   if(!await ask('This was changed somewhere else','Your '+FILE_LABEL[k].toLowerCase()+' were updated from another device or the advanced editor after you opened this page. Saving now will replace that version with yours.','Save mine anyway',true)){return}S.saving=true;updateBar()}}}
+  const files=ups.map(p=>({path:p,b64:S.uploads[p].b64})).concat(keys.map(k=>{const text=JSON.stringify(S.data[k],null,2)+'\n';return {path:FILES[k],b64:b64enc(text),text,k}}));
+  const total=files.length;
+  await commitFiles(files,'Website update from the dashboard: '+summary(keys,ups).join(', '),(n,t)=>{if(t>2){S.saving='Uploading '+n+' of '+t+'…';updateBar()}});
+  files.forEach(f=>{if(f.k){S.orig[f.k]=JSON.stringify(S.data[f.k]);if(f.sha)S.sha[f.path]=f.sha}});ups.forEach(p=>{S.uploads[p].saved=true;S.uploads[p].b64=''});
+  S.saving=false;S.status={t:'wait'};updateBar();
+  const chk=files.find(f=>f.k)||files[0];watchLive(chk,total)}
+ catch(err){S.saving=false;const s=err.status;
+  S.status={t:'err',m:s===401||s===403?'Your sign-in has expired. Sign out, sign back in, then press Save again. Your changes are still here.':s===413||s===422&&/large|size/i.test(err.message)?'One of the files is too large. Try a smaller photo or a shorter video.':s===0?'Check your internet connection, then try again. Your changes are still here.':'Something went wrong ('+(s||'error')+'). Your changes are still here, so try again in a moment.'};
+  updateBar()}}
+async function watchLive(f,total){const started=Date.now(),url='/'+f.path;
+ if(DEMO){setTimeout(()=>{if(S.status&&S.status.t==='wait'){S.status={t:'live'};updateBar()}},1200);return}
+ const want=f.text?JSON.stringify(JSON.parse(f.text)):null;
+ const tick=async()=>{if(!S.status||S.status.t!=='wait')return;
+  try{const r=await fetch(url+'?v='+Date.now(),{cache:'no-store'});if(r.ok){if(!want||JSON.stringify(await r.json())===want){S.status={t:'live'};updateBar();setTimeout(()=>{if(S.status&&S.status.t==='live'){S.status=null;updateBar()}},12000);return}}}catch(e){}
+  if(Date.now()-started>240000){S.status={t:'slow'};updateBar();return}setTimeout(tick,4000)};
+ setTimeout(tick,6000)}
+
+/* ================= start ================= */
+function loginScreen(msg){$('#app').innerHTML='<div class="login"><div class="card"><img src="/img/badge.svg" alt=""><h1>Clinic dashboard</h1><p>'+(msg?esc(msg):'Sign in to update your prices, team, photos and videos.')+'</p><button class="btn" id="signin">Sign in</button><small>Forgot your password? Click Sign in, then “Forgot password?”.</small></div></div>';
+ $('#signin').onclick=()=>netlifyIdentity.open('login')}
+let booted=false;
+async function boot(user){if(booted)return;booted=true;S.user=user;
+ $('#app').innerHTML='<div class="loading"><div><div class="spin"></div>Loading your website…</div></div>';
+ try{const ent=Object.entries(FILES),res=await Promise.all(ent.map(([,p])=>readFile(p)));
+  ent.forEach(([k,p],i)=>{let d={};try{d=JSON.parse(res[i].text)}catch(e){}S.data[k]=normalize(k,d);S.orig[k]=JSON.stringify(S.data[k]);S.sha[p]=res[i].sha})}
+ catch(err){booted=false;$('#app').innerHTML='<div class="login"><div class="card"><img src="/img/badge.svg" alt=""><h1>Can’t load</h1><p>'+(err.status===401||err.status===403?'Your account doesn’t have access to edit the website yet. Ask Ziad to check your invite.':'The dashboard couldn’t load your website’s content. Check your internet connection and refresh the page.')+'</p><button class="btn" onclick="location.reload()">Refresh</button></div></div>';return}
+ const h=location.hash.slice(1);if(['prices','team','media','clinic'].includes(h))S.view=h;
+ shell()}
+if(DEMO){window.__S=S;boot({email:'demo@localhost',user_metadata:{full_name:'Shania Burger'}})}
+else if(window.netlifyIdentity){const ni=window.netlifyIdentity;let seen=false;
+ ni.on('init',u=>{seen=true;if(u)boot(u);else loginScreen()});
+ ni.on('login',u=>{ni.close();boot(u)});
+ ni.on('logout',()=>{booted=false;S.orig={};loginScreen('You’re signed out.')});
+ ni.on('error',e=>console.warn(e));
+ window.addEventListener('load',()=>setTimeout(()=>{if(!seen&&!booted){const u=ni.currentUser();if(u)boot(u);else loginScreen()}},1500))}
+else{$('#app').innerHTML='<div class="login"><div class="card"><h1>Can’t connect</h1><p>The sign-in service didn’t load. Check your internet connection and refresh.</p></div></div>'}
+})();
+</script>
+</body>
+</html>
