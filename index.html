@@ -1448,12 +1448,14 @@ function applyTeam(d){const L=d&&Array.isArray(d.members)?d.members.filter(m=>m&
   const g=txt(m.group);TEAM.push({id:id,name:txt(m.name),first:first,ini:first.charAt(0).toUpperCase(),role:txt(m.title),feat:g==='featured'?1:0,grp:g==='care'||g==='skin'?g:'inj',
    img:mpath(m.photo),av:mpath(m.face_photo)||mpath(m.photo),alt:txt(m.photo_description)||txt(m.name),ig:txt(m.instagram).replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/\/.*$/,''),
    bio:txt(m.bio),janeStaff:/^https?:\/\//.test(txt(m.jane_link))?txt(m.jane_link):''})})}
+/* a bare number like 300 or 1,200 is shown as a price: $300, $1,200 */
+const priceTxt=t=>{const m=t.replace(/[$,\s]/g,'');if(/^\d+(\.\d{1,2})?$/.test(m)&&/^\$?\s*[\d,]+(\.\d{1,2})?$/.test(t)){const n=Number(m);return '$'+n.toLocaleString('en-CA',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}return t};
 function applyServices(d){if(!d)return;const out=[],ids=new Set();
  CATS.forEach(c=>{const L=d[c[0]];
   if(!Array.isArray(L)){SERVICES.filter(s=>s.c===c[0]).forEach(s=>{ids.add(s.id);out.push(s)});return}
   L.forEach(it=>{if(!it||it.show===false||!txt(it.name))return;let id=txt(it.id)||slug(it.name)||'treatment';while(ids.has(id))id+='-2';ids.add(id);
    const who={};(Array.isArray(it.offered_by)?it.offered_by:[]).forEach(o=>{const k=slug(o&&o.member);if(k&&MEM(k))who[k]=/^https?:\/\//.test(txt(o.jane_link))?txt(o.jane_link):0});
-   const pr=txt(it.price),pp=txt(it.promo_price),mins=parseInt(it.minutes,10);
+   const pr=priceTxt(txt(it.price)),pp=priceTxt(txt(it.promo_price)),mins=parseInt(it.minutes,10);
    out.push({id:id,c:c[0],n:txt(it.name),d:mins>0?mins:null,dl:txt(it.duration_note),p:null,l:pr||'Quoted at visit',s:who,anyLink:/^https?:\/\//.test(txt(it.first_available_link))?txt(it.first_available_link):'',promo:!!(it.promo_on&&pp),pl:it.promo_on&&pp?pp:null})})});
  SERVICES.length=0;out.forEach(s=>SERVICES.push(s))}
 function applyMedia(d){if(!d)return;
