@@ -1,0 +1,14 @@
+{
+  "phone": "519-630-3558",
+  "email": "skin.collective@outlook.com",
+  "instagram": "skincollectiveclinic",
+  "address_line_1": "2386 Main Street East, Unit 5",
+  "address_line_2": "London, Ontario N6P 1A9",
+  "booking_site": "https://nurseshania.janeapp.com",
+  "booking_fee": "$50 + tax",
+  "cancellation_hours": 48,
+  "promo_banner": {
+    "show": true,
+    "text": "Holiday promotions are on now: lip filler, Botox, NCTF® and microneedling packages."
+  }
+}

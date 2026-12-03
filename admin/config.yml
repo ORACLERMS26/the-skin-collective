@@ -1,0 +1,539 @@
+# The Skin Collective admin (Decap CMS), opens at /admin
+# Content lives in data/*.json; photos and videos upload to img/
+backend:
+  name: git-gateway
+  branch: main
+media_folder: img
+public_folder: /img
+logo_url: /img/badge.svg
+collections:
+- name: website
+  label: Website
+  editor:
+    preview: false
+  files:
+  - name: services
+    label: Treatments & prices
+    file: data/services.json
+    description: Add, remove or edit treatments, prices and promotions. Press Publish and the website updates in about a minute.
+    fields:
+    - label: Consultations
+      name: consult
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}  ·  {{fields.price}}'
+      label_singular: treatment
+      fields: &id001
+      - label: ID
+        name: id
+        widget: hidden
+        required: false
+      - label: Treatment name
+        name: name
+        widget: string
+      - label: Regular price
+        name: price
+        widget: string
+        hint: 'Examples: $350 · $10 per unit · From $475 · Quoted at visit'
+      - label: Promotion on
+        name: promo_on
+        widget: boolean
+        default: false
+      - label: Promotion price
+        name: promo_price
+        widget: string
+        required: false
+        hint: Shown instead of the regular price while the promotion is on, e.g. $299
+      - label: Length (minutes)
+        name: minutes
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - label: Length note
+        name: duration_note
+        widget: string
+        required: false
+        hint: Optional, shown when there is no length in minutes, e.g. 3 sessions
+      - label: Who offers it
+        name: offered_by
+        widget: list
+        summary: '{{fields.member}}'
+        hint: Add each team member who does this treatment.
+        fields:
+        - label: Team member
+          name: member
+          widget: relation
+          collection: website
+          file: team
+          search_fields:
+          - members.*.name
+          - members.*.first_name
+          value_field: members.*.first_name
+          display_fields:
+          - members.*.name
+        - label: Jane link for this treatment
+          name: jane_link
+          widget: string
+          required: false
+          hint: On your Jane booking site, click this person, click the treatment, then copy the address from the browser. If left empty, the button opens their Jane page.
+      - label: “First available” Jane link (optional)
+        name: first_available_link
+        widget: string
+        required: false
+        hint: Jane link that shows every person who offers this treatment. Leave empty to hide the “First available” choice.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
+    - label: Injectables
+      name: inj
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}  ·  {{fields.price}}'
+      label_singular: treatment
+      fields: *id001
+    - label: Skin boosters
+      name: boost
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}  ·  {{fields.price}}'
+      label_singular: treatment
+      fields: *id001
+    - label: Skin rejuvenation
+      name: skin
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}  ·  {{fields.price}}'
+      label_singular: treatment
+      fields: *id001
+    - label: Facials & peels
+      name: facial
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}  ·  {{fields.price}}'
+      label_singular: treatment
+      fields: *id001
+    - label: Lash & brow
+      name: lash
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}  ·  {{fields.price}}'
+      label_singular: treatment
+      fields: *id001
+    - label: Wellness injections
+      name: well
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}  ·  {{fields.price}}'
+      label_singular: treatment
+      fields: *id001
+    - label: For injectors
+      name: pro
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}  ·  {{fields.price}}'
+      label_singular: treatment
+      fields: *id001
+  - name: team
+    label: Team
+    file: data/team.json
+    description: Add, remove or reorder team members (drag to reorder). Turn off “Show on the website” to hide someone without deleting them. Treatments are linked to people by first name.
+    fields:
+    - label: Team members
+      name: members
+      widget: list
+      collapsed: true
+      summary: '{{fields.name}}  ·  {{fields.title}}'
+      label_singular: team member
+      fields:
+      - label: Full name, as shown
+        name: name
+        widget: string
+        hint: e.g. Natasha Blackley, RN
+      - label: First name
+        name: first_name
+        widget: string
+        hint: Used on buttons like “Book with Natasha” and to link treatments to this person.
+      - label: Title
+        name: title
+        widget: string
+        hint: e.g. Nurse Injector
+      - label: Section on the Team page
+        name: group
+        widget: select
+        default: inj
+        options:
+        - label: Featured (large section at the top)
+          value: featured
+        - label: Nurse injectors
+          value: inj
+        - label: Skin team
+          value: skin
+        - label: Patient care
+          value: care
+      - label: Photo
+        name: photo
+        widget: image
+        required: false
+        hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+      - label: Close-up face photo (optional)
+        name: face_photo
+        widget: image
+        required: false
+        hint: Used for the small round pictures. If empty, the main photo is used.
+      - label: Photo description
+        name: photo_description
+        widget: string
+        required: false
+        hint: A few words describing the photo, read aloud to people using screen readers.
+      - label: Bio
+        name: bio
+        widget: text
+        hint: Leave a blank line between paragraphs.
+      - label: Instagram handle (optional)
+        name: instagram
+        widget: string
+        required: false
+        hint: e.g. nurse.shania
+      - label: Jane booking page
+        name: jane_link
+        widget: string
+        required: false
+        hint: Open this person on your Jane booking site and copy the address from the browser.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
+  - name: media
+    label: Photos & videos
+    file: data/media.json
+    description: Swap any photo on the site, the Instagram grid and the homepage videos.
+    fields:
+    - label: Page photos
+      name: page_photos
+      widget: object
+      collapsed: true
+      fields:
+      - label: Homepage · top photo (arch)
+        name: hero
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Homepage · “I’m Shania” photo
+        name: about
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Homepage · Meet the Collective photo
+        name: teamArch
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Homepage · excellence section, photo 1
+        name: injecting
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Homepage · excellence section, photo 2 (arch)
+        name: chair
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Homepage · consultation banner background
+        name: receptionArch
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Team page · top photo
+        name: teamGroup
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Shop page · top photo
+        name: shelf
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Shop page · skin assessment photo
+        name: shelfReach
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Visit page · main photo
+        name: storefront
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Visit page · small photo 1
+        name: reception
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Visit page · small photo 2 (arch)
+        name: lounge
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+      - label: Visit page · small photo 3
+        name: room
+        widget: object
+        collapsed: true
+        fields:
+        - label: Photo
+          name: image
+          widget: image
+          required: false
+          hint: JPG or PNG. Phone photos are fine; under 2 MB keeps the site fast.
+        - label: Photo description
+          name: description
+          widget: string
+          required: false
+    - label: Treatment category photos
+      name: category_photos
+      widget: object
+      collapsed: true
+      fields:
+      - label: Consultations
+        name: consult
+        widget: image
+        required: false
+      - label: Injectables
+        name: inj
+        widget: image
+        required: false
+      - label: Skin boosters
+        name: boost
+        widget: image
+        required: false
+      - label: Skin rejuvenation
+        name: skin
+        widget: image
+        required: false
+      - label: Facials & peels
+        name: facial
+        widget: image
+        required: false
+      - label: Lash & brow
+        name: lash
+        widget: image
+        required: false
+      - label: Wellness injections
+        name: well
+        widget: image
+        required: false
+      - label: For injectors
+        name: pro
+        widget: image
+        required: false
+    - label: Homepage videos
+      name: videos
+      widget: list
+      collapsed: true
+      summary: '{{fields.title}}'
+      label_singular: video
+      hint: Shown in the scrolling film strip on the homepage.
+      fields:
+      - label: Video file
+        name: video
+        widget: file
+        required: false
+        hint: MP4 filmed vertically (9:16), ideally under 20 MB.
+      - label: Cover photo
+        name: poster
+        widget: image
+        required: false
+        hint: Shown before the video plays.
+      - label: Title
+        name: title
+        widget: string
+      - label: Small label
+        name: tag
+        widget: string
+        required: false
+        hint: e.g. Injectables, With Sierra
+    - label: Instagram grid (Social page)
+      name: instagram_grid
+      widget: list
+      collapsed: true
+      max: 9
+      summary: '{{fields.label}}'
+      label_singular: photo
+      fields:
+      - label: Photo
+        name: image
+        widget: image
+      - label: Label
+        name: label
+        widget: string
+        hint: Shown when someone hovers the photo, e.g. Lip filler
+    - label: Before & after preview (Treatments page)
+      name: before_after
+      widget: list
+      collapsed: true
+      max: 3
+      summary: '{{fields.description}}'
+      label_singular: photo
+      fields:
+      - label: Photo
+        name: image
+        widget: image
+        hint: Only use photos the client has given permission to share.
+      - label: Photo description
+        name: description
+        widget: string
+        required: false
+  - name: settings
+    label: Clinic details & promotions
+    file: data/settings.json
+    fields:
+    - label: Phone
+      name: phone
+      widget: string
+    - label: Email
+      name: email
+      widget: string
+    - label: Clinic Instagram handle
+      name: instagram
+      widget: string
+      hint: e.g. skincollectiveclinic
+    - label: Address line 1
+      name: address_line_1
+      widget: string
+    - label: Address line 2
+      name: address_line_2
+      widget: string
+      required: false
+    - label: Jane booking site
+      name: booking_site
+      widget: string
+      hint: e.g. https://nurseshania.janeapp.com
+    - label: Booking fee
+      name: booking_fee
+      widget: string
+      hint: e.g. $50 + tax
+    - label: Cancellation notice (hours)
+      name: cancellation_hours
+      widget: number
+      value_type: int
+      min: 0
+    - label: Promotion banner (Treatments page)
+      name: promo_banner
+      widget: object
+      fields:
+      - label: Show the banner
+        name: show
+        widget: boolean
+        default: false
+      - label: Banner text
+        name: text
+        widget: string
+        required: false

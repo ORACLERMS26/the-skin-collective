@@ -1,0 +1,162 @@
+{
+  "page_photos": {
+    "hero": {
+      "image": "/img/shania-reception.jpg",
+      "description": "Nurse Shania at the reception desk beneath the lit Skin Collective arch"
+    },
+    "about": {
+      "image": "/img/shania-desk.jpg",
+      "description": "Nurse Shania smiling at the clinic's reception desk"
+    },
+    "teamArch": {
+      "image": "/img/team-arch.jpg",
+      "description": "The Skin Collective team in front of the clinic's arched doorway"
+    },
+    "injecting": {
+      "image": "/img/shania-injecting.jpg",
+      "description": "Nurse Shania performing an injectable treatment"
+    },
+    "chair": {
+      "image": "/img/treatment-chair.jpg",
+      "description": "A nurse with a client in the treatment chair"
+    },
+    "receptionArch": {
+      "image": "/img/treatment-room.jpg",
+      "description": ""
+    },
+    "teamGroup": {
+      "image": "/img/team-group.jpg",
+      "description": "The Skin Collective team in front of the product shelves"
+    },
+    "shelf": {
+      "image": "/img/shelf.jpg",
+      "description": "The clinic's skincare shelves"
+    },
+    "shelfReach": {
+      "image": "/img/shelf-reach.jpg",
+      "description": "A team member reaching for a product on the clinic shelves"
+    },
+    "storefront": {
+      "image": "/img/storefront.jpg",
+      "description": "The Skin Collective storefront on Main Street East"
+    },
+    "reception": {
+      "image": "/img/reception.jpg",
+      "description": "Reception with the lit Skin Collective arch"
+    },
+    "lounge": {
+      "image": "/img/lounge.jpg",
+      "description": "The lounge beside the product shelves"
+    },
+    "room": {
+      "image": "/img/waiting-chairs.jpg",
+      "description": "Waiting chairs beside a potted olive tree"
+    }
+  },
+  "category_photos": {
+    "consult": "/img/prep.jpg",
+    "inj": "/img/lips.jpg",
+    "boost": "/img/injecting-2.jpg",
+    "skin": "/img/resurfacing.jpg",
+    "facial": "/img/hydrafacial.jpg",
+    "lash": "/img/brow.jpg",
+    "well": "/img/vial.jpg",
+    "pro": "/img/shania-injecting.jpg"
+  },
+  "before_after": [
+    {
+      "image": "/img/lips.jpg",
+      "description": "Lip filler treatment"
+    },
+    {
+      "image": "/img/under-eye.jpg",
+      "description": "Under-eye treatment"
+    },
+    {
+      "image": "/img/facial-glow.jpg",
+      "description": "Facial treatment"
+    }
+  ],
+  "instagram_grid": [
+    {
+      "image": "/img/shania-injecting.jpg",
+      "label": "Injectables"
+    },
+    {
+      "image": "/img/lips.jpg",
+      "label": "Lip filler"
+    },
+    {
+      "image": "/img/facial-glow.jpg",
+      "label": "Facials"
+    },
+    {
+      "image": "/img/reception-arch.jpg",
+      "label": "The clinic"
+    },
+    {
+      "image": "/img/under-eye.jpg",
+      "label": "Under-eye"
+    },
+    {
+      "image": "/img/serum.jpg",
+      "label": "Medical-grade skincare"
+    },
+    {
+      "image": "/img/led.jpg",
+      "label": "LED therapy"
+    },
+    {
+      "image": "/img/hydrafacial.jpg",
+      "label": "HydraFacial®"
+    },
+    {
+      "image": "/img/team-arch.jpg",
+      "label": "The team"
+    }
+  ],
+  "videos": [
+    {
+      "video": "",
+      "poster": "/img/reception-arch.jpg",
+      "title": "Inside the clinic",
+      "tag": "The clinic"
+    },
+    {
+      "video": "",
+      "poster": "/img/lips.jpg",
+      "title": "Lip filler, start to finish",
+      "tag": "Injectables"
+    },
+    {
+      "video": "",
+      "poster": "/img/hydrafacial.jpg",
+      "title": "Signature HydraFacial®",
+      "tag": "With Sierra"
+    },
+    {
+      "video": "",
+      "poster": "/img/resurfacing.jpg",
+      "title": "Skin resurfacing",
+      "tag": "Skin rejuvenation"
+    },
+    {
+      "video": "",
+      "poster": "/img/facial-glow.jpg",
+      "title": "Facial glow",
+      "tag": "Facials & peels"
+    },
+    {
+      "video": "",
+      "poster": "/img/team-arch.jpg",
+      "title": "Meet the collective",
+      "tag": "The team"
+    },
+    {
+      "video": "",
+      "poster": "/img/under-eye.jpg",
+      "title": "Under-eye refresh",
+      "tag": "Skin boosters"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "members": [
+    {
+      "name": "Shania Burger, RPN",
+      "first_name": "Shania",
+      "title": "Founder & owner · Aesthetic nurse specialist",
+      "group": "featured",
+      "photo": "/img/shania-desk-arch.jpg",
+      "face_photo": "/img/shania-face.jpg",
+      "photo_description": "Shania Burger at the clinic's reception desk",
+      "bio": "I'm Shania, the founder of The Skin Collective in London, Ontario. I spent three years in acute care nursing before moving into aesthetics full-time, and I've now been injecting for over five years. I opened The Skin Collective because I wanted to bring together two things I love: subtle, natural-looking enhancements and helping people feel good in their skin.\n\nThe part of my work I value most is the trust I build with my patients over time. I start by listening to what you'd like to change and what you already love about your features. I only recommend treatments I stand behind, and if I feel something isn't right for you, I'll tell you why. Sometimes the best advice I can give is to wait or do a little less.\n\nI've invested significantly in advanced training throughout my career, and I continue to make education a priority as techniques and research evolve. Today, I'm proud to lead a team that shares the same thoughtful approach to injectables and skin health that inspired me to open The Skin Collective in the first place.",
+      "instagram": "nurse.shania",
+      "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1",
+      "show": true
+    },
+    {
+      "name": "Sierra Burger",
+      "first_name": "Sierra",
+      "title": "Skin therapist",
+      "group": "featured",
+      "photo": "/img/team-sierra.jpg",
+      "face_photo": "/img/sierra-face.jpg",
+      "photo_description": "Sierra Burger seated in the clinic",
+      "bio": "Sierra is passionate about skin health and helping clients achieve healthy, glowing skin through personalized treatments and education. She offers a variety of advanced treatments, including microneedling, BioRePeel, chemical peels, and Hydrafacials. She takes a personalized, results-driven approach to skincare, focusing on each client's individual concerns and goals. Sierra believes that education and proper at-home skincare are just as important as professional treatments and is dedicated to helping every client feel confident and comfortable in their skin.",
+      "instagram": "sierra.skintherapist",
+      "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5",
+      "show": true
+    },
+    {
+      "name": "Natasha Blackley, RN",
+      "first_name": "Natasha",
+      "title": "Nurse injector",
+      "group": "inj",
+      "photo": "/img/team-natasha.jpg",
+      "face_photo": "/img/natasha-face.jpg",
+      "photo_description": "",
+      "bio": "What began as a passion for beauty quickly evolved into something deeper. With 10 years of experience as a Registered Nurse working in the ER, Natasha has always been drawn to patient care, precision, and the power of transformation. After starting her journey in the beauty industry with lash extensions, she discovered a greater purpose in medical aesthetics — one that bridges her clinical expertise with her love for skin, anatomy, and self-confidence.\n\nOver the last 6 years, Natasha has pursued advanced training in facial anatomy, dermal filler, Botox, as well as the art of facial balancing. Her approach is rooted in results, safety, and education — empowering clients to feel informed, seen, and confident in their skin. For Natasha, this isn't just about looking good — it's about redefining beauty through care, integrity, and expertise.",
+      "instagram": "",
+      "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8",
+      "show": true
+    },
+    {
+      "name": "Amie Santos, RPN",
+      "first_name": "Amie",
+      "title": "Nurse injector",
+      "group": "inj",
+      "photo": "/img/team-amie.jpg",
+      "face_photo": "/img/amie-face.jpg",
+      "photo_description": "",
+      "bio": "I'm Amie, a Registered Practical Nurse with a background in medical aesthetics and a passion for helping others feel confident and beautiful in their own skin. Combining my medical knowledge, artistic eye, and attention to detail, I believe aesthetic treatments should enhance your natural features while maintaining a balanced, refined look.\n\nWith a background in skincare and experience in medical nursing, I bring a thoughtful, patient-centred approach to every treatment. I'm committed to ongoing education, personalized care, and creating a comfortable experience where every client feels heard, confident, and cared for.\n\nMy philosophy is simple: subtle enhancements, beautiful results, and confidence that comes from feeling like the best version of yourself.",
+      "instagram": "",
+      "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11",
+      "show": true
+    },
+    {
+      "name": "Christina",
+      "first_name": "Christina",
+      "title": "Patient care manager",
+      "group": "care",
+      "photo": "",
+      "face_photo": "/img/christina-face.jpg",
+      "photo_description": "",
+      "bio": "Christina helps make each visit to The Skin Collective feel welcoming and well organized. She oversees day-to-day patient care coordination, helps patients navigate their appointments, and keeps communication running smoothly between patients and our team. Whether you're booking your first visit or reaching out with a question after an appointment, Christina is here to help you feel informed and taken care of.",
+      "instagram": "",
+      "jane_link": "",
+      "show": true
+    },
+    {
+      "name": "Savanna",
+      "first_name": "Savanna",
+      "title": "Patient care coordinator",
+      "group": "care",
+      "photo": "",
+      "face_photo": "",
+      "photo_description": "",
+      "bio": "Savanna is one of the friendly faces you'll see when you arrive at The Skin Collective. She helps with booking, check-in, and day-to-day questions, and supports our team in keeping appointments running smoothly. From greeting you at the front desk to helping you find a time for your next visit, Savanna helps make your time at the clinic feel easy and welcoming.",
+      "instagram": "",
+      "jane_link": "",
+      "show": true
+    }
+  ]
+}

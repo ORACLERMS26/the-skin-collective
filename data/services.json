@@ -1,0 +1,1421 @@
+{
+  "consult": [
+    {
+      "id": "consult-clinic",
+      "name": "In-clinic consultation",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "Consult fee applies",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/9"
+        },
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/9"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/396"
+        }
+      ],
+      "first_available_link": "https://nurseshania.janeapp.com/#/discipline/5/treatment/9",
+      "show": true
+    },
+    {
+      "id": "consult-virtual",
+      "name": "Virtual consultation",
+      "minutes": 20,
+      "duration_note": "",
+      "price": "Consult fee applies",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/126"
+        },
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/126"
+        }
+      ],
+      "first_available_link": "https://nurseshania.janeapp.com/#/discipline/5/treatment/126",
+      "show": true
+    },
+    {
+      "id": "followup",
+      "name": "Botox follow-up (2 weeks after)",
+      "minutes": 15,
+      "duration_note": "",
+      "price": "Free",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/14"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/400"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/403"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    }
+  ],
+  "inj": [
+    {
+      "id": "tox",
+      "name": "Botox®, Dysport® & Xeomin®",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$10 per unit",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/313"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/318"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/388"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "tox-return",
+      "name": "Neuromodulator visit, returning clients",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$10 per unit",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/337"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/322"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/389"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "lip-half",
+      "name": "Lip filler, half syringe",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$350",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/379"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/379"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/390"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "lip-full",
+      "name": "Lip filler, full syringe",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$550",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/16"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/16"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/391"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "minilip",
+      "name": "Mini lip filler, returning clients",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$200",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/133"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "lipflip",
+      "name": "Lip flip",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$150",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/18"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/316"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "balance",
+      "name": "Full-syringe facial balancing",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$570",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/323"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/307"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "cheek",
+      "name": "Cheek contour, sculpt & lift",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$570",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/11"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "chin",
+      "name": "Chin contour",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$570",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/12"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/397"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "chinshadow",
+      "name": "Chin enhancement & shadowing",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$570",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/242"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "jaw",
+      "name": "Jawline contouring",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$570",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/15"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "smile",
+      "name": "Smile line filler",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$570",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/140"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "undereye",
+      "name": "Under-eye filler",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$550",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/324"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "eyelight",
+      "name": "Restylane® Eyelight, under-eyes",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$550",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/332"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/320"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "radiant",
+      "name": "Radiant eyes treatment",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$580",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/368"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "brighten",
+      "name": "Brighten + anti-aging under-eye",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$550",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/370"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "sculptra",
+      "name": "Sculptra® biostimulator",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$750",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/380"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "radiesse",
+      "name": "RADIESSE® collagen-stimulating filler",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$750",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/166"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/166"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "gummy",
+      "name": "Gummy smile correction",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$150",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/59"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "nosetip",
+      "name": "Nasal tip lift",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$150",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/60"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "browtox",
+      "name": "Brow lift with Botox®",
+      "minutes": 20,
+      "duration_note": "",
+      "price": "$150",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/139"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "flipnose",
+      "name": "Lip flip + nasal tip lift",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$200",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/155"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "dissolve",
+      "name": "Filler dissolving",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$150",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/13"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "belkyra",
+      "name": "Belkyra® fat dissolving",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$450",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/8"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "belkyra2",
+      "name": "Belkyra®, additional session",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$300",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/32"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    }
+  ],
+  "boost": [
+    {
+      "id": "nctf",
+      "name": "NCTF® 135 HA full-face rejuvenation",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$500",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/415"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/434"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/437"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "nctf-eye",
+      "name": "NCTF® 135 HA under-eye revitalization",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$400",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/428"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/435"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/436"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "nctf-eye3",
+      "name": "NCTF® 135 HA under-eye, package of 3",
+      "minutes": null,
+      "duration_note": "3 sessions",
+      "price": "$900",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/416"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/416"
+        },
+        {
+          "member": "Amie",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/11/treatment/438"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "skinvive-cheek",
+      "name": "SkinVive™ cheek glow boost",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$475",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/250"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "skinvive",
+      "name": "SkinVive™ face & neck radiance",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$700",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/141"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/399"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "skinvive-multi",
+      "name": "SkinVive™ multi-area",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$700",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/251"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "skb-face",
+      "name": "Restylane® Skinboosters, face",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$695",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/45"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "skb-fn",
+      "name": "Restylane® Skinboosters, face & neck",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$995",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/42"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "skb-hands",
+      "name": "Restylane® Skinboosters Vital, hands",
+      "minutes": null,
+      "duration_note": "",
+      "price": "$695",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/44"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "skb-neck",
+      "name": "Restylane® Skinboosters Vital Light, neck",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "Quoted at visit",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/43"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "renew-eye",
+      "name": "RENEW® under-eye hydration",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$550",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/265"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "renew-lip",
+      "name": "RENEW® lip hydration & perioral refresh",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$550",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/266"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "renew-combo",
+      "name": "RENEW® eyes + lips",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "Quoted at visit",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/267"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    }
+  ],
+  "skin": [
+    {
+      "id": "micro",
+      "name": "Microneedling, face",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$300",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/410"
+        },
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/410"
+        }
+      ],
+      "first_available_link": "https://nurseshania.janeapp.com/#/discipline/18/treatment/410",
+      "show": true
+    },
+    {
+      "id": "micro-abd",
+      "name": "Microneedling, abdomen",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$325",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/216"
+        },
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/216"
+        }
+      ],
+      "first_available_link": "https://nurseshania.janeapp.com/#/discipline/18/treatment/216",
+      "show": true
+    },
+    {
+      "id": "micro-nctf",
+      "name": "Microneedling + NCTF® boost",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$500",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/425"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "prp-micro",
+      "name": "PRP + microneedling, face",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$550",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/21"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "prp-micro-neck",
+      "name": "PRP + microneedling, face & neck",
+      "minutes": 75,
+      "duration_note": "",
+      "price": "$599",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/220"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "prp-micro-dec",
+      "name": "PRP + microneedling, face, neck & décolleté",
+      "minutes": 75,
+      "duration_note": "",
+      "price": "$649",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/221"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "prp-eye",
+      "name": "PRP under-eye (tear trough)",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$500",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/25"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/319"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "prp-hair",
+      "name": "PRP hair restoration",
+      "minutes": 75,
+      "duration_note": "",
+      "price": "$500",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/24"
+        },
+        {
+          "member": "Natasha",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/8/treatment/341"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "tixel-eye",
+      "name": "Tixel® eyes & crow's feet",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$399",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/272"
+        },
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/272"
+        }
+      ],
+      "first_available_link": "https://nurseshania.janeapp.com/#/discipline/33/treatment/272",
+      "show": true
+    },
+    {
+      "id": "tixel-face",
+      "name": "Tixel® full-face resurfacing",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$649",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/273"
+        },
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/273"
+        }
+      ],
+      "first_available_link": "https://nurseshania.janeapp.com/#/discipline/33/treatment/273",
+      "show": true
+    },
+    {
+      "id": "tixel-stomach",
+      "name": "Tixel® stomach skin tightening",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "Quoted at visit",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/278"
+        },
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/278"
+        }
+      ],
+      "first_available_link": "https://nurseshania.janeapp.com/#/discipline/33/treatment/278",
+      "show": true
+    },
+    {
+      "id": "biorepeel",
+      "name": "BioRePeel full facial",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$260",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/297"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "bio-micro",
+      "name": "Microneedling + BioRePeel",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$599",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/411"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "bio-micro-fnc",
+      "name": "BioRePeel + microneedling, face, neck & chest",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$700",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/408"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    }
+  ],
+  "facial": [
+    {
+      "id": "hydra-sig",
+      "name": "Signature HydraFacial®",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$200",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/336"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "hydra-deluxe",
+      "name": "Deluxe HydraFacial®",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$250",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/106"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "hydra-preg",
+      "name": "Pregnancy-safe HydraFacial® with dermaplaning",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$230",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/271"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "assess",
+      "name": "Skin assessment facial (not sure what to book?)",
+      "minutes": 75,
+      "duration_note": "",
+      "price": "$50",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/346"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "sigfacial",
+      "name": "Signature facial",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$125",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/345"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "glow",
+      "name": "The Ultimate Glow Facial",
+      "minutes": 75,
+      "duration_note": "",
+      "price": "$150",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/238"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "derma",
+      "name": "Dermaplaning facial",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$100",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/195"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "vivier",
+      "name": "Vivier chemical peel",
+      "minutes": 30,
+      "duration_note": "",
+      "price": "$140",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/29"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "algae",
+      "name": "Algae peel",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$200",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/206"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "teenpeel",
+      "name": "Teen acne chemical peel",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$120",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/413"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "teenfacial",
+      "name": "Teen facial",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$80",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/412"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "led",
+      "name": "LED red light therapy",
+      "minutes": 20,
+      "duration_note": "",
+      "price": "$50",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/421"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    }
+  ],
+  "lash": [
+    {
+      "id": "browlam",
+      "name": "Brow lamination",
+      "minutes": 60,
+      "duration_note": "",
+      "price": "$75",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/419"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "browlift",
+      "name": "Brow lift",
+      "minutes": 15,
+      "duration_note": "",
+      "price": "$150",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/405"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "lashlift",
+      "name": "Korean lash lift & tint",
+      "minutes": null,
+      "duration_note": "",
+      "price": "$100",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/414"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "lashbrow",
+      "name": "Korean lash lift, tint & brow",
+      "minutes": null,
+      "duration_note": "",
+      "price": "$150",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/420"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    }
+  ],
+  "well": [
+    {
+      "id": "b12",
+      "name": "Vitamin B12 injection",
+      "minutes": 15,
+      "duration_note": "",
+      "price": "$50",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/10"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "mic",
+      "name": "MIC + B12 lipotropic injection",
+      "minutes": 15,
+      "duration_note": "",
+      "price": "$60",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/138"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
+      "id": "biotin",
+      "name": "Biotin (B7) injection",
+      "minutes": 15,
+      "duration_note": "",
+      "price": "$50",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/252"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    }
+  ],
+  "pro": [
+    {
+      "id": "mentor",
+      "name": "Injector mentorship & guidance call",
+      "minutes": 45,
+      "duration_note": "",
+      "price": "$300",
+      "promo_on": false,
+      "promo_price": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": "https://nurseshania.janeapp.com/#/staff_member/1/treatment/354"
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    }
+  ]
+}
