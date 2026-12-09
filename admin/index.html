@@ -338,8 +338,8 @@ const FILES={services:'data/services.json',team:'data/team.json',media:'data/med
 const FILE_LABEL={services:'Prices',team:'Team',media:'Photos & videos',settings:'Clinic info'};
 const CATS=[['consult','Consultations'],['inj','Injectables'],['boost','Skin boosters'],['skin','Skin rejuvenation'],['facial','Facials & peels'],['lash','Lash & brow'],['well','Wellness injections'],['pro','For injectors']];
 const CATNAME=Object.fromEntries(CATS);
-const GROUPS=[['featured','Featured (large section at the top)'],['inj','Nurse injectors'],['skin','Skin team'],['care','Patient care']];
-const GSHORT={featured:'Featured',inj:'Nurse injector',skin:'Skin team',care:'Patient care'};
+const GROUPS=[['featured','Featured (large section at the top)'],['inj','Nurse injectors'],['skin','Skin team'],['care','Patient care'],['partner','Partner business (their own business, not booked through your Jane)']];
+const GSHORT={featured:'Featured',inj:'Nurse injector',skin:'Skin team',care:'Patient care',partner:'Partner business'};
 const SLOTS=[['hero','Top photo','Homepage'],['about','“I’m Shania” photo','Homepage'],['teamArch','Meet the Collective photo','Homepage'],['injecting','Excellence section · photo 1','Homepage'],['chair','Excellence section · photo 2','Homepage'],['receptionArch','Consultation banner background','Homepage'],['teamGroup','Top photo','Team page'],['shelf','Top photo','Shop page'],['shelfReach','Skin assessment photo','Shop page'],['storefront','Main photo','Visit page'],['reception','Small photo 1','Visit page'],['lounge','Small photo 2','Visit page'],['room','Small photo 3','Visit page']];
 const MAX_VIDEO_MB=25,IG_MAX=9,BA_MAX=3;
 const I={
@@ -372,7 +372,7 @@ function ask(title,body,ok,danger){return new Promise(res=>{const m=document.cre
 
 /* ================= data ================= */
 const TREAT_DEF={id:'',name:'',price:'',promo_on:false,promo_price:'',minutes:'',duration_note:'',offered_by:[],first_available_link:'',show:true};
-const MEMBER_DEF={name:'',first_name:'',title:'',group:'inj',photo:'',face_photo:'',photo_description:'',bio:'',instagram:'',jane_link:'',show:true};
+const MEMBER_DEF={name:'',first_name:'',title:'',group:'inj',photo:'',face_photo:'',photo_description:'',bio:'',instagram:'',jane_link:'',show:true,business:'',logo:'',link:''};
 function fill(o,def){o=o&&typeof o==='object'?o:{};Object.keys(def).forEach(k=>{if(o[k]==null)o[k]=Array.isArray(def[k])?[]:def[k]});return o}
 function normalize(k,d){d=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
  if(k==='services'){CATS.forEach(([c])=>{d[c]=(Array.isArray(d[c])?d[c]:[]).map(t=>{t=fill(t,TREAT_DEF);t.offered_by=(Array.isArray(t.offered_by)?t.offered_by:[]).filter(Boolean);return t})})}
@@ -440,7 +440,7 @@ function shell(){
   '<button class="brand" data-act="go" data-v="home" aria-label="Dashboard home"><img src="/img/badge.svg" alt=""><div><b>The Skin Collective</b><span>Clinic dashboard</span></div></button>'+
   '<nav class="nav" aria-label="Sections">'+[['prices','Prices & promos'],['team','Team'],['media','Photos & videos'],['clinic','Clinic info']].map(([v,l])=>'<button data-act="go" data-v="'+v+'" data-nav="'+v+'">'+l+'</button>').join('')+'</nav>'+
   '<div class="tools"><a class="site-link" href="/" target="_blank" rel="noopener">'+I.ext+'<span class="t">View website</span></a>'+
-  '<div class="acct"><button data-act="acct" aria-label="Account" aria-expanded="false">'+esc((name||email).charAt(0).toUpperCase())+'</button><div class="acct-menu" hidden><p>Signed in as<br><b>'+esc(email)+'</b></p><a href="/" target="_blank" rel="noopener">View website</a><a href="/admin/classic.html">Advanced editor</a><button data-act="logout">Sign out</button></div></div></div>'+
+  '<div class="acct"><button data-act="acct" aria-label="Account" aria-expanded="false">'+esc((name||email).charAt(0).toUpperCase())+'</button><div class="acct-menu" hidden><p>Signed in as<br><b>'+esc(email)+'</b></p><a href="/" target="_blank" rel="noopener">View website</a><a href="/admin/update.html">Install a website update</a><a href="/admin/classic.html">Advanced editor</a><button data-act="logout">Sign out</button></div></div></div>'+
   '</div></header><main id="main"></main>'+
   '<div class="scrim" id="scrim" hidden></div><aside class="drawer" id="drawer" aria-modal="true" role="dialog" hidden></aside>'+
   '<div class="savebar" id="savebar" role="status"></div>';
@@ -459,7 +459,7 @@ const grow=t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,60
 /* ================= home ================= */
 function vHome(){
  const sv=S.data.services,all=CATS.flatMap(([c])=>sv[c]),promos=all.filter(t=>t.promo_on&&txt(t.promo_price)).length;
- const team=members().filter(m=>m.show!==false).length,vids=S.data.media.videos.filter(v=>txt(v.video)).length;
+ const team=members().filter(m=>m.show!==false&&groupOf(m)!=='partner').length,vids=S.data.media.videos.filter(v=>txt(v.video)).length;
  const u=S.user||{},first=txt(u.user_metadata&&u.user_metadata.full_name).split(' ')[0];
  const h=new Date().getHours(),hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
  const card=(v,ic,t,s)=>'<button class="hcard" data-act="go" data-v="'+v+'"><span class="ic">'+ic+'</span><span><b>'+t+'</b><span>'+s+'</span></span></button>';
@@ -500,7 +500,7 @@ function refreshList(){const w=$('#plist-wrap');if(w)w.innerHTML=plistHTML();fit
 
 function treatDrawer(){const {c,i}=S.edit,t=S.data.services[c][i];if(!t)return closeDrawer();const p='services.'+c+'.'+i;
  const chosen=new Set(t.offered_by.map(o=>txt(o.member)));
- const chips=members().filter(m=>firstOf(m)).map(m=>{const f=firstOf(m),ph=m.face_photo||m.photo;return '<button class="chip'+(chosen.has(f)?' on':'')+'" data-act="who" data-m="'+esc(f)+'" aria-pressed="'+chosen.has(f)+'"><span class="a">'+(ph?imgTag(ph):esc(f.charAt(0)))+'</span>'+esc(f)+'</button>'}).join('');
+ const chips=members().filter(m=>firstOf(m)&&groupOf(m)!=='partner').map(m=>{const f=firstOf(m),ph=m.face_photo||m.photo;return '<button class="chip'+(chosen.has(f)?' on':'')+'" data-act="who" data-m="'+esc(f)+'" aria-pressed="'+chosen.has(f)+'"><span class="a">'+(ph?imgTag(ph):esc(f.charAt(0)))+'</span>'+esc(f)+'</button>'}).join('');
  const links=t.offered_by.map((o,j)=>'<label class="f"><span>'+esc(o.member)+'’s booking link</span><input class="in" value="'+esc(o.jane_link)+'" data-path="'+p+'.offered_by.'+j+'.jane_link" placeholder="https://nurseshania.janeapp.com/#/staff_member/…" inputmode="url"></label>').join('');
  return dHead(S.edit.isNew?'New treatment':'Edit treatment')+'<div class="db">'+
   '<label class="f"><span>Treatment name</span><input class="in" value="'+esc(t.name)+'" data-path="'+p+'.name" placeholder="e.g. Lip filler, full syringe"></label>'+
@@ -516,8 +516,8 @@ function treatDrawer(){const {c,i}=S.edit,t=S.data.services[c][i];if(!t)return c
   '</div><div class="df"><button class="btn danger" data-act="delTreat">Delete treatment</button><button class="btn" data-act="closeDrawer">Done</button></div>'}
 
 /* ================= team ================= */
-const groupOf=m=>['featured','inj','skin','care'].includes(m.group)?m.group:'inj';
-const GHEAD={featured:['Featured','The large sections at the top of the Team page.'],inj:['Nurse injectors',''],skin:['Skin team',''],care:['Patient care','Shown as smaller cards with a round photo.']};
+const groupOf=m=>['featured','inj','skin','care','partner'].includes(m.group)?m.group:'inj';
+const GHEAD={featured:['Featured','The large sections at the top of the Team page.'],inj:['Nurse injectors',''],skin:['Skin team',''],care:['Patient care','Shown as smaller cards with a round photo.'],partner:['Also under our roof','Independent businesses that work from your clinic, shown at the bottom of the Team page. They aren’t booked through your Jane site.']};
 function vTeam(){const L=members();
  const card=(m,i)=>{const ph=groupOf(m)==='care'?(m.face_photo||m.photo):(m.photo||m.face_photo),f=firstOf(m);
   return '<article class="tcard'+(m.show===false?' off':'')+'" data-sort-item data-i="'+i+'"><div class="tph" data-drop="team.members.'+i+'.photo" data-drop-clear="team.members.'+i+'.face_photo">'+(ph?imgTag(ph):'<span class="ini">'+esc(f.charAt(0)||'?')+'</span>')+
@@ -539,6 +539,9 @@ function memberDrawer(){const i=S.edit.i,m=members()[i];if(!m)return closeDrawer
   '<label class="f"><span>Full name, as shown</span><input class="in" value="'+esc(m.name)+'" data-path="'+p+'.name" placeholder="e.g. Natasha Blackley, RN"></label>'+
   '<div class="f2"><label class="f"><span>First name</span><input class="in" value="'+esc(m.first_name)+'" data-path="'+p+'.first_name" placeholder="Natasha"><small>Used on “Book with …” buttons.</small></label>'+
   '<label class="f"><span>Title</span><input class="in" value="'+esc(m.title)+'" data-path="'+p+'.title" placeholder="Nurse injector"></label></div>'+
+  (groupOf(m)==='partner'?'<div class="box"><b style="font-size:14px">Their business</b><label class="f" style="margin-top:12px"><span>Business name</span><input class="in" value="'+esc(m.business)+'" data-path="'+p+'.business" placeholder="e.g. Laser Haus London"></label>'+
+   '<div class="slot" style="margin-bottom:16px"><span>Logo</span><button class="tim" style="aspect-ratio:3/1;max-width:260px;background:#fff" data-drop="'+p+'.logo" data-pick="'+p+'.logo" aria-label="Change logo">'+(m.logo?imgTag(m.logo).replace('<img ','<img style="object-fit:contain;padding:10px" '):'<span class="none">'+I.photo+'Drop a logo</span>')+'<span class="dropmsg">Drop</span></button>'+(m.logo?'<button class="linkbtn" data-act="clearLogo">Remove logo</button>':'')+'</div>'+
+   '<label class="f" style="margin:0"><span>Booking or website link (optional)</span><input class="in" value="'+esc(m.link)+'" data-path="'+p+'.link" placeholder="https://…" inputmode="url"><small>Adds a “Book with '+esc(m.business||'them')+'” button.</small></label></div>':'')+
   '<label class="f"><span>Section on the Team page</span><select class="in" data-path="'+p+'.group">'+GROUPS.map(([k,l])=>'<option value="'+k+'"'+(k===m.group?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
   '<label class="f"><span>Bio</span><textarea class="in" rows="6" data-path="'+p+'.bio" placeholder="A few sentences about them…">'+esc(m.bio)+'</textarea><small>Leave a blank line between paragraphs.</small></label>'+
   '<label class="f"><span>Instagram (optional)</span><input class="in" value="'+esc(m.instagram)+'" data-path="'+p+'.instagram" placeholder="nurse.shania" autocapitalize="off"></label>'+
@@ -608,6 +611,7 @@ const ACT={
  delMember:async()=>{const i=S.edit.i,m=members()[i],f=firstOf(m);if(!await ask('Remove '+(f||'this person')+'?',(f||'They')+' will be taken off the Team page and off every treatment they’re listed on when you save. To hide them for now instead, turn off “Show on the website”.','Remove',true))return;
   members().splice(i,1);if(f)CATS.forEach(([c])=>S.data.services[c].forEach(t=>{t.offered_by=t.offered_by.filter(o=>txt(o.member)!==f)}));S.edit=null;closeDrawerHard();toast((f||'Team member')+' removed')},
  clearFace:()=>{members()[S.edit.i].face_photo='';changed();renderDrawer()},
+ clearLogo:()=>{members()[S.edit.i].logo='';changed();renderDrawer()},
  closeDrawer:()=>closeDrawer(),
  rmItem:async el=>{const L=getP(el.dataset.list),i=+el.dataset.i;if(!await ask('Remove this?','It will be taken off your website when you save.','Remove',true))return;L.splice(i,1);changed();renderMain(true)},
  save:()=>save(),
@@ -641,7 +645,7 @@ document.addEventListener('input',e=>{const t=e.target;
  changed()});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.matches('[data-money]')){const v=money(t.value);if(v!==t.value){t.value=v;setP(t.dataset.path,v);changed()}if(t.matches('input.price'))fitPrice(t)}
- if(t.matches('select[data-path]')){setP(t.dataset.path,t.value);changed()}
+ if(t.matches('select[data-path]')){setP(t.dataset.path,t.value);changed();if(/\.group$/.test(t.dataset.path)&&S.edit)renderDrawer()}
  if(t.dataset.actChange==='moveCat'){const {c,i}=S.edit,to=t.value;if(to===c)return;const [it]=S.data.services[c].splice(i,1);S.data.services[to].push(it);S.edit={type:'treat',c:to,i:S.data.services[to].length-1,isNew:S.edit.isNew};S.cat=to;changed();renderMain(true);renderDrawer();toast('Moved to '+CATNAME[to])}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&S.edit&&!$('.modal'))closeDrawer();

@@ -1,5 +1,3 @@
-# The Skin Collective admin (Decap CMS), opens at /admin
-# Content lives in data/*.json; photos and videos upload to img/
 backend:
   name: git-gateway
   branch: main
@@ -172,6 +170,8 @@ collections:
           value: skin
         - label: Patient care
           value: care
+        - label: Partner business (own business, not booked through Jane)
+          value: partner
       - label: Photo
         name: photo
         widget: image
@@ -205,6 +205,18 @@ collections:
         name: show
         widget: boolean
         default: true
+      - label: Business name (partners only)
+        name: business
+        widget: string
+        required: false
+      - label: Business logo (partners only)
+        name: logo
+        widget: image
+        required: false
+      - label: Booking or website link (partners only)
+        name: link
+        widget: string
+        required: false
   - name: media
     label: Photos & videos
     file: data/media.json

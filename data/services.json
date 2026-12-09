@@ -1,7 +1,7 @@
 {
   "consult": [
     {
-      "price": "$75",
+      "price": "$50",
       "name": "In-clinic consultation",
       "promo_on": false,
       "promo_price": "",
@@ -26,7 +26,7 @@
       "first_available_link": "https://nurseshania.janeapp.com/#/discipline/5/treatment/9"
     },
     {
-      "price": "$75",
+      "price": "$50",
       "name": "Virtual consultation",
       "promo_on": false,
       "promo_price": "",
@@ -518,7 +518,7 @@
     },
     {
       "price": "$450",
-      "name": "Belkyra® fat dissolving",
+      "name": "Deoxycholic acid fat dissolving",
       "promo_on": false,
       "promo_price": "",
       "id": "belkyra",
@@ -535,7 +535,7 @@
     },
     {
       "price": "$300",
-      "name": "Belkyra®, additional session",
+      "name": "Deoxycholic acid fat dissolving, additional session",
       "promo_on": false,
       "promo_price": "",
       "id": "belkyra2",
@@ -683,6 +683,23 @@
       "first_available_link": ""
     },
     {
+      "id": "skinvive-mouth",
+      "name": "SkinVive™ mouth rejuvenation",
+      "price": "$450",
+      "promo_on": false,
+      "promo_price": "",
+      "minutes": "",
+      "duration_note": "",
+      "offered_by": [
+        {
+          "member": "Shania",
+          "jane_link": ""
+        }
+      ],
+      "first_available_link": "",
+      "show": true
+    },
+    {
       "price": "$695",
       "name": "Restylane® Skinboosters, face",
       "promo_on": false,
@@ -717,7 +734,7 @@
       "first_available_link": ""
     },
     {
-      "price": "$695",
+      "price": "$475",
       "name": "Restylane® Skinboosters Vital, hands",
       "promo_on": false,
       "promo_price": "",
@@ -734,7 +751,7 @@
       "first_available_link": ""
     },
     {
-      "price": "Quoted at visit",
+      "price": "$475",
       "name": "Restylane® Skinboosters Vital Light, neck",
       "promo_on": false,
       "promo_price": "",
@@ -823,6 +840,23 @@
       "duration_note": "",
       "minutes": 45,
       "first_available_link": "https://nurseshania.janeapp.com/#/discipline/18/treatment/410"
+    },
+    {
+      "id": "micro-neck",
+      "name": "Microneedling, face & neck",
+      "price": "$350",
+      "promo_on": false,
+      "promo_price": "",
+      "minutes": "",
+      "duration_note": "",
+      "offered_by": [
+        {
+          "member": "Sierra",
+          "jane_link": ""
+        }
+      ],
+      "first_available_link": "",
+      "show": true
     },
     {
       "price": "$325",
@@ -998,7 +1032,7 @@
       "first_available_link": "https://nurseshania.janeapp.com/#/discipline/33/treatment/273"
     },
     {
-      "price": "Quoted at visit",
+      "price": "$600",
       "name": "Tixel® stomach skin tightening",
       "promo_on": false,
       "promo_price": "",
@@ -1036,7 +1070,7 @@
       "first_available_link": ""
     },
     {
-      "price": "$599",
+      "price": "$400",
       "name": "Microneedling + BioRePeel",
       "promo_on": false,
       "promo_price": "",
@@ -1289,7 +1323,7 @@
           "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/419"
         }
       ],
-      "show": true,
+      "show": false,
       "duration_note": "",
       "minutes": 60,
       "first_available_link": ""
@@ -1306,7 +1340,7 @@
           "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/405"
         }
       ],
-      "show": true,
+      "show": false,
       "duration_note": "",
       "minutes": 15,
       "first_available_link": ""
@@ -1323,7 +1357,7 @@
           "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/414"
         }
       ],
-      "show": true,
+      "show": false,
       "duration_note": "",
       "minutes": "",
       "first_available_link": ""
@@ -1340,7 +1374,7 @@
           "jane_link": "https://nurseshania.janeapp.com/#/staff_member/5/treatment/420"
         }
       ],
-      "show": true,
+      "show": false,
       "duration_note": "",
       "minutes": "",
       "first_available_link": ""

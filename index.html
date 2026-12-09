@@ -523,6 +523,19 @@ fieldset.opts{border:0;padding:0;margin:0;display:grid;gap:12px}
 .owner h2{margin:8px 0 18px}
 .tgrp{border-top:1px solid var(--line);padding-top:40px;margin-top:8px}
 .tgrp+.tgrp{margin-top:72px}
+.pt-grp .pt-intro{font:400 clamp(20px,2.2vw,26px)/1.35 var(--serif);margin:14px 0 28px;max-width:640px}
+.partner{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);padding:clamp(20px,3vw,36px)}
+.partner+.partner{margin-top:20px}
+.partner .ph{aspect-ratio:4/5;border-radius:999px 999px 0 0}
+.partner .ph img{object-position:50% 25%}
+.pt-logo{display:block;height:clamp(54px,6vw,72px);width:auto;max-width:200px;object-fit:contain;margin:0 0 18px;mix-blend-mode:multiply}
+.pt-b h3{margin:4px 0 4px}
+.pt-by{margin:0 0 16px;color:var(--mute);font-size:14px}
+.pt-b .bio p{margin:0 0 1em}
+.pt-note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin:6px 0 18px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pt-logo{filter:invert(1);mix-blend-mode:screen}}
+:root[data-theme=dark] .pt-logo{filter:invert(1);mix-blend-mode:screen}
+@media (max-width:760px){.partner{grid-template-columns:minmax(0,1fr)}.partner .ph{max-width:320px}}
 .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .owner-bio p{margin:0 0 1em}
 .owner-bio{margin-bottom:22px}
@@ -1175,15 +1188,15 @@ function renderStatic(){
  const run=BRANDS.map(n=>'<i></i><span>'+esc(n)+'</span>').join('');
  $('#mq').innerHTML='<em>Brands we work with</em>'+run+'<span aria-hidden="true" style="display:contents"><i></i><em>Brands we work with</em>'+run+'<i></i></span>';
  $('#stat-n').textContent=(Math.floor(SERVICES.length/10)*10)+'+';
- $('#cats').innerHTML=HOMECATS.map(k=>{const c=CAT[k],n=SERVICES.filter(s=>s.c===k).length;return '<a class="cat" data-a="up" href="#treatments" data-cat="'+k+'">'+ph(c.img,'',' data-a="img"')+'<h3>'+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p><span class="meta"><span>'+n+' treatments</span><span class="arr">→</span></span></a>'}).join('');
- $('#faces').innerHTML=TEAM.map(avatar).join('');
+ $('#cats').innerHTML=HOMECATS.filter(k=>SERVICES.some(s=>s.c===k)).map(k=>{const c=CAT[k],n=SERVICES.filter(s=>s.c===k).length;return '<a class="cat" data-a="up" href="#treatments" data-cat="'+k+'">'+ph(c.img,'',' data-a="img"')+'<h3>'+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p><span class="meta"><span>'+n+' treatments</span><span class="arr">→</span></span></a>'}).join('');
+ $('#faces').innerHTML=TEAM.filter(p=>p.grp!=='partner').map(avatar).join('');
  $('#ba-pics').innerHTML=BA.map(b=>ph(b[0],b[1],' data-a="img"')).join('');
  $('#faq').innerHTML=FAQ().map((q,i)=>'<div class="qa'+(i===0?' open':'')+'" data-a="up"><button type="button" aria-expanded="'+(i===0)+'" aria-controls="qa'+i+'" id="qb'+i+'"><span>'+esc(q[0])+'</span><i class="pl" aria-hidden="true"></i></button><div class="ans" id="qa'+i+'" role="region" aria-labelledby="qb'+i+'"><div><p>'+esc(q[1])+'</p></div></div></div>').join('');
  $('#ig').innerHTML=IG_TILES.map((t,i)=>'<a class="tile pop" style="--d:'+(i*70)+'ms" href="https://www.instagram.com/'+CONFIG.instagram+'/" target="_blank" rel="noopener" aria-label="'+esc(t[1])+' on Instagram">'+ph(t[0],t[1])+'<span class="ov">'+ICO.ig+'<span>'+esc(t[1])+'</span></span></a>').join('');
  $('#reach').innerHTML=[['ig','Instagram','@'+CONFIG.instagram,'https://www.instagram.com/'+CONFIG.instagram+'/'],['mail','Email',CONFIG.email,'mailto:'+CONFIG.email],['phone','Call or text',CONFIG.phone,'tel:'+CONFIG.phone.replace(/\D/g,'')]].map((r,i)=>'<a class="pop" style="--d:'+(300+i*90)+'ms" href="'+r[3]+'"'+(i===0?' target="_blank" rel="noopener"':'')+'>'+ICO[r[0]]+'<span>'+r[1]+'</span><b>'+esc(r[2])+'</b></a>').join('');
  $$('.cfg-phone').forEach(e=>e.textContent=CONFIG.phone);$$('.cfg-email').forEach(e=>e.textContent=CONFIG.email);$$('.cfg-ig').forEach(e=>e.textContent='@'+CONFIG.instagram);
  $$('a[data-ig]').forEach(a=>a.href='https://www.instagram.com/'+CONFIG.instagram+'/');
- {const f=TEAM.filter(p=>p.ig),el=$('#also-follow');if(el){if(f.length)el.innerHTML='Also follow '+(L=>L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]:L[0])(f.map(p=>'<a href="https://www.instagram.com/'+esc(p.ig)+'/" target="_blank" rel="noopener">@'+esc(p.ig)+'</a>'));else el.remove()}}$$('a[data-mail]').forEach(a=>a.href='mailto:'+CONFIG.email);
+ {const f=TEAM.filter(p=>p.ig&&p.grp!=='partner'),el=$('#also-follow');if(el){if(f.length)el.innerHTML='Also follow '+(L=>L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]:L[0])(f.map(p=>'<a href="https://www.instagram.com/'+esc(p.ig)+'/" target="_blank" rel="noopener">@'+esc(p.ig)+'</a>'));else el.remove()}}$$('a[data-mail]').forEach(a=>a.href='mailto:'+CONFIG.email);
  $('#addr').innerHTML=CONFIG.address.map(esc).join('<br>');$('#f-addr').innerHTML=CONFIG.address.map(esc).join('<br>');
  $('#dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('The Skin Collective, '+CONFIG.address.join(', '));
  $('#avail').href=CONFIG.janeUrl;$('#promo-a').href=CONFIG.janeUrl;
@@ -1356,7 +1369,14 @@ function renderTeam(){
  const feat=TEAM.filter(p=>p.feat),grp=g=>TEAM.filter(p=>!p.feat&&(p.grp||'inj')===g);
  $('#owner').innerHTML=feat.map(featHTML).join('');
  $('#team').innerHTML=[['inj','Nurse injectors'],['skin','Skin team'],['care','Patient care']].map(([g,h])=>{const L=grp(g);if(!L.length)return '';
-  return '<div class="tgrp"><p class="kick">'+h+'</p>'+(g==='care'?'<div class="care">'+L.map(careCard).join('')+'</div>':'<div class="team'+(L.length===2?' two':'')+'">'+L.map(memCard).join('')+'</div>')+'</div>'}).join('')}
+  return '<div class="tgrp"><p class="kick">'+h+'</p>'+(g==='care'?'<div class="care">'+L.map(careCard).join('')+'</div>':'<div class="team'+(L.length===2?' two':'')+'">'+L.map(memCard).join('')+'</div>')+'</div>'}).join('')+partnersHTML(grp('partner'))}
+/* independent businesses that work from the clinic (e.g. Laser Haus London) */
+const partnersHTML=L=>!L.length?'':'<div class="tgrp pt-grp"><p class="kick">Also under our roof</p><p class="pt-intro">We’re proud to share our space with '+listAnd(L.map(p=>p.biz?esc(p.name)+' of '+esc(p.biz):esc(p.name)))+'.</p>'+L.map(partnerCard).join('')+'</div>';
+const listAnd=L=>L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]:L[0]||'';
+function partnerCard(p,i){const acts=(p.link?'<a class="btn sm" href="'+esc(p.link)+'" target="_blank" rel="noopener">Book with '+esc(p.biz||p.first)+' <span class="arr">↗</span></a>':'')+(p.ig?'<a class="link" href="https://www.instagram.com/'+esc(p.ig)+'/" target="_blank" rel="noopener">@'+esc(p.ig)+'</a>':'');
+ return '<article class="partner pop" style="--d:'+(i*110)+'ms">'+(p.img?ph(p.img,p.alt||p.name):'<div class="ph"><span class="mono" aria-hidden="true">'+esc(p.ini)+'</span></div>')+
+  '<div class="pt-b">'+(p.logo?'<img class="pt-logo" data-img="'+esc(p.logo)+'" alt="'+esc((p.biz||p.name)+' logo')+'">':'')+'<p class="role">'+esc(p.role)+'</p><h3>'+esc(p.biz||p.name)+'</h3>'+(p.biz?'<p class="pt-by">with '+esc(p.name)+(p.biz?', owner':'')+'</p>':'')+
+  '<div class="bio">'+paras(p.bio)+'</div><p class="pt-note">'+esc(p.biz||p.name)+' is independently owned and operated'+(p.link?'; appointments are booked directly with '+esc(p.first)+'.':', working from our clinic.')+'</p>'+(acts?'<div class="mem-a">'+acts+'</div>':'')+'</div></article>'}
 
 /* ============ router + tab transitions ============ */
 const VIEWS=['home','treatments','book','shop','team','social','visit'];
@@ -1445,7 +1465,7 @@ function applySettings(d){if(!d)return;
 function applyTeam(d){const L=d&&Array.isArray(d.members)?d.members.filter(m=>m&&m.show!==false&&txt(m.name)):[];if(!L.length)return;
  TEAM.length=0;const seen=new Set();
  L.forEach(m=>{const first=txt(m.first_name)||txt(m.name).split(/[\s,]+/)[0];let id=slug(first)||'member';while(seen.has(id))id+='-2';seen.add(id);
-  const g=txt(m.group);TEAM.push({id:id,name:txt(m.name),first:first,ini:first.charAt(0).toUpperCase(),role:txt(m.title),feat:g==='featured'?1:0,grp:g==='care'||g==='skin'?g:'inj',
+  const g=txt(m.group);TEAM.push({id:id,name:txt(m.name),first:first,ini:first.charAt(0).toUpperCase(),role:txt(m.title),feat:g==='featured'?1:0,grp:g==='care'||g==='skin'||g==='partner'?g:'inj',biz:txt(m.business),logo:mpath(m.logo),link:/^https?:\/\//.test(txt(m.link))?txt(m.link):'',
    img:mpath(m.photo),av:mpath(m.face_photo)||mpath(m.photo),alt:txt(m.photo_description)||txt(m.name),ig:txt(m.instagram).replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/\/.*$/,''),
    bio:txt(m.bio),janeStaff:/^https?:\/\//.test(txt(m.jane_link))?txt(m.jane_link):''})})}
 /* a bare number like 300 or 1,200 is shown as a price: $300, $1,200 */
@@ -1470,7 +1490,7 @@ try{history.scrollRestoration='manual'}catch(e){}
 (async()=>{
 await loadContent();
 renderStatic();
-chips($('#t-chips'),[['all','All']].concat(CATS.filter(c=>c[0]!=='consult'&&c[0]!=='pro').map(c=>[c[0],c[3]])),tFilter,k=>{tFilter=k;renderTreat()},true);
+chips($('#t-chips'),[['all','All']].concat(CATS.filter(c=>c[0]!=='consult'&&c[0]!=='pro'&&SERVICES.some(s=>s.c===c[0])).map(c=>[c[0],c[3]])),tFilter,k=>{tFilter=k;renderTreat()},true);
 chips($('#s-chips'),[['all','All'],['skin','Skin'],['wellness','Wellness'],['hair','Hair & nails']],sFilter,k=>{sFilter=k;renderShop()},true);
 renderTreat();renderShop();renderTeam();
 bookEvents();bagEvents();globalEvents();updBadge(false);loadImgs();
