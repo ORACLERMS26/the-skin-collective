@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Install a website update · The Skin Collective</title>
+<link rel="icon" href="/img/badge.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+:root{--bg:#F6F5F4;--bg2:#EFEDEB;--line:#E6E4E3;--line2:#D9D4D0;--taupe:#BBAEA5;--esp:#584C45;--esp2:#463c36;--ink:#323232;--mute:#7b716b;--ok:#2f6b45;--okbg:#e7f1ea;--bad:#9b3b31;--badbg:#f8e9e6;--warn:#8a5a26;--warnbg:#f8eee2;--serif:'EB Garamond',Georgia,serif;--sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 20px}
+.top img{width:38px;height:38px}
+.top b{display:block;font:500 14px/1.1 var(--serif);letter-spacing:.16em;text-transform:uppercase}
+.top span{display:block;font-size:12px;color:var(--mute)}
+.top a{margin-left:auto;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:8px 14px}
+main{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+h1{font:400 32px/1.15 var(--serif);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.lede{color:var(--mute);margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(50,40,35,.06),0 6px 20px -8px rgba(50,40,35,.12);padding:24px}
+.drop{display:grid;place-items:center;text-align:center;gap:10px;min-height:220px;border:2px dashed var(--line2);border-radius:16px;background:#fff;padding:24px;cursor:pointer;transition:border-color .15s,background .15s;width:100%}
+.drop:hover,.drop.over{border-color:var(--esp);background:#fbfaf9}
+.drop svg{width:40px;height:40px;color:var(--taupe)}
+.drop b{font-size:16px}
+.drop small{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--esp);background:var(--esp);color:#fff;border-radius:999px;padding:12px 24px;font-weight:500;font-size:14px;text-decoration:none}
+.btn:hover{background:var(--esp2)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn.danger{background:#fff;color:var(--bad);border-color:#e3c3bd}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+h2{font:500 19px/1.25 var(--serif);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+ul.notes{margin:0 0 18px;padding-left:20px}
+ul.notes li{margin:4px 0}
+.files{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-size:13px;color:var(--mute)}
+.files div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.files code{font:500 12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--ink)}
+.msg{border-radius:12px;padding:14px 16px;margin:16px 0 0;font-size:14px}
+.msg.warn{background:var(--warnbg);color:var(--warn)}
+.msg.bad{background:var(--badbg);color:var(--bad)}
+.msg.good{background:var(--okbg);color:var(--ok)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--esp);animation:sp .8s linear infinite;display:inline-block;vertical-align:middle;margin-right:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{text-align:center;padding:40px 24px}
+.center img{width:80px;height:80px;margin:0 auto 16px;display:block}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><img src="/img/badge.svg" alt=""><div><b>The Skin Collective</b><span>Install a website update</span></div><a href="/admin/">← Dashboard</a></div></header>
+<main id="app"><div class="center"><span class="spin"></span>Loading…</div></main>
+<input type="file" id="pick" accept=".json,application/json" hidden>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GW='/.netlify/git/github';
+let PKG=null,PLAN=null;
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const b64bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+async function gitSha(bytes){const h=new TextEncoder().encode('blob '+bytes.length+'\0'),all=new Uint8Array(h.length+bytes.length);all.set(h);all.set(bytes,h.length);const d=await crypto.subtle.digest('SHA-1',all);return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function gh(path,opt){opt=opt||{};const u=window.netlifyIdentity&&netlifyIdentity.currentUser();if(!u){const e=new Error('signed out');e.status=401;throw e}
+ const t=await u.jwt();let r;try{r=await fetch(GW+path,{method:opt.method||'GET',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:opt.body?JSON.stringify(opt.body):undefined})}catch(e){const x=new Error('network');x.status=0;throw x}
+ if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}const x=new Error(m||('HTTP '+r.status));x.status=r.status;throw x}
+ return r.status===204?null:r.json()}
+const okPath=p=>typeof p==='string'&&/^[A-Za-z0-9][A-Za-z0-9._\-\/]*$/.test(p)&&!/(^|\/)\.\.?(\/|$)/.test(p)&&!/(^|\/)\./.test(p);
+
+function screenLogin(msg){app.innerHTML='<div class="card center"><img src="/img/badge.svg" alt=""><h1>Sign in</h1><p class="lede">'+esc(msg||'Sign in with your dashboard login to install a website update.')+'</p><button class="btn" id="si">Sign in</button></div>';$('#si').onclick=()=>netlifyIdentity.open('login')}
+function screenDrop(err){PKG=null;PLAN=null;
+ app.innerHTML='<h1>Install an update</h1><p class="lede">Drop the update file you were sent (it ends in <b>.json</b>) and you’ll see what it changes before anything is installed.</p>'+
+ '<button class="drop" id="dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><b>Drop the update file here</b><small>or click to choose it from your Downloads</small></button>'+(err?'<div class="msg bad">'+esc(err)+'</div>':'');
+ const dz=$('#dz');dz.onclick=()=>{const i=$('#pick');i.value='';i.onchange=()=>i.files[0]&&readPkg(i.files[0]);i.click()};
+ dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
+ dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');const f=e.dataTransfer.files[0];if(f)readPkg(f)}}
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>e.preventDefault());
+
+async function readPkg(file){
+ let p;try{p=JSON.parse(await file.text())}catch(e){return screenDrop('That file isn’t an update file. Look for the file that ends in .json.')}
+ if(!p||p.kind!=='tsc-update'||!Array.isArray(p.files))return screenDrop('That file isn’t a Skin Collective website update.');
+ const bad=p.files.concat(p.delete||[]).find(f=>!okPath(f.path));if(bad)return screenDrop('This update has a file in a place it isn’t allowed to change, so it can’t be installed.');
+ PKG=p;app.innerHTML='<div class="card center"><span class="spin"></span>Checking your website…</div>';
+ try{PLAN=await plan(p)}catch(e){return screenErr(e)}
+ screenReview()}
+
+async function currentShas(paths){
+ const br=await gh('/branches/main');const head=br.commit.sha,tree=br.commit.commit.tree.sha,map={};
+ try{const t=await gh('/git/trees/'+tree+'?recursive=1');if(t.truncated)throw new Error('truncated');t.tree.forEach(n=>{if(n.type==='blob')map[n.path]=n.sha});return {head,tree,map}}
+ catch(e){for(const p of paths){try{const j=await gh('/contents/'+p+'?ref=main');if(j&&j.sha)map[p]=j.sha}catch(x){if(x.status!==404)throw x}}return {head,tree,map}}}
+async function plan(p){
+ const paths=p.files.map(f=>f.path).concat((p.delete||[]).map(d=>d.path));
+ const cur=await currentShas(paths),out={head:cur.head,tree:cur.tree,write:[],del:[],conflicts:[],same:0};
+ for(const f of p.files){const bytes=b64bytes(f.b64),sha=await gitSha(bytes),now=cur.map[f.path];
+  if(now===sha){out.same++;continue}
+  if(f.base==null&&now)out.conflicts.push(f.path+' already exists on the website');
+  else if(f.base&&now!==f.base)out.conflicts.push(f.path+(now?' was changed after this update was made':' is missing from the website'));
+  out.write.push({path:f.path,b64:f.b64,size:bytes.length,sha})}
+ for(const d of (p.delete||[])){const now=cur.map[d.path];if(!now)continue;if(d.base&&now!==d.base){out.conflicts.push(d.path+' was changed, so it was left alone');continue}out.del.push(d.path)}
+ return out}
+
+function screenReview(){const p=PKG,L=PLAN;
+ if(!L.write.length&&!L.del.length){app.innerHTML='<h1>Already installed</h1><div class="card"><p style="margin:0">Your website already has everything in <b>'+esc(p.title||'this update')+'</b>. Nothing to do.</p><div class="acts"><a class="btn" href="/admin/">Go to the dashboard</a><a class="btn ghost" href="/" target="_blank" rel="noopener">View website ↗</a></div></div>';return}
+ const dataHit=L.conflicts.some(c=>/^data\//.test(c));
+ app.innerHTML='<h1>'+esc(p.title||'Website update')+'</h1><p class="lede">Here’s what this update changes. Nothing is installed until you press <b>Install</b>.</p>'+
+ '<div class="card">'+(p.notes&&p.notes.length?'<h2>What’s in it</h2><ul class="notes">'+p.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+
+ '<div class="files">'+L.write.map(f=>'<div><code>'+esc(f.path)+'</code><span>'+kb(f.size)+'</span></div>').join('')+L.del.map(d=>'<div><code>'+esc(d)+'</code><span>removed</span></div>').join('')+'</div>'+
+ (L.conflicts.length?'<div class="msg '+(dataHit?'bad':'warn')+'"><b>Heads up:</b> '+(dataHit?'some of your website content was edited in the dashboard after this update was made. Installing it would undo those edits. It’s safer to ask for a fresh update file.':'a few files changed since this update was made.')+'<br><small>'+L.conflicts.map(esc).join('<br>')+'</small></div>':'')+
+ '<div class="acts">'+(L.conflicts.length?'<button class="btn danger" id="go">Install anyway</button>':'<button class="btn" id="go">Install update</button>')+'<button class="btn ghost" id="cancel">Cancel</button></div></div>';
+ $('#go').onclick=install;$('#cancel').onclick=()=>screenDrop()}
+
+async function install(){const p=PKG,L=PLAN;
+ const step=t=>{app.innerHTML='<div class="card center"><span class="spin"></span>'+esc(t)+'<p class="lede" style="margin-top:14px">Please keep this page open.</p></div>'};
+ try{step('Uploading…');const tree=[];let n=0;
+  for(const f of L.write){const b=await gh('/git/blobs',{method:'POST',body:{content:f.b64,encoding:'base64'}});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha});step('Uploading '+(++n)+' of '+L.write.length+'…')}
+  L.del.forEach(d=>tree.push({path:d,mode:'100644',type:'blob',sha:null}));
+  step('Saving…');
+  const br=await gh('/branches/main');const head=br.commit.sha,base=br.commit.commit.tree.sha;
+  if(head!==L.head)throw Object.assign(new Error('moved'),{status:409});
+  const t=await gh('/git/trees',{method:'POST',body:{base_tree:base,tree}});
+  const c=await gh('/git/commits',{method:'POST',body:{message:'Website update: '+(p.title||'update'),tree:t.sha,parents:[head]}});
+  await gh('/git/refs/heads/main',{method:'PATCH',body:{sha:c.sha}});
+  screenWait()}
+ catch(e){screenErr(e)}}
+function screenWait(){const L=PLAN,chk=L.write.find(f=>!/\.(jpe?g|png|webp|gif|mp4|mov|webm)$/i.test(f.path))||L.write[0];
+ app.innerHTML='<div class="card center"><span class="spin"></span><b>Installed.</b> Your website is updating…<p class="lede" style="margin-top:12px">This usually takes under a minute.</p></div>';
+ const started=Date.now();
+ const tick=async()=>{try{if(chk){const r=await fetch('/'+chk.path+'?v='+Date.now(),{cache:'no-store'});if(r.ok&&await gitSha(new Uint8Array(await r.arrayBuffer()))===chk.sha)return screenDone()}}catch(e){}
+  if(Date.now()-started>240000)return screenDone(true);setTimeout(tick,4000)};
+ setTimeout(tick,5000)}
+function screenDone(slow){app.innerHTML='<h1>'+(slow?'Installed':'All done')+'</h1><div class="card"><div class="msg good" style="margin:0">'+(slow?'The update is installed. The website is taking a little longer than usual to refresh, so check it again in a few minutes.':'✓ The update is installed and live on your website.')+'</div><div class="acts"><a class="btn" href="/" target="_blank" rel="noopener">View website ↗</a><a class="btn ghost" href="/admin/">Go to the dashboard</a></div></div>'}
+function screenErr(e){const s=e&&e.status;
+ screenDrop(s===401||s===403?'Your sign-in has expired. Go back to the dashboard, sign out and in again, then try once more.':s===409?'Someone saved a change at the same moment. Drop the file again to retry.':s===0?'Check your internet connection and try again.':'The update couldn’t be installed ('+(s||'error')+': '+(e&&e.message||'unknown')+'). Nothing was changed.')}
+
+let booted=false;const ready=u=>{if(booted)return;booted=true;screenDrop()};
+if(window.netlifyIdentity){const ni=window.netlifyIdentity;let seen=false;
+ ni.on('init',u=>{seen=true;u?ready(u):screenLogin()});
+ ni.on('login',u=>{ni.close();ready(u)});
+ ni.on('logout',()=>{booted=false;screenLogin('You’re signed out.')});
+ addEventListener('load',()=>setTimeout(()=>{if(!seen&&!booted){const u=ni.currentUser();u?ready(u):screenLogin()}},1500))}
+else app.innerHTML='<div class="card center">The sign-in service didn’t load. Check your connection and refresh.</div>';
+})();
+</script>
+</body>
+</html>
