@@ -139,6 +139,14 @@ textarea.in{resize:vertical;min-height:90px;line-height:1.55}
 .edit:hover{border-color:var(--esp)}
 .add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:1.5px dashed var(--line2);background:transparent;border-radius:14px;padding:16px;font-weight:500;color:var(--esp)}
 .add:hover{border-color:var(--esp);background:#fff}
+.subh{display:flex;align-items:center;gap:12px;margin:26px 0 10px;padding:0 4px}
+.subh:first-child{margin-top:4px}
+.subh h3{margin:0;font:500 16px/1.2 var(--serif);letter-spacing:.1em;text-transform:uppercase}
+.subh>span{font-size:12px;color:var(--mute);background:var(--bg2);border-radius:999px;padding:2px 9px}
+.subh .linkbtn{font-size:12.5px}
+.subh .linkbtn:first-of-type{margin-left:auto}
+.addrow{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media (max-width:720px){.addrow{grid-template-columns:1fr}.subh{flex-wrap:wrap;gap:6px 10px}.subh h3{font-size:14px;flex:1 1 100%}.subh .linkbtn:first-of-type{margin-left:0}}
 .empty{padding:40px;text-align:center;color:var(--mute);background:#fff;border-radius:14px;border:1px solid var(--line)}
 
 /* drag & sort */
@@ -336,7 +344,7 @@ const DEMO=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GW='/.netlify/git/github';
 const FILES={services:'data/services.json',team:'data/team.json',media:'data/media.json',settings:'data/settings.json'};
 const FILE_LABEL={services:'Prices',team:'Team',media:'Photos & videos',settings:'Clinic info'};
-const CATS=[['consult','Consultations'],['inj','Injectables'],['boost','Skin boosters'],['skin','Skin rejuvenation'],['facial','Facials & peels'],['lash','Lash & brow'],['well','Wellness injections'],['pro','For injectors']];
+const CATS=[['consult','Consultations'],['inj','Injectables'],['bio','Biostimulators'],['boost','Skin boosters'],['skin','Skin rejuvenation'],['facial','Facials & peels'],['lash','Lash & brow'],['well','Wellness injections'],['pro','For injectors']];
 const CATNAME=Object.fromEntries(CATS);
 const GROUPS=[['featured','Featured (large section at the top)'],['inj','Nurse injectors'],['skin','Skin team'],['care','Patient care'],['partner','Partner business (their own business, not booked through your Jane)']];
 const GSHORT={featured:'Featured',inj:'Nurse injector',skin:'Skin team',care:'Patient care',partner:'Partner business'};
@@ -370,8 +378,17 @@ function ask(title,body,ok,danger){return new Promise(res=>{const m=document.cre
  m.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b||e.target===m){m.remove();res(!!(b&&b.dataset.r==='1'))}});
  m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.remove();res(false)}})})}
 
+/* ================= sub-groups ================= */
+const grpOf=t=>txt(t.group);
+function groupsIn(c){const m=new Map();S.data.services[c].forEach((t,i)=>{const g=grpOf(t);if(!m.has(g))m.set(g,[]);m.get(g).push(i)});const L=[...m];L.sort((a,b)=>(a[0]?1:0)-(b[0]?1:0));return L}
+function tidyGroups(c){const L=S.data.services[c],order=groupsIn(c).flatMap(g=>g[1]);if(order.some((v,k)=>v!==k)){const copy=order.map(i=>L[i]);L.splice(0,L.length,...copy)}}
+function promptText(title,body,value,ok){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card" role="dialog" aria-modal="true"><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p><input class="in" id="pt-in" value="'+esc(value||'')+'" style="margin:0 0 18px"><div class="acts"><button class="btn ghost" data-r="0">Cancel</button><button class="btn" data-r="1">'+esc(ok)+'</button></div></div>';document.body.appendChild(m);const inp=$('#pt-in',m);inp.focus();inp.select();
+ const done=v=>{if(!m.isConnected)return;m.remove();res(v)};
+ m.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)done(b.dataset.r==='1'?txt(inp.value):null);else if(e.target===m)done(null)});
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done(txt(inp.value))}if(e.key==='Escape')done(null)})})}
+
 /* ================= data ================= */
-const TREAT_DEF={id:'',name:'',price:'',promo_on:false,promo_price:'',minutes:'',duration_note:'',offered_by:[],first_available_link:'',show:true};
+const TREAT_DEF={id:'',group:'',name:'',price:'',promo_on:false,promo_price:'',minutes:'',duration_note:'',offered_by:[],first_available_link:'',show:true};
 const MEMBER_DEF={name:'',first_name:'',title:'',group:'inj',photo:'',face_photo:'',photo_description:'',bio:'',instagram:'',jane_link:'',show:true,business:'',logo:'',link:''};
 function fill(o,def){o=o&&typeof o==='object'?o:{};Object.keys(def).forEach(k=>{if(o[k]==null)o[k]=Array.isArray(def[k])?[]:def[k]});return o}
 function normalize(k,d){d=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
@@ -484,11 +501,14 @@ function plistHTML(){const q=S.q.trim().toLowerCase(),sv=S.data.services;let row
  setTimeout(()=>$$('[data-pill]').forEach(p=>{const on=!q&&p.dataset.pill===S.cat;p.classList.toggle('on',on);p.setAttribute('aria-selected',on)}));
  if(q)rows=CATS.flatMap(([c])=>sv[c].map((t,i)=>[c,i,t])).filter(r=>r[2].name.toLowerCase().includes(q));
  else rows=sv[S.cat].map((t,i)=>[S.cat,i,t]);
- return '<div class="plist" '+(q?'':'data-sort="services.'+S.cat+'"')+'>'+(rows.length?rows.map(r=>rowHTML(r[0],r[1],r[2],!!q)).join(''):'<div class="empty">'+(q?'No treatments match “'+esc(S.q)+'”.':'No treatments in this category yet.')+'</div>')+'</div>'+
- (q?'':'<button class="add" data-act="addTreat">'+I.plus.replace('<svg','<svg width="20" height="20"')+' Add a treatment to '+esc(CATNAME[S.cat])+'</button>')}
+ if(q)return '<div class="plist">'+(rows.length?rows.map(r=>rowHTML(r[0],r[1],r[2],true)).join(''):'<div class="empty">No treatments match “'+esc(S.q)+'”.</div>')+'</div>';
+ const G=groupsIn(S.cat),many=G.length>1||(G[0]&&G[0][0]);
+ const lists=!rows.length?'<div class="plist"><div class="empty">No treatments in this category yet.</div></div>':G.map(([g,idx],gi)=>(many?'<div class="subh"><h3>'+(g?esc(g):'Not in a sub-group')+'</h3><span>'+idx.length+'</span>'+(g?'<button class="linkbtn" data-act="renameGrp" data-g="'+esc(g)+'">Rename</button><button class="linkbtn" data-act="addTreat" data-g="'+esc(g)+'">+ Add here</button>':'')+'</div>':'')+
+  '<div class="plist" data-sort="svc:'+S.cat+':'+gi+'">'+idx.map(i=>rowHTML(S.cat,i,sv[S.cat][i],false)).join('')+'</div>').join('');
+ return lists+'<div class="addrow"><button class="add" data-act="addTreat">'+I.plus.replace('<svg','<svg width="20" height="20"')+' Add a treatment to '+esc(CATNAME[S.cat])+'</button><button class="add" data-act="newGrp">'+I.plus.replace('<svg','<svg width="20" height="20"')+' New sub-group</button></div>'}
 function rowHTML(c,i,t,search){const p='services.'+c+'.'+i,promo=!!t.promo_on;
  const who=t.offered_by.map(o=>txt(o.member)).filter(Boolean),len=+t.minutes>0?t.minutes+' min':txt(t.duration_note);
- const meta=[search?esc(CATNAME[c]):'',who.length?'With '+esc(listJoin(who)):'<span style="color:var(--bad)">No one assigned</span>',len?esc(len):''].filter(Boolean).join(' · ');
+ const meta=[search?esc(CATNAME[c]+(grpOf(t)?' · '+grpOf(t):'')):'',who.length?'With '+esc(listJoin(who)):'<span style="color:var(--bad)">No one assigned</span>',len?esc(len):''].filter(Boolean).join(' · ');
  return '<div class="row'+(search?' nogrip':'')+(t.show===false?' off':'')+'" data-sort-item data-i="'+i+'">'+
   (search?'':'<button class="grip" data-grip aria-label="Drag to reorder '+esc(t.name)+'. Or use the arrow keys.">'+I.grip+'</button>')+
   '<div class="ri"><button class="rn" data-act="editTreat" data-c="'+c+'" data-i="'+i+'">'+(esc(t.name)||'<i>Untitled treatment</i>')+'</button><div class="rm">'+meta+(promo?'<span class="tag promo">Promo</span>':'')+(t.show===false?'<span class="tag off">Hidden</span>':'')+'</div></div>'+
@@ -504,11 +524,12 @@ function treatDrawer(){const {c,i}=S.edit,t=S.data.services[c][i];if(!t)return c
  const links=t.offered_by.map((o,j)=>'<label class="f"><span>'+esc(o.member)+'’s booking link</span><input class="in" value="'+esc(o.jane_link)+'" data-path="'+p+'.offered_by.'+j+'.jane_link" placeholder="https://nurseshania.janeapp.com/#/staff_member/…" inputmode="url"></label>').join('');
  return dHead(S.edit.isNew?'New treatment':'Edit treatment')+'<div class="db">'+
   '<label class="f"><span>Treatment name</span><input class="in" value="'+esc(t.name)+'" data-path="'+p+'.name" placeholder="e.g. Lip filler, full syringe"></label>'+
-  '<label class="f"><span>Regular price</span><input class="in" value="'+esc(t.price)+'" data-path="'+p+'.price" data-money placeholder="$350"><small>A number becomes a price automatically (350 → $350). Words work too: “$10 per unit”, “From $475”, “Quoted at visit”.</small></label>'+
+  '<label class="f"><span>Regular price</span><input class="in" value="'+esc(t.price)+'" data-path="'+p+'.price" data-money placeholder="Add price, e.g. 350"><small>A number becomes a price automatically (350 → $350). Words work too: “$10 per unit”, “From $475”, “Quoted at visit”.</small></label>'+
   '<div class="box"><div class="row2"><div><b>Promotion</b><small>Shows the promo price with the regular price crossed out.</small></div><button class="sw'+(t.promo_on?' on':'')+'" role="switch" aria-checked="'+!!t.promo_on+'" aria-label="Promotion on" data-toggle="'+p+'.promo_on"><i></i></button></div>'+
   (t.promo_on?'<label class="f" style="margin:14px 0 0"><span>Promotion price</span><input class="in" value="'+esc(t.promo_price)+'" data-path="'+p+'.promo_price" data-money placeholder="$299"></label>':'')+'</div>'+
   '<div class="f2"><label class="f"><span>Length (minutes)</span><input class="in" type="number" min="0" step="5" inputmode="numeric" value="'+esc(t.minutes)+'" data-path="'+p+'.minutes" data-type="int" placeholder="e.g. 60"></label><label class="f"><span>…or a note instead</span><input class="in" value="'+esc(t.duration_note)+'" data-path="'+p+'.duration_note" placeholder="e.g. 3 sessions"></label></div>'+
   '<div class="f"><span>Who does this treatment?</span><div class="chips">'+(chips||'<small>Add team members on the Team page first.</small>')+'</div><small>Clients can book with anyone selected here.</small></div>'+
+  '<label class="f"><span>Sub-group</span><select class="in" data-act-change="setGrp">'+['<option value="">None</option>'].concat(groupsIn(c).map(x=>x[0]).filter(Boolean).map(g=>'<option'+(g===grpOf(t)?' selected':'')+'>'+esc(g)+'</option>')).join('')+'<option value="__new">+ New sub-group…</option></select><small>Groups similar treatments under a small heading, e.g. “Lip filler” or “Botox®”.</small></label>'+
   '<label class="f"><span>Category</span><select class="in" data-act-change="moveCat">'+CATS.map(([k,l])=>'<option value="'+k+'"'+(k===c?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
   '<div class="box"><div class="row2"><div><b>Show on the website</b><small>Turn off to hide it without deleting it.</small></div><button class="sw'+(t.show!==false?' on':'')+'" role="switch" aria-checked="'+(t.show!==false)+'" aria-label="Show on the website" data-toggle="'+p+'.show"><i></i></button></div></div>'+
   '<details class="adv"><summary>Online booking links (Jane)</summary><div class="inner"><p class="note">These send clients straight to this treatment on your Jane booking site. Leave a link empty and the client goes to that person’s Jane page instead. To get a link: open the treatment on Jane, choose the person, and copy the address from your browser.</p>'+links+
@@ -529,6 +550,7 @@ function vTeam(){const L=members();
  secs.map(([g,list])=>'<section class="sec"><div class="sh"><div><h2>'+GHEAD[g][0]+'</h2>'+(GHEAD[g][1]?'<p>'+GHEAD[g][1]+'</p>':'')+'</div></div><div class="tgrid" data-sort="team:'+g+'">'+list.map(x=>card(x[0],x[1])).join('')+'</div></section>').join('')+
  '<section class="sec"><button class="add" data-act="addMember" style="max-width:420px">'+I.plus.replace('<svg','<svg width="20" height="20"')+' Add a team member</button></section>'}
 function applyOrder(key,order){
+ if(key.indexOf('svc:')===0){const L=S.data.services[key.split(':')[1]],slots=order.slice().sort((a,b)=>a-b),items=order.map(i=>L[i]);slots.forEach((p,k)=>{L[p]=items[k]});return}
  if(key.indexOf('team:')===0){const L=members(),slots=order.slice().sort((a,b)=>a-b),items=order.map(i=>L[i]);slots.forEach((p,k)=>{L[p]=items[k]});return}
  const arr=getP(key),copy=order.map(k=>arr[k]);arr.splice(0,arr.length,...copy)}
 function memberDrawer(){const i=S.edit.i,m=members()[i];if(!m)return closeDrawer();const p='team.members.'+i;
@@ -603,7 +625,9 @@ const ACT={
  acct:el=>{const m=el.nextElementSibling;m.hidden=!m.hidden;el.setAttribute('aria-expanded',!m.hidden)},
  logout:async()=>{if((dirtyKeys().length||pendingUploads().length)&&!await ask('Sign out?','You have changes that aren’t saved yet. They’ll be lost if you sign out now.','Sign out',true))return;S.orig={};if(window.netlifyIdentity)netlifyIdentity.logout();else location.reload()},
  editTreat:el=>openDrawer({type:'treat',c:el.dataset.c,i:+el.dataset.i}),
- addTreat:()=>{const L=S.data.services[S.cat];L.push(Object.assign(clone(TREAT_DEF),{offered_by:[]}));refreshList();openDrawer({type:'treat',c:S.cat,i:L.length-1,isNew:true})},
+ addTreat:el=>{const L=S.data.services[S.cat],g=el&&el.dataset.g||'';L.push(Object.assign(clone(TREAT_DEF),{offered_by:[],group:g}));tidyGroups(S.cat);const i=L.findIndex(t=>!txt(t.name)&&grpOf(t)===g&&!t.price);refreshList();openDrawer({type:'treat',c:S.cat,i:i<0?L.length-1:i,isNew:true})},
+ newGrp:async()=>{const g=await promptText('New sub-group','Name the sub-group, e.g. “Lip filler” or “Botox®”. Then add the first treatment to it.','','Create');if(!g)return;ACT.addTreat({dataset:{g}})},
+ renameGrp:async el=>{const old=el.dataset.g,g=await promptText('Rename sub-group','The new name shows as the small heading on your Treatments page.',old,'Rename');if(g==null||g===old)return;S.data.services[S.cat].forEach(t=>{if(grpOf(t)===old)t.group=g});tidyGroups(S.cat);changed();refreshList();toast(g?'Sub-group renamed':'Sub-group removed')},
  delTreat:async()=>{const {c,i}=S.edit,t=S.data.services[c][i];if(!await ask('Delete this treatment?','“'+(txt(t.name)||'Untitled')+'” will be removed from your website when you save. To hide it for now instead, turn off “Show on the website”.','Delete',true))return;S.data.services[c].splice(i,1);S.edit=null;closeDrawerHard();toast('Treatment deleted')},
  who:el=>{const {c,i}=S.edit,t=S.data.services[c][i],f=el.dataset.m,j=t.offered_by.findIndex(o=>txt(o.member)===f);if(j>=0)t.offered_by.splice(j,1);else{t.offered_by.push({member:f,jane_link:''});const order=members().map(firstOf);t.offered_by.sort((a,b)=>order.indexOf(a.member)-order.indexOf(b.member))}changed();renderDrawer()},
  editMember:el=>openDrawer({type:'member',i:+el.dataset.i}),
@@ -646,7 +670,9 @@ document.addEventListener('input',e=>{const t=e.target;
 document.addEventListener('change',e=>{const t=e.target;
  if(t.matches('[data-money]')){const v=money(t.value);if(v!==t.value){t.value=v;setP(t.dataset.path,v);changed()}if(t.matches('input.price'))fitPrice(t)}
  if(t.matches('select[data-path]')){setP(t.dataset.path,t.value);changed();if(/\.group$/.test(t.dataset.path)&&S.edit)renderDrawer()}
- if(t.dataset.actChange==='moveCat'){const {c,i}=S.edit,to=t.value;if(to===c)return;const [it]=S.data.services[c].splice(i,1);S.data.services[to].push(it);S.edit={type:'treat',c:to,i:S.data.services[to].length-1,isNew:S.edit.isNew};S.cat=to;changed();renderMain(true);renderDrawer();toast('Moved to '+CATNAME[to])}});
+ if(t.dataset.actChange==='setGrp'){(async()=>{const {c}=S.edit,L=S.data.services[c],item=L[S.edit.i];let g=t.value;if(g==='__new'){g=await promptText('New sub-group','Name the sub-group, e.g. “Lip filler”.','','Create');if(!g){renderDrawer();return}}
+  item.group=g;tidyGroups(c);S.edit.i=L.indexOf(item);changed();refreshList();renderDrawer()})();return}
+ if(t.dataset.actChange==='moveCat'){const {c,i}=S.edit,to=t.value;if(to===c)return;const [it]=S.data.services[c].splice(i,1);it.group='';S.data.services[to].push(it);S.edit={type:'treat',c:to,i:S.data.services[to].length-1,isNew:S.edit.isNew};S.cat=to;changed();renderMain(true);renderDrawer();toast('Moved to '+CATNAME[to])}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&S.edit&&!$('.modal'))closeDrawer();
  const g=e.target.closest&&e.target.closest('[data-grip]');if(g&&/^Arrow(Up|Down|Left|Right)$/.test(e.key)){e.preventDefault();const item=g.closest('[data-sort-item]'),list=item.closest('[data-sort]'),key=list.dataset.sort,items=$$(':scope>[data-sort-item]',list),i=items.indexOf(item),j=i+(/Up|Left/.test(e.key)?-1:1);

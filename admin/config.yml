@@ -19,13 +19,18 @@ collections:
       name: consult
       widget: list
       collapsed: true
-      summary: '{{fields.name}}  ·  {{fields.price}}'
+      summary: '{{fields.group}}  ·  {{fields.name}}  ·  {{fields.price}}'
       label_singular: treatment
-      fields: &id001
+      fields:
       - label: ID
         name: id
         widget: hidden
         required: false
+      - label: Sub-group
+        name: group
+        widget: string
+        required: false
+        hint: Optional small heading this treatment sits under, e.g. Lip filler. Type it exactly the same for every treatment in the group.
       - label: Treatment name
         name: name
         widget: string
@@ -88,51 +93,594 @@ collections:
       name: inj
       widget: list
       collapsed: true
-      summary: '{{fields.name}}  ·  {{fields.price}}'
+      summary: '{{fields.group}}  ·  {{fields.name}}  ·  {{fields.price}}'
       label_singular: treatment
-      fields: *id001
+      fields:
+      - label: ID
+        name: id
+        widget: hidden
+        required: false
+      - label: Sub-group
+        name: group
+        widget: string
+        required: false
+        hint: Optional small heading this treatment sits under, e.g. Lip filler. Type it exactly the same for every treatment in the group.
+      - label: Treatment name
+        name: name
+        widget: string
+      - label: Regular price
+        name: price
+        widget: string
+        hint: 'Examples: $350 · $10 per unit · From $475 · Quoted at visit'
+      - label: Promotion on
+        name: promo_on
+        widget: boolean
+        default: false
+      - label: Promotion price
+        name: promo_price
+        widget: string
+        required: false
+        hint: Shown instead of the regular price while the promotion is on, e.g. $299
+      - label: Length (minutes)
+        name: minutes
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - label: Length note
+        name: duration_note
+        widget: string
+        required: false
+        hint: Optional, shown when there is no length in minutes, e.g. 3 sessions
+      - label: Who offers it
+        name: offered_by
+        widget: list
+        summary: '{{fields.member}}'
+        hint: Add each team member who does this treatment.
+        fields:
+        - label: Team member
+          name: member
+          widget: relation
+          collection: website
+          file: team
+          search_fields:
+          - members.*.name
+          - members.*.first_name
+          value_field: members.*.first_name
+          display_fields:
+          - members.*.name
+        - label: Jane link for this treatment
+          name: jane_link
+          widget: string
+          required: false
+          hint: On your Jane booking site, click this person, click the treatment, then copy the address from the browser. If left empty, the button opens their Jane page.
+      - label: “First available” Jane link (optional)
+        name: first_available_link
+        widget: string
+        required: false
+        hint: Jane link that shows every person who offers this treatment. Leave empty to hide the “First available” choice.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
+    - label: Biostimulators
+      name: bio
+      widget: list
+      collapsed: true
+      summary: '{{fields.group}}  ·  {{fields.name}}  ·  {{fields.price}}'
+      label_singular: treatment
+      fields:
+      - label: ID
+        name: id
+        widget: hidden
+        required: false
+      - label: Sub-group
+        name: group
+        widget: string
+        required: false
+        hint: Optional small heading this treatment sits under, e.g. Lip filler. Type it exactly the same for every treatment in the group.
+      - label: Treatment name
+        name: name
+        widget: string
+      - label: Regular price
+        name: price
+        widget: string
+        hint: 'Examples: $350 · $10 per unit · From $475 · Quoted at visit'
+      - label: Promotion on
+        name: promo_on
+        widget: boolean
+        default: false
+      - label: Promotion price
+        name: promo_price
+        widget: string
+        required: false
+        hint: Shown instead of the regular price while the promotion is on, e.g. $299
+      - label: Length (minutes)
+        name: minutes
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - label: Length note
+        name: duration_note
+        widget: string
+        required: false
+        hint: Optional, shown when there is no length in minutes, e.g. 3 sessions
+      - label: Who offers it
+        name: offered_by
+        widget: list
+        summary: '{{fields.member}}'
+        hint: Add each team member who does this treatment.
+        fields:
+        - label: Team member
+          name: member
+          widget: relation
+          collection: website
+          file: team
+          search_fields:
+          - members.*.name
+          - members.*.first_name
+          value_field: members.*.first_name
+          display_fields:
+          - members.*.name
+        - label: Jane link for this treatment
+          name: jane_link
+          widget: string
+          required: false
+          hint: On your Jane booking site, click this person, click the treatment, then copy the address from the browser. If left empty, the button opens their Jane page.
+      - label: “First available” Jane link (optional)
+        name: first_available_link
+        widget: string
+        required: false
+        hint: Jane link that shows every person who offers this treatment. Leave empty to hide the “First available” choice.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
     - label: Skin boosters
       name: boost
       widget: list
       collapsed: true
-      summary: '{{fields.name}}  ·  {{fields.price}}'
+      summary: '{{fields.group}}  ·  {{fields.name}}  ·  {{fields.price}}'
       label_singular: treatment
-      fields: *id001
+      fields:
+      - label: ID
+        name: id
+        widget: hidden
+        required: false
+      - label: Sub-group
+        name: group
+        widget: string
+        required: false
+        hint: Optional small heading this treatment sits under, e.g. Lip filler. Type it exactly the same for every treatment in the group.
+      - label: Treatment name
+        name: name
+        widget: string
+      - label: Regular price
+        name: price
+        widget: string
+        hint: 'Examples: $350 · $10 per unit · From $475 · Quoted at visit'
+      - label: Promotion on
+        name: promo_on
+        widget: boolean
+        default: false
+      - label: Promotion price
+        name: promo_price
+        widget: string
+        required: false
+        hint: Shown instead of the regular price while the promotion is on, e.g. $299
+      - label: Length (minutes)
+        name: minutes
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - label: Length note
+        name: duration_note
+        widget: string
+        required: false
+        hint: Optional, shown when there is no length in minutes, e.g. 3 sessions
+      - label: Who offers it
+        name: offered_by
+        widget: list
+        summary: '{{fields.member}}'
+        hint: Add each team member who does this treatment.
+        fields:
+        - label: Team member
+          name: member
+          widget: relation
+          collection: website
+          file: team
+          search_fields:
+          - members.*.name
+          - members.*.first_name
+          value_field: members.*.first_name
+          display_fields:
+          - members.*.name
+        - label: Jane link for this treatment
+          name: jane_link
+          widget: string
+          required: false
+          hint: On your Jane booking site, click this person, click the treatment, then copy the address from the browser. If left empty, the button opens their Jane page.
+      - label: “First available” Jane link (optional)
+        name: first_available_link
+        widget: string
+        required: false
+        hint: Jane link that shows every person who offers this treatment. Leave empty to hide the “First available” choice.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
     - label: Skin rejuvenation
       name: skin
       widget: list
       collapsed: true
-      summary: '{{fields.name}}  ·  {{fields.price}}'
+      summary: '{{fields.group}}  ·  {{fields.name}}  ·  {{fields.price}}'
       label_singular: treatment
-      fields: *id001
+      fields:
+      - label: ID
+        name: id
+        widget: hidden
+        required: false
+      - label: Sub-group
+        name: group
+        widget: string
+        required: false
+        hint: Optional small heading this treatment sits under, e.g. Lip filler. Type it exactly the same for every treatment in the group.
+      - label: Treatment name
+        name: name
+        widget: string
+      - label: Regular price
+        name: price
+        widget: string
+        hint: 'Examples: $350 · $10 per unit · From $475 · Quoted at visit'
+      - label: Promotion on
+        name: promo_on
+        widget: boolean
+        default: false
+      - label: Promotion price
+        name: promo_price
+        widget: string
+        required: false
+        hint: Shown instead of the regular price while the promotion is on, e.g. $299
+      - label: Length (minutes)
+        name: minutes
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - label: Length note
+        name: duration_note
+        widget: string
+        required: false
+        hint: Optional, shown when there is no length in minutes, e.g. 3 sessions
+      - label: Who offers it
+        name: offered_by
+        widget: list
+        summary: '{{fields.member}}'
+        hint: Add each team member who does this treatment.
+        fields:
+        - label: Team member
+          name: member
+          widget: relation
+          collection: website
+          file: team
+          search_fields:
+          - members.*.name
+          - members.*.first_name
+          value_field: members.*.first_name
+          display_fields:
+          - members.*.name
+        - label: Jane link for this treatment
+          name: jane_link
+          widget: string
+          required: false
+          hint: On your Jane booking site, click this person, click the treatment, then copy the address from the browser. If left empty, the button opens their Jane page.
+      - label: “First available” Jane link (optional)
+        name: first_available_link
+        widget: string
+        required: false
+        hint: Jane link that shows every person who offers this treatment. Leave empty to hide the “First available” choice.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
     - label: Facials & peels
       name: facial
       widget: list
       collapsed: true
-      summary: '{{fields.name}}  ·  {{fields.price}}'
+      summary: '{{fields.group}}  ·  {{fields.name}}  ·  {{fields.price}}'
       label_singular: treatment
-      fields: *id001
+      fields:
+      - label: ID
+        name: id
+        widget: hidden
+        required: false
+      - label: Sub-group
+        name: group
+        widget: string
+        required: false
+        hint: Optional small heading this treatment sits under, e.g. Lip filler. Type it exactly the same for every treatment in the group.
+      - label: Treatment name
+        name: name
+        widget: string
+      - label: Regular price
+        name: price
+        widget: string
+        hint: 'Examples: $350 · $10 per unit · From $475 · Quoted at visit'
+      - label: Promotion on
+        name: promo_on
+        widget: boolean
+        default: false
+      - label: Promotion price
+        name: promo_price
+        widget: string
+        required: false
+        hint: Shown instead of the regular price while the promotion is on, e.g. $299
+      - label: Length (minutes)
+        name: minutes
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - label: Length note
+        name: duration_note
+        widget: string
+        required: false
+        hint: Optional, shown when there is no length in minutes, e.g. 3 sessions
+      - label: Who offers it
+        name: offered_by
+        widget: list
+        summary: '{{fields.member}}'
+        hint: Add each team member who does this treatment.
+        fields:
+        - label: Team member
+          name: member
+          widget: relation
+          collection: website
+          file: team
+          search_fields:
+          - members.*.name
+          - members.*.first_name
+          value_field: members.*.first_name
+          display_fields:
+          - members.*.name
+        - label: Jane link for this treatment
+          name: jane_link
+          widget: string
+          required: false
+          hint: On your Jane booking site, click this person, click the treatment, then copy the address from the browser. If left empty, the button opens their Jane page.
+      - label: “First available” Jane link (optional)
+        name: first_available_link
+        widget: string
+        required: false
+        hint: Jane link that shows every person who offers this treatment. Leave empty to hide the “First available” choice.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
     - label: Lash & brow
       name: lash
       widget: list
       collapsed: true
-      summary: '{{fields.name}}  ·  {{fields.price}}'
+      summary: '{{fields.group}}  ·  {{fields.name}}  ·  {{fields.price}}'
       label_singular: treatment
-      fields: *id001
+      fields:
+      - label: ID
+        name: id
+        widget: hidden
+        required: false
+      - label: Sub-group
+        name: group
+        widget: string
+        required: false
+        hint: Optional small heading this treatment sits under, e.g. Lip filler. Type it exactly the same for every treatment in the group.
+      - label: Treatment name
+        name: name
+        widget: string
+      - label: Regular price
+        name: price
+        widget: string
+        hint: 'Examples: $350 · $10 per unit · From $475 · Quoted at visit'
+      - label: Promotion on
+        name: promo_on
+        widget: boolean
+        default: false
+      - label: Promotion price
+        name: promo_price
+        widget: string
+        required: false
+        hint: Shown instead of the regular price while the promotion is on, e.g. $299
+      - label: Length (minutes)
+        name: minutes
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - label: Length note
+        name: duration_note
+        widget: string
+        required: false
+        hint: Optional, shown when there is no length in minutes, e.g. 3 sessions
+      - label: Who offers it
+        name: offered_by
+        widget: list
+        summary: '{{fields.member}}'
+        hint: Add each team member who does this treatment.
+        fields:
+        - label: Team member
+          name: member
+          widget: relation
+          collection: website
+          file: team
+          search_fields:
+          - members.*.name
+          - members.*.first_name
+          value_field: members.*.first_name
+          display_fields:
+          - members.*.name
+        - label: Jane link for this treatment
+          name: jane_link
+          widget: string
+          required: false
+          hint: On your Jane booking site, click this person, click the treatment, then copy the address from the browser. If left empty, the button opens their Jane page.
+      - label: “First available” Jane link (optional)
+        name: first_available_link
+        widget: string
+        required: false
+        hint: Jane link that shows every person who offers this treatment. Leave empty to hide the “First available” choice.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
     - label: Wellness injections
       name: well
       widget: list
       collapsed: true
-      summary: '{{fields.name}}  ·  {{fields.price}}'
+      summary: '{{fields.group}}  ·  {{fields.name}}  ·  {{fields.price}}'
       label_singular: treatment
-      fields: *id001
+      fields:
+      - label: ID
+        name: id
+        widget: hidden
+        required: false
+      - label: Sub-group
+        name: group
+        widget: string
+        required: false
+        hint: Optional small heading this treatment sits under, e.g. Lip filler. Type it exactly the same for every treatment in the group.
+      - label: Treatment name
+        name: name
+        widget: string
+      - label: Regular price
+        name: price
+        widget: string
+        hint: 'Examples: $350 · $10 per unit · From $475 · Quoted at visit'
+      - label: Promotion on
+        name: promo_on
+        widget: boolean
+        default: false
+      - label: Promotion price
+        name: promo_price
+        widget: string
+        required: false
+        hint: Shown instead of the regular price while the promotion is on, e.g. $299
+      - label: Length (minutes)
+        name: minutes
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - label: Length note
+        name: duration_note
+        widget: string
+        required: false
+        hint: Optional, shown when there is no length in minutes, e.g. 3 sessions
+      - label: Who offers it
+        name: offered_by
+        widget: list
+        summary: '{{fields.member}}'
+        hint: Add each team member who does this treatment.
+        fields:
+        - label: Team member
+          name: member
+          widget: relation
+          collection: website
+          file: team
+          search_fields:
+          - members.*.name
+          - members.*.first_name
+          value_field: members.*.first_name
+          display_fields:
+          - members.*.name
+        - label: Jane link for this treatment
+          name: jane_link
+          widget: string
+          required: false
+          hint: On your Jane booking site, click this person, click the treatment, then copy the address from the browser. If left empty, the button opens their Jane page.
+      - label: “First available” Jane link (optional)
+        name: first_available_link
+        widget: string
+        required: false
+        hint: Jane link that shows every person who offers this treatment. Leave empty to hide the “First available” choice.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
     - label: For injectors
       name: pro
       widget: list
       collapsed: true
-      summary: '{{fields.name}}  ·  {{fields.price}}'
+      summary: '{{fields.group}}  ·  {{fields.name}}  ·  {{fields.price}}'
       label_singular: treatment
-      fields: *id001
+      fields:
+      - label: ID
+        name: id
+        widget: hidden
+        required: false
+      - label: Sub-group
+        name: group
+        widget: string
+        required: false
+        hint: Optional small heading this treatment sits under, e.g. Lip filler. Type it exactly the same for every treatment in the group.
+      - label: Treatment name
+        name: name
+        widget: string
+      - label: Regular price
+        name: price
+        widget: string
+        hint: 'Examples: $350 · $10 per unit · From $475 · Quoted at visit'
+      - label: Promotion on
+        name: promo_on
+        widget: boolean
+        default: false
+      - label: Promotion price
+        name: promo_price
+        widget: string
+        required: false
+        hint: Shown instead of the regular price while the promotion is on, e.g. $299
+      - label: Length (minutes)
+        name: minutes
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+      - label: Length note
+        name: duration_note
+        widget: string
+        required: false
+        hint: Optional, shown when there is no length in minutes, e.g. 3 sessions
+      - label: Who offers it
+        name: offered_by
+        widget: list
+        summary: '{{fields.member}}'
+        hint: Add each team member who does this treatment.
+        fields:
+        - label: Team member
+          name: member
+          widget: relation
+          collection: website
+          file: team
+          search_fields:
+          - members.*.name
+          - members.*.first_name
+          value_field: members.*.first_name
+          display_fields:
+          - members.*.name
+        - label: Jane link for this treatment
+          name: jane_link
+          widget: string
+          required: false
+          hint: On your Jane booking site, click this person, click the treatment, then copy the address from the browser. If left empty, the button opens their Jane page.
+      - label: “First available” Jane link (optional)
+        name: first_available_link
+        widget: string
+        required: false
+        hint: Jane link that shows every person who offers this treatment. Leave empty to hide the “First available” choice.
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
   - name: team
     label: Team
     file: data/team.json
@@ -420,6 +968,10 @@ collections:
         required: false
       - label: Injectables
         name: inj
+        widget: image
+        required: false
+      - label: Biostimulators
+        name: bio
         widget: image
         required: false
       - label: Skin boosters

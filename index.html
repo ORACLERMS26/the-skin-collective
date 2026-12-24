@@ -320,6 +320,9 @@ p{margin:0 0 1em}
 .mcat-h{align-self:start;position:sticky;top:calc(var(--hh) + 24px)}
 .mcat-h h2{font-size:clamp(24px,2.4vw,32px);margin-bottom:12px}
 .mcat-h p{color:var(--mute);font-size:15px;margin:0}
+.msub{font:400 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:30px 0 2px;padding:0 8px 10px;border-bottom:1px solid var(--line)}
+.msub:first-child{margin-top:0}
+.gsub{font:400 10.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px;opacity:.85}
 .mrow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 36px;gap:2px 20px;align-items:center;width:100%;padding:16px 8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;isolation:isolate}
 .mrow::before{content:"";position:absolute;inset:0;background:var(--bg2);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
 .mrow:hover::before{transform:scaleY(1)}
@@ -994,7 +997,8 @@ const TEAM=[
 /* Categories: [id, name, description, short chip label, photo] */
 const CATS=[
  ['consult','Consultations','Start here. Talk through your concerns and goals, and leave with a plan, the options and any risks explained.','Consults','prep'],
- ['inj','Injectables','Neuromodulators, dermal fillers and biostimulators to soften lines, restore volume and balance your features.','Injectables','lips'],
+ ['inj','Injectables','Neuromodulators and dermal fillers to soften lines, restore volume and balance your features.','Injectables','lips'],
+ ['bio','Biostimulators','Radiesse® and Sculptra® help your skin rebuild its own collagen, for gradual, natural-looking lift and firmness.','Biostimulators','treatment-chair'],
  ['boost','Skin boosters','Hyaluronic injectables that hydrate from within for smoother, brighter, more elastic skin without adding volume.','Boosters','injecting-2'],
  ['skin','Skin rejuvenation','Microneedling, PRP, Tixel® resurfacing and BioRePeel to rebuild collagen and refine texture, scars and tone.','Rejuvenation','resurfacing'],
  ['facial','Facials & peels','HydraFacials, chemical peels and facials for clarity and glow, including pregnancy-safe and teen options.','Facials & peels','hydrafacial'],
@@ -1026,8 +1030,8 @@ const SERVICES=[
  S('eyelight','inj','Restylane® Eyelight, under-eyes',60,550,{shania:332,natasha:320}),
  S('radiant','inj','Radiant eyes treatment',60,580,{shania:368}),
  S('brighten','inj','Brighten + anti-aging under-eye',60,550,{natasha:370}),
- S('sculptra','inj','Sculptra® biostimulator',60,750,{shania:380}),
- S('radiesse','inj','RADIESSE® collagen-stimulating filler',60,750,{shania:166,natasha:166}),
+ S('sculptra','bio','Sculptra® biostimulator',60,750,{shania:380}),
+ S('radiesse','bio','RADIESSE® collagen-stimulating filler',60,750,{shania:166,natasha:166}),
  S('gummy','inj','Gummy smile correction',30,150,{shania:59}),
  S('nosetip','inj','Nasal tip lift',30,150,{shania:60}),
  S('browtox','inj','Brow lift with Botox®',20,150,{shania:139}),
@@ -1223,15 +1227,16 @@ function showPick(i,first){pickI=i;const c=CONCERNS[i];
 
 /* ============ treatments menu + detail sheet ============ */
 let tFilter='all',tQ='';
-const matchQ=(s,q)=>!q||(s.n+' '+CAT[s.c].name+' '+provs(s)).toLowerCase().includes(q);
-const visibleSvcs=()=>{const q=tQ.trim().toLowerCase();return CATS.flatMap(c=>tFilter!=='all'&&c[0]!==tFilter?[]:SERVICES.filter(s=>s.c===c[0]&&matchQ(s,q)))};
+const byGroup=rows=>{const m=new Map();rows.forEach(s=>{const k=s.g||'';if(!m.has(k))m.set(k,[]);m.get(k).push(s)});const L=[...m];L.sort((a,b)=>(a[0]?1:0)-(b[0]?1:0));return L};
+const matchQ=(s,q)=>!q||(s.n+' '+CAT[s.c].name+' '+(s.g||'')+' '+provs(s)).toLowerCase().includes(q);
+const visibleSvcs=()=>{const q=tQ.trim().toLowerCase();return CATS.flatMap(c=>tFilter!=='all'&&c[0]!==tFilter?[]:byGroup(SERVICES.filter(s=>s.c===c[0]&&matchQ(s,q))).flatMap(g=>g[1]))};
 function renderTreat(){const q=tQ.trim().toLowerCase();let i=0;
  const html=CATS.map(c=>{if(tFilter!=='all'&&c[0]!==tFilter)return '';const rows=SERVICES.filter(s=>s.c===c[0]&&matchQ(s,q));if(!rows.length)return '';
-  return '<section class="mcat pop" style="--d:'+Math.min((i++)*80,500)+'ms"><div class="mcat-h"><h2>'+esc(c[1])+'</h2><p>'+esc(c[2])+'</p></div><div>'+rows.map(s=>'<button type="button" class="mrow" data-open="'+s.id+'"><b>'+esc(s.n)+(s.promo?'<span class="tagp">Promo</span>':'')+'</b><small>'+(dur(s)?dur(s)+' · ':'')+esc(provs(s))+'</small><span class="pr">'+(s.promo&&s.pl?'<s>'+esc(reg(s))+'</s> ':'')+esc(lbl(s))+'</span><span class="go" aria-hidden="true">'+ICO.r+'</span></button>').join('')+'</div></section>'}).join('');
+  return '<section class="mcat pop" style="--d:'+Math.min((i++)*80,500)+'ms"><div class="mcat-h"><h2>'+esc(c[1])+'</h2><p>'+esc(c[2])+'</p></div><div>'+byGroup(rows).map(([g,gr])=>(g?'<p class="msub">'+esc(g)+'</p>':'')+gr.map(s=>'<button type="button" class="mrow" data-open="'+s.id+'"><b>'+esc(s.n)+(s.promo?'<span class="tagp">Promo</span>':'')+'</b><small>'+(dur(s)?dur(s)+' · ':'')+esc(provs(s))+'</small><span class="pr">'+(s.promo&&s.pl?'<s>'+esc(reg(s))+'</s> ':'')+esc(lbl(s))+'</span><span class="go" aria-hidden="true">'+ICO.r+'</span></button>').join('')).join('')+'</div></section>'}).join('');
  $('#t-menu').innerHTML=html||'<p class="lead" style="padding:40px 0">No treatments match that search. Try another word, or book a consultation.</p>'}
 let shId=null,shFrom=null;
 function openSheet(id,dir){const s=SVC(id);if(!s)return;shId=id;const c=CAT[s.c],ids=Object.keys(s.s);
- $('#sh-cat').textContent=c.name;$('#sh-t').textContent=s.n;$('#sh-desc').textContent=c.desc;
+ $('#sh-cat').textContent=c.name+(s.g?' · '+s.g:'');$('#sh-t').textContent=s.n;$('#sh-desc').textContent=c.desc;
  $('#sh-meta').innerHTML='<div><dt>Length</dt><dd>'+(dur(s)||'Varies')+'</dd></div><div><dt>Price</dt><dd>'+esc(lbl(s))+(s.promo&&s.pl?' <small class="small">(reg. '+esc(reg(s))+')</small>':'')+'</dd></div><div><dt>With</dt><dd>'+esc(provs(s))+'</dd></div>';
  $('#sh-book').dataset.svc=id;$('#sh-jane').href=janeLink(s,s.any?'any':ids[0]);
  const pic=$('#sh-pic');pic.innerHTML=ph(c.img,'')+'<span class="sh-ring" aria-hidden="true"></span>';loadImgs(pic);
@@ -1251,7 +1256,7 @@ function presetSvc(id){const s=SVC(id);if(!s)return;resetBk();bk.svc=id;const id
 function presetLock(pid){resetBk();bk.lock=pid;bk.fresh=true}
 function bkListHTML(){const q=bk.q.trim().toLowerCase();let i=0;
  const out=CATS.map(c=>{if(bk.cat!=='all'&&c[0]!==bk.cat)return '';const arr=SERVICES.filter(s=>s.c===c[0]&&(!bk.lock||s.s[bk.lock])&&matchQ(s,q));if(!arr.length)return '';
-  return '<div class="grp"><p class="glabel">'+esc(c[1])+'</p>'+arr.map(s=>'<button type="button" class="opt pop'+(bk.svc===s.id?' sel':'')+'" style="--d:'+Math.min((i++)*30,600)+'ms" data-svc-pick="'+s.id+'"><span class="o-main"><b>'+esc(s.n)+'</b><small>'+(dur(s)?dur(s)+' · ':'')+esc(bk.lock?MEM(bk.lock).first:provs(s))+'</small></span><span class="o-price">'+esc(lbl(s))+'</span><span class="tick" aria-hidden="true"></span></button>').join('')+'</div>'}).join('');
+  return '<div class="grp"><p class="glabel">'+esc(c[1])+'</p>'+byGroup(arr).map(([g,gr])=>(g?'<p class="gsub">'+esc(g)+'</p>':'')+gr.map(s=>'<button type="button" class="opt pop'+(bk.svc===s.id?' sel':'')+'" style="--d:'+Math.min((i++)*30,600)+'ms" data-svc-pick="'+s.id+'"><span class="o-main"><b>'+esc(s.n)+'</b><small>'+(dur(s)?dur(s)+' · ':'')+esc(bk.lock?MEM(bk.lock).first:provs(s))+'</small></span><span class="o-price">'+esc(lbl(s))+'</span><span class="tick" aria-hidden="true"></span></button>').join('')).join('')+'</div>'}).join('');
  return out||'<p class="small">No treatments match. Try another word, or book a consultation.</p>'}
 function stepSvc(){const lp=bk.lock?MEM(bk.lock):null;
  return '<div class="ph-head"><h3 tabindex="-1">Choose a treatment</h3>'+(lp?'<button type="button" class="lockchip" data-unlock>With '+esc(lp.first)+' <span aria-hidden="true">×</span></button>':'')+'</div><div class="tools"><div class="chips" id="bk-chips" role="group" aria-label="Filter by category"></div><label class="search"><span class="sr">Search treatments</span>'+ICO.search+'<input id="bk-q" type="search" placeholder="Search treatments" value="'+esc(bk.q)+'" autocomplete="off"></label></div><div id="bk-list">'+bkListHTML()+'</div>'}
@@ -1476,7 +1481,7 @@ function applyServices(d){if(!d)return;const out=[],ids=new Set();
   L.forEach(it=>{if(!it||it.show===false||!txt(it.name))return;let id=txt(it.id)||slug(it.name)||'treatment';while(ids.has(id))id+='-2';ids.add(id);
    const who={};(Array.isArray(it.offered_by)?it.offered_by:[]).forEach(o=>{const k=slug(o&&o.member);if(k&&MEM(k))who[k]=/^https?:\/\//.test(txt(o.jane_link))?txt(o.jane_link):0});
    const pr=priceTxt(txt(it.price)),pp=priceTxt(txt(it.promo_price)),mins=parseInt(it.minutes,10);
-   out.push({id:id,c:c[0],n:txt(it.name),d:mins>0?mins:null,dl:txt(it.duration_note),p:null,l:pr||'Quoted at visit',s:who,anyLink:/^https?:\/\//.test(txt(it.first_available_link))?txt(it.first_available_link):'',promo:!!(it.promo_on&&pp),pl:it.promo_on&&pp?pp:null})})});
+   out.push({id:id,c:c[0],g:txt(it.group),n:txt(it.name),d:mins>0?mins:null,dl:txt(it.duration_note),p:null,l:pr||'Quoted at visit',s:who,anyLink:/^https?:\/\//.test(txt(it.first_available_link))?txt(it.first_available_link):'',promo:!!(it.promo_on&&pp),pl:it.promo_on&&pp?pp:null})})});
  SERVICES.length=0;out.forEach(s=>SERVICES.push(s))}
 function applyMedia(d){if(!d)return;
  const sl=d.page_photos||{};Object.keys(sl).forEach(k=>{const v=sl[k];if(v&&txt(v.image)){MEDIA[k]=mpath(v.image);if(txt(v.description))MEDIA_ALT[k]=txt(v.description)}});
