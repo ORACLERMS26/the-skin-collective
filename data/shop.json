@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "pickup": true,
+    "shipping": false,
+    "shipping_fee": "",
+    "free_shipping_over": ""
+  },
+  "products": []
+}

@@ -1055,6 +1055,76 @@ collections:
         name: description
         widget: string
         required: false
+  - name: shop
+    label: Shop
+    file: data/shop.json
+    fields:
+    - label: How customers get their order
+      name: settings
+      widget: object
+      fields:
+      - label: Pick up at the clinic
+        name: pickup
+        widget: boolean
+        default: true
+      - label: Shipping
+        name: shipping
+        widget: boolean
+        default: false
+      - label: Shipping fee
+        name: shipping_fee
+        widget: string
+        required: false
+        hint: Leave empty to use the shipping rates set up in Square.
+      - label: Free shipping over
+        name: free_shipping_over
+        widget: string
+        required: false
+    - label: Products
+      name: products
+      widget: list
+      summary: '{{fields.brand}} {{fields.name}} · {{fields.price}}'
+      fields:
+      - label: ID (don’t change)
+        name: id
+        widget: string
+        required: false
+        hint: Leave empty for a new product; one is made from the name.
+      - label: Brand
+        name: brand
+        widget: string
+        required: false
+      - label: Product name
+        name: name
+        widget: string
+      - label: Size
+        name: size
+        widget: string
+        required: false
+      - label: Price (before tax)
+        name: price
+        widget: string
+        required: false
+      - label: Category
+        name: category
+        widget: string
+        required: false
+      - label: Photo
+        name: photo
+        widget: image
+        required: false
+      - label: Description
+        name: description
+        widget: text
+        required: false
+      - label: Sell online
+        name: online
+        widget: boolean
+        default: true
+      - label: Show on the website
+        name: show
+        widget: boolean
+        default: true
   - name: settings
     label: Clinic details & promotions
     file: data/settings.json
@@ -1080,6 +1150,11 @@ collections:
       name: booking_site
       widget: string
       hint: e.g. https://nurseshania.janeapp.com
+    - label: Square gift card link
+      name: gift_cards_link
+      widget: string
+      required: false
+      hint: Shows a “Gift cards” button on the homepage and in the footer. Leave empty to hide it.
     - label: Booking fee
       name: booking_fee
       widget: string

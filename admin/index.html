@@ -139,6 +139,25 @@ textarea.in{resize:vertical;min-height:90px;line-height:1.55}
 .edit:hover{border-color:var(--esp)}
 .add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:1.5px dashed var(--line2);background:transparent;border-radius:14px;padding:16px;font-weight:500;color:var(--esp)}
 .add:hover{border-color:var(--esp);background:#fff}
+.sq{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:12px;margin:0 0 18px;background:var(--bg2);border:1px solid var(--line)}
+.sq b{font-size:15px}.sq span{font-size:13.5px;color:var(--mute)}
+.sq.ok{background:var(--okbg);border-color:#cfe3d5}.sq.ok b{color:var(--ok)}
+.sq.bad{background:var(--badbg);border-color:#efd2cc}.sq.bad b{color:var(--bad)}
+.sq.test{background:#f5ecd9;border-color:#ead9b5}.sq.test b{color:#7a5a1e}
+.shopset{max-width:none;padding:20px 22px 8px;margin:0 0 8px}
+.shopset h2{margin:0 0 6px;font:500 20px var(--serif)}
+.shopset .row2{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.shopset .row2 b{font-size:15px}
+.shopset .row2:last-of-type{border-bottom:0}
+.shopset .row2 small{display:block;color:var(--mute);font-size:13px}
+.shopset .f2{margin-top:10px}
+.warnline{color:var(--bad);font-size:13.5px;margin:6px 0 14px}
+.pph{aspect-ratio:1;background:#fff;border-bottom:1px solid var(--line)}
+.pph img{object-fit:contain;padding:10px;object-position:50% 50%}
+.pph .ini svg{width:44px;height:44px;color:var(--taupe)}
+.pbrand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+.tag.okt{background:var(--okbg);color:var(--ok)}
 .subh{display:flex;align-items:center;gap:12px;margin:26px 0 10px;padding:0 4px}
 .subh:first-child{margin-top:4px}
 .subh h3{margin:0;font:500 16px/1.2 var(--serif);letter-spacing:.1em;text-transform:uppercase}
@@ -342,8 +361,8 @@ const slug=s=>txt(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').repla
 const clone=o=>JSON.parse(JSON.stringify(o));
 const DEMO=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const GW='/.netlify/git/github';
-const FILES={services:'data/services.json',team:'data/team.json',media:'data/media.json',settings:'data/settings.json'};
-const FILE_LABEL={services:'Prices',team:'Team',media:'Photos & videos',settings:'Clinic info'};
+const FILES={services:'data/services.json',team:'data/team.json',media:'data/media.json',settings:'data/settings.json',shop:'data/shop.json'};
+const FILE_LABEL={services:'Prices',team:'Team',media:'Photos & videos',settings:'Clinic info',shop:'Shop'};
 const CATS=[['consult','Consultations'],['inj','Injectables'],['bio','Biostimulators'],['boost','Skin boosters'],['skin','Skin rejuvenation'],['facial','Facials & peels'],['lash','Lash & brow'],['well','Wellness injections'],['pro','For injectors']];
 const CATNAME=Object.fromEntries(CATS);
 const GROUPS=[['featured','Featured (large section at the top)'],['inj','Nurse injectors'],['skin','Skin team'],['care','Patient care'],['partner','Partner business (their own business, not booked through your Jane)']];
@@ -360,6 +379,7 @@ const I={
  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
  people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.3c2.6.1 4.4 1.8 5 4.7"/></svg>',
  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
  ext:'<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3h4v4M13 3L7 9M12 9.5V13H3V4h3.5"/></svg>'};
 const S={data:{},orig:{},sha:{},uploads:{},view:'home',cat:'consult',q:'',edit:null,saving:false,status:null,user:null};
 
@@ -390,6 +410,8 @@ function promptText(title,body,value,ok){return new Promise(res=>{const m=docume
 /* ================= data ================= */
 const TREAT_DEF={id:'',group:'',name:'',price:'',promo_on:false,promo_price:'',minutes:'',duration_note:'',offered_by:[],first_available_link:'',show:true};
 const MEMBER_DEF={name:'',first_name:'',title:'',group:'inj',photo:'',face_photo:'',photo_description:'',bio:'',instagram:'',jane_link:'',show:true,business:'',logo:'',link:''};
+const PRODUCT_DEF={id:'',brand:'',name:'',size:'',price:'',category:'',photo:'',description:'',online:true,show:true};
+const SHOPSET_DEF={pickup:true,shipping:false,shipping_fee:'',free_shipping_over:''};
 function fill(o,def){o=o&&typeof o==='object'?o:{};Object.keys(def).forEach(k=>{if(o[k]==null)o[k]=Array.isArray(def[k])?[]:def[k]});return o}
 function normalize(k,d){d=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
  if(k==='services'){CATS.forEach(([c])=>{d[c]=(Array.isArray(d[c])?d[c]:[]).map(t=>{t=fill(t,TREAT_DEF);t.offered_by=(Array.isArray(t.offered_by)?t.offered_by:[]).filter(Boolean);return t})})}
@@ -398,7 +420,8 @@ function normalize(k,d){d=d&&typeof d==='object'&&!Array.isArray(d)?d:{};
   d.category_photos=d.category_photos||{};CATS.forEach(([c])=>{if(d.category_photos[c]==null)d.category_photos[c]=''});
   ['videos','instagram_grid','before_after'].forEach(x=>{d[x]=Array.isArray(d[x])?d[x].filter(Boolean):[]});
   d.videos.forEach(v=>fill(v,{video:'',poster:'',title:'',tag:''}));d.instagram_grid.forEach(v=>fill(v,{image:'',label:''}));d.before_after.forEach(v=>fill(v,{image:'',description:''}))}
- if(k==='settings'){fill(d,{phone:'',email:'',instagram:'',address_line_1:'',address_line_2:'',booking_site:'',booking_fee:'',cancellation_hours:48});d.promo_banner=fill(d.promo_banner,{show:false,text:''})}
+ if(k==='settings'){fill(d,{phone:'',email:'',instagram:'',address_line_1:'',address_line_2:'',booking_site:'',booking_fee:'',cancellation_hours:48,gift_cards_link:''});d.promo_banner=fill(d.promo_banner,{show:false,text:''})}
+ if(k==='shop'){d.settings=fill(d.settings,SHOPSET_DEF);d.products=(Array.isArray(d.products)?d.products:[]).filter(Boolean).map(x=>{x=fill(x,PRODUCT_DEF);if(!txt(x.id))x.id='p-'+Math.random().toString(36).slice(2,9);return x})}
  return d}
 const dirtyKeys=()=>Object.keys(FILES).filter(k=>JSON.stringify(S.data[k])!==S.orig[k]);
 function pendingUploads(){const all=Object.keys(FILES).map(k=>JSON.stringify(S.data[k])).join('\n');return Object.keys(S.uploads).filter(p=>!S.uploads[p].saved&&all.includes('/'+p))}
@@ -413,8 +436,8 @@ async function gh(path,opt){opt=opt||{};const t=await jwt();let r;
  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}const x=new Error(m||('HTTP '+r.status));x.status=r.status;throw x}
  return r.status===204?null:r.json()}
 async function readFile(path){
- if(DEMO){const r=await fetch('/'+path+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load '+path);return {text:await r.text(),sha:'demo'}}
- const j=await gh('/contents/'+path+'?ref=main');return {text:b64dec(j.content),sha:j.sha}}
+ if(DEMO){const r=await fetch('/'+path+'?t='+Date.now(),{cache:'no-store'});if(r.status===404)return {text:'{}',sha:null};if(!r.ok)throw new Error('load '+path);return {text:await r.text(),sha:'demo'}}
+ let j;try{j=await gh('/contents/'+path+'?ref=main')}catch(e){if(e.status===404)return {text:'{}',sha:null};throw e}return {text:b64dec(j.content),sha:j.sha}}
 async function commitFiles(files,message,progress){
  if(DEMO){window.__commits=window.__commits||[];window.__commits.push({message,files:files.map(f=>({path:f.path,bytes:f.b64.length,text:f.text||null}))});for(let i=0;i<files.length;i++){await new Promise(r=>setTimeout(r,150));progress&&progress(i+1,files.length)}return 'demo'}
  let head,base;try{const br=await gh('/branches/main');head=br.commit.sha;base=br.commit.commit.tree.sha}catch(e){if(e.status!==404&&e.status!==403)throw e;let r=await gh('/git/refs/heads/main');if(Array.isArray(r))r=r.find(x=>x.ref==='refs/heads/main');head=r.object.sha;base=(await gh('/git/commits/'+head)).tree.sha}
@@ -455,7 +478,7 @@ function shell(){
  const u=S.user||{},name=txt(u.user_metadata&&u.user_metadata.full_name),email=txt(u.email)||'demo@localhost';
  $('#app').innerHTML='<header class="top"><div class="top-in">'+
   '<button class="brand" data-act="go" data-v="home" aria-label="Dashboard home"><img src="/img/badge.svg" alt=""><div><b>The Skin Collective</b><span>Clinic dashboard</span></div></button>'+
-  '<nav class="nav" aria-label="Sections">'+[['prices','Prices & promos'],['team','Team'],['media','Photos & videos'],['clinic','Clinic info']].map(([v,l])=>'<button data-act="go" data-v="'+v+'" data-nav="'+v+'">'+l+'</button>').join('')+'</nav>'+
+  '<nav class="nav" aria-label="Sections">'+[['prices','Prices & promos'],['team','Team'],['media','Photos & videos'],['shop','Shop'],['clinic','Clinic info']].map(([v,l])=>'<button data-act="go" data-v="'+v+'" data-nav="'+v+'">'+l+'</button>').join('')+'</nav>'+
   '<div class="tools"><a class="site-link" href="/" target="_blank" rel="noopener">'+I.ext+'<span class="t">View website</span></a>'+
   '<div class="acct"><button data-act="acct" aria-label="Account" aria-expanded="false">'+esc((name||email).charAt(0).toUpperCase())+'</button><div class="acct-menu" hidden><p>Signed in as<br><b>'+esc(email)+'</b></p><a href="/" target="_blank" rel="noopener">View website</a><a href="/admin/update.html">Install a website update</a><a href="/admin/classic.html">Advanced editor</a><button data-act="logout">Sign out</button></div></div></div>'+
   '</div></header><main id="main"></main>'+
@@ -464,7 +487,7 @@ function shell(){
  renderMain();updateBar()}
 function renderMain(keepScroll){const y=scrollY;const v=S.view;
  $$('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));setHH();const on=$('.nav .on');if(on){const n=on.parentNode;n.scrollLeft=Math.max(0,on.offsetLeft-n.clientWidth/2+on.offsetWidth/2)}
- $('#main').innerHTML=v==='prices'?vPrices():v==='team'?vTeam():v==='media'?vMedia():v==='clinic'?vClinic():vHome();
+ $('#main').innerHTML=v==='prices'?vPrices():v==='team'?vTeam():v==='media'?vMedia():v==='shop'?vShop():v==='clinic'?vClinic():vHome();if(v==='shop')sqStatus();
  $$('textarea.in').forEach(grow);fitAll();
  if(keepScroll)scrollTo(0,y)}
 function go(v){S.view=v;S.q='';closeDrawer(true);renderMain();scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
@@ -484,6 +507,7 @@ function vHome(){
   card('prices',I.tag,'Prices & promos',all.length+' treatments'+(promos?' · '+promos+' on promotion':'')+(S.data.settings.promo_banner.show?' · banner on':''))+
   card('team',I.people,'Team',team+' '+(team===1?'person':'people')+' on the website')+
   card('media',I.photo,'Photos & videos',SLOTS.length+' page photos · '+(vids?vids+' videos':'no videos yet'))+
+  card('shop',I.bag,'Shop',(()=>{const P=S.data.shop.products,on=P.filter(x=>x.show!==false);return P.length?on.length+' product'+(on.length===1?'':'s')+' on the website':'Add your products'})())+
   card('clinic',I.pin,'Clinic info',esc(txt(S.data.settings.phone)||'Phone, email & address'))+
   '</div><div class="how"><div><i>1</i><span>Make your changes. Nothing goes live until you save.</span></div><div><i>2</i><span>Press <b>Save &amp; publish</b> at the bottom of the screen.</span></div><div><i>3</i><span>Your website updates in about a minute.</span></div></div>'}
 
@@ -598,22 +622,65 @@ function vMedia(){const md=S.data.media;
  '<section class="sec" id="ph-ig"><div class="sh"><div><h2>Instagram grid</h2><p>Up to '+IG_MAX+' photos on the Social page. Drop several at once to add them all.</p></div></div><div class="tiles" data-sort="media.instagram_grid">'+ig+addTile('newIg','Add photos','Drop photos here',IG_MAX,md.instagram_grid.length)+'</div></section>'+
  '<section class="sec" id="ph-ba"><div class="sh"><div><h2>Before &amp; after</h2><p>Up to '+BA_MAX+' photos on the Treatments page. Only use photos your client has given permission to share.</p></div></div><div class="tiles" data-sort="media.before_after">'+ba+addTile('newBa','Add a photo','Drop a photo here',BA_MAX,md.before_after.length)+'</div></section>'}
 
+/* ================= shop ================= */
+const shopCats=()=>[...new Set(S.data.shop.products.map(x=>txt(x.category)).filter(Boolean))];
+function sqStatus(){const el=$('#sq-status');if(!el)return;
+ const show=(cls,t,sub)=>{const e=$('#sq-status');if(e){e.className='sq '+cls;e.innerHTML='<b>'+t+'</b><span>'+sub+'</span>'}};
+ if(S.sq){show(...S.sq);return}
+ fetch('/api/checkout?check=1',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+  S.sq=j.ready?(j.mode==='sandbox'?['test','Square test mode','Checkout works, but no real money is charged. Switch to the live key when you’re ready.']:['ok','✓ Connected to Square','Payments go to your Square account'+(j.location?' ('+esc(j.location)+')':'')+'.']):
+   j.error?['bad','Square key not working',esc(j.error)+' Ask Ziad to check the key in Netlify.']:['off','Online payments aren’t switched on yet','Customers can browse, but checkout stays off until Ziad adds your Square key in Netlify.'];show(...S.sq)})
+ .catch(()=>{S.sq=['off','Online payments aren’t switched on yet','Customers can browse, but checkout stays off until Ziad adds your Square key in Netlify.'];show(...S.sq)})}
+function vShop(){const sh=S.data.shop,o=sh.settings,P=sh.products;
+ const card=(x,i)=>{const pr=money(x.price);
+  return '<article class="tcard pcard'+(x.show===false?' off':'')+'" data-sort-item data-i="'+i+'"><div class="tph pph" data-drop="shop.products.'+i+'.photo">'+(x.photo?imgTag(x.photo):'<span class="ini">'+I.bag+'</span>')+
+   '<button class="pick" data-pick="shop.products.'+i+'.photo">'+(x.photo?'Change photo':'Add photo')+'</button><span class="dropmsg">Drop to use this photo</span>'+
+   '<button class="grip" data-grip aria-label="Drag to reorder '+esc(x.name)+'. Or use the arrow keys.">'+I.grip+'</button></div>'+
+   '<div class="tb">'+(x.brand?'<span class="pbrand">'+esc(x.brand)+'</span>':'')+'<h3>'+(esc(x.name)||'<i>Untitled product</i>')+'</h3><p>'+esc([x.size,x.category].filter(Boolean).join(' · '))+'</p>'+
+   '<div class="pmeta"><label><span class="sr">Price for '+esc(x.name)+'</span><input class="price" value="'+esc(x.price)+'" data-path="shop.products.'+i+'.price" data-money placeholder="Add price"></label>'+
+   (x.show===false?'<span class="tag off">Hidden</span>':x.online===false?'<span class="tag">In clinic only</span>':!(pr&&/^\$[\d,]+(\.\d\d)?$/.test(pr))?'<span class="tag off">Needs a price</span>':'<span class="tag okt">Sold online</span>')+'</div>'+
+   '<button class="btn ghost sm" data-act="editProd" data-i="'+i+'">Edit</button></div></article>'};
+ return '<header class="vh"><h1>Shop</h1><p>Add the products you sell. Customers add them to their bag on your website and pay on Square’s secure checkout page; the order and the money go straight to your Square account. Drag <span aria-hidden="true">⠿</span> to change the order.</p></header>'+
+ '<div class="sq off" id="sq-status"><b>Checking your Square connection…</b><span></span></div>'+
+ '<section class="card shopset"><h2>How customers get their order</h2>'+
+  '<div class="row2"><div><b>Pick up at the clinic</b><small>Free. Square lets you know about each new order.</small></div><button class="sw'+(o.pickup!==false?' on':'')+'" role="switch" aria-checked="'+(o.pickup!==false)+'" aria-label="Pick up at the clinic" data-toggle="shop.settings.pickup"><i></i></button></div>'+
+  '<div class="row2"><div><b>Shipping</b><small>The customer adds their address on Square’s checkout page.</small></div><button class="sw'+(o.shipping?' on':'')+'" role="switch" aria-checked="'+!!o.shipping+'" aria-label="Shipping" data-toggle="shop.settings.shipping"><i></i></button></div>'+
+  (o.shipping?'<div class="f2"><label class="f"><span>Shipping fee</span><input class="in" value="'+esc(o.shipping_fee)+'" data-path="shop.settings.shipping_fee" data-money placeholder="e.g. 15"><small>Leave empty to use the shipping rates set up in Square.</small></label><label class="f"><span>Free shipping over (optional)</span><input class="in" value="'+esc(o.free_shipping_over)+'" data-path="shop.settings.free_shipping_over" data-money placeholder="e.g. 150"></label></div>':'')+
+  (o.pickup===false&&!o.shipping?'<p class="warnline">Turn on at least one option. Until then, pickup is used.</p>':'')+
+ '</section>'+
+ '<section class="sec"><div class="sh"><div><h2>Products</h2><p>'+(P.length?'Only products with a price and “Sell online” turned on can be added to the bag.':'Your shop stays hidden on the website until you add your first product.')+'</p></div></div>'+
+ (P.length?'<div class="tgrid pgrid" data-sort="shop.products">'+P.map(card).join('')+'</div>':'')+
+ '<button class="add" data-act="addProd" style="max-width:420px;margin-top:18px">'+I.plus.replace('<svg','<svg width="20" height="20"')+' Add a product</button></section>'}
+function prodDrawer(){const i=S.edit.i,x=S.data.shop.products[i];if(!x)return closeDrawer();const p='shop.products.'+i,cats=shopCats();
+ return dHead(S.edit.isNew?'New product':'Edit product')+'<div class="db">'+
+  '<div class="slot" style="margin-bottom:18px"><span>Photo</span><button class="tim" style="aspect-ratio:1;max-width:220px;background:#fff" data-drop="'+p+'.photo" data-pick="'+p+'.photo" aria-label="Change product photo">'+(x.photo?imgTag(x.photo).replace('<img ','<img style="object-fit:contain;padding:8px" '):'<span class="none">'+I.photo+'Drop a photo or click to choose</span>')+'<span class="hover">'+(x.photo?'Change':'Choose')+'</span><span class="dropmsg">Drop to use this photo</span></button><small>A product photo on a white or plain background looks best.</small></div>'+
+  '<div class="f2"><label class="f"><span>Brand</span><input class="in" value="'+esc(x.brand)+'" data-path="'+p+'.brand" placeholder="e.g. SkinCeuticals"></label><label class="f"><span>Size</span><input class="in" value="'+esc(x.size)+'" data-path="'+p+'.size" placeholder="e.g. 30 ml"></label></div>'+
+  '<label class="f"><span>Product name</span><input class="in" value="'+esc(x.name)+'" data-path="'+p+'.name" placeholder="e.g. C E Ferulic"></label>'+
+  '<label class="f"><span>Price</span><input class="in" value="'+esc(x.price)+'" data-path="'+p+'.price" data-money placeholder="e.g. 220"><small>Before tax. HST (13%) is added at checkout.</small></label>'+
+  '<label class="f"><span>Category (optional)</span><input class="in" value="'+esc(x.category)+'" data-path="'+p+'.category" list="pcats" placeholder="e.g. Serums"><datalist id="pcats">'+cats.map(c=>'<option value="'+esc(c)+'">').join('')+'</datalist><small>With two or more categories, the shop shows filter buttons.</small></label>'+
+  '<label class="f"><span>Description</span><textarea class="in" rows="4" data-path="'+p+'.description" placeholder="A sentence or two about what it does and who it’s for.">'+esc(x.description)+'</textarea></label>'+
+  '<div class="box"><div class="row2"><div><b>Sell online</b><small>Turn off to show it as “Available in clinic” with no Add to bag button.</small></div><button class="sw'+(x.online!==false?' on':'')+'" role="switch" aria-checked="'+(x.online!==false)+'" aria-label="Sell online" data-toggle="'+p+'.online"><i></i></button></div></div>'+
+  '<div class="box"><div class="row2"><div><b>Show on the website</b><small>Turn off to hide it without deleting it.</small></div><button class="sw'+(x.show!==false?' on':'')+'" role="switch" aria-checked="'+(x.show!==false)+'" aria-label="Show on the website" data-toggle="'+p+'.show"><i></i></button></div></div>'+
+  '</div><div class="df"><button class="btn danger" data-act="delProd">Delete product</button><button class="btn" data-act="closeDrawer">Done</button></div>'}
+
 /* ================= clinic info ================= */
 function vClinic(){const s=S.data.settings,f=(k,l,ph,hint,attrs)=>'<label class="f"><span>'+l+'</span><input class="in" value="'+esc(s[k])+'" data-path="settings.'+k+'" placeholder="'+esc(ph)+'"'+(attrs||'')+'>'+(hint?'<small>'+hint+'</small>':'')+'</label>';
  return '<header class="vh"><h1>Clinic info</h1><p>Your contact details, address and booking policy, as shown across the website.</p></header>'+bannerCard()+
  '<div class="cgrid"><section class="card"><h2>Contact</h2>'+f('phone','Phone','519-630-3558','',' inputmode="tel"')+f('email','Email','hello@example.com','',' inputmode="email" autocapitalize="off"')+f('instagram','Clinic Instagram','skincollectiveclinic','Just the handle, without the @.',' autocapitalize="off"')+'</section>'+
  '<section class="card"><h2>Address</h2>'+f('address_line_1','Street','2386 Main Street East, Unit 5')+f('address_line_2','City, province, postal code','London, Ontario N6P 1A9')+'</section>'+
  '<section class="card"><h2>Booking</h2>'+f('booking_fee','Booking fee','$50 + tax','Shown in the booking steps.')+'<label class="f"><span>Cancellation notice (hours)</span><input class="in" type="number" min="0" inputmode="numeric" value="'+esc(s.cancellation_hours)+'" data-path="settings.cancellation_hours" data-type="int"></label></section>'+
- '<section class="card"><h2>Jane booking site</h2>'+f('booking_site','Jane web address','https://nurseshania.janeapp.com','Where all the “Book” buttons go.',' inputmode="url" autocapitalize="off"')+'</section></div>'}
+ '<section class="card"><h2>Jane booking site</h2>'+f('booking_site','Jane web address','https://nurseshania.janeapp.com','Where all the “Book” buttons go.',' inputmode="url" autocapitalize="off"')+'</section>'+
+ '<section class="card"><h2>Gift cards</h2>'+f('gift_cards_link','Square gift card link','https://squareup.com/gift/…','Shows a “Gift cards” button on the homepage and in the footer. Leave empty to hide it.',' inputmode="url" autocapitalize="off"')+'</section></div>'}
 
 /* ================= drawer ================= */
 const dHead=t=>'<div class="dh"><h2>'+esc(t)+'</h2><button class="close" data-act="closeDrawer" aria-label="Close">'+I.x+'</button></div>';
 function openDrawer(edit){S.edit=edit;const d=$('#drawer'),sc=$('#scrim');renderDrawer();d.hidden=false;sc.hidden=false;requestAnimationFrame(()=>{d.classList.add('show');sc.classList.add('show')});
  setTimeout(()=>{const f=$('.db input,.db textarea',d);if(f&&edit.isNew)f.focus()},260)}
-function renderDrawer(){if(!S.edit)return;const d=$('#drawer'),st=$('.db',d)?$('.db',d).scrollTop:0;d.innerHTML=S.edit.type==='treat'?treatDrawer():memberDrawer();const db=$('.db',d);if(db)db.scrollTop=st;$$('textarea.in',d).forEach(grow)}
+function renderDrawer(){if(!S.edit)return;const d=$('#drawer'),st=$('.db',d)?$('.db',d).scrollTop:0;d.innerHTML=S.edit.type==='treat'?treatDrawer():S.edit.type==='prod'?prodDrawer():memberDrawer();const db=$('.db',d);if(db)db.scrollTop=st;$$('textarea.in',d).forEach(grow)}
 function closeDrawer(silent){const e=S.edit;if(!e){return}
  if(e.type==='treat'){const L=S.data.services[e.c],t=L&&L[e.i];if(t&&e.isNew&&!txt(t.name)&&!txt(t.price))L.splice(e.i,1)}
  if(e.type==='member'){const m=members()[e.i];if(m){if(e.isNew&&!txt(m.name)&&!m.photo)members().splice(e.i,1);else if(!txt(m.first_name)&&txt(m.name)){m.first_name=firstOf(m)}}}
+ if(e.type==='prod'){const x=S.data.shop.products[e.i];if(x&&e.isNew&&!txt(x.name)&&!txt(x.price)&&!x.photo)S.data.shop.products.splice(e.i,1)}
  S.edit=null;const d=$('#drawer'),sc=$('#scrim');if(d){d.classList.remove('show');sc.classList.remove('show');setTimeout(()=>{if(!S.edit){d.hidden=true;sc.hidden=true;d.innerHTML=''}},260)}
  if(!silent)renderMain(true);updateBar()}
 
@@ -636,6 +703,9 @@ const ACT={
   members().splice(i,1);if(f)CATS.forEach(([c])=>S.data.services[c].forEach(t=>{t.offered_by=t.offered_by.filter(o=>txt(o.member)!==f)}));S.edit=null;closeDrawerHard();toast((f||'Team member')+' removed')},
  clearFace:()=>{members()[S.edit.i].face_photo='';changed();renderDrawer()},
  clearLogo:()=>{members()[S.edit.i].logo='';changed();renderDrawer()},
+ editProd:el=>openDrawer({type:'prod',i:+el.dataset.i}),
+ addProd:()=>{const P=S.data.shop.products;P.push(Object.assign(clone(PRODUCT_DEF),{id:'p-'+Date.now().toString(36)}));renderMain(true);openDrawer({type:'prod',i:P.length-1,isNew:true})},
+ delProd:async()=>{const i=S.edit.i,x=S.data.shop.products[i];if(!await ask('Delete this product?','“'+(txt(x.name)||'Untitled')+'” will be removed from your shop when you save. To hide it for now instead, turn off “Show on the website”.','Delete',true))return;S.data.shop.products.splice(i,1);S.edit=null;closeDrawerHard();toast('Product deleted')},
  closeDrawer:()=>closeDrawer(),
  rmItem:async el=>{const L=getP(el.dataset.list),i=+el.dataset.i;if(!await ask('Remove this?','It will be taken off your website when you save.','Remove',true))return;L.splice(i,1);changed();renderMain(true)},
  save:()=>save(),
@@ -724,7 +794,7 @@ async function handleFiles(target,kind,files,clear,el){
 function changed(){updateBar()}
 function summary(keys,ups){const parts=keys.map(k=>FILE_LABEL[k]);const ph=ups.filter(p=>!/^img\/videos\//.test(p)).length,vi=ups.length-ph;if(ph)parts.push(ph+' new photo'+(ph>1?'s':''));if(vi)parts.push(vi+' new video'+(vi>1?'s':''));return parts}
 function updateBar(){const b=$('#savebar');if(!b)return;const keys=dirtyKeys(),ups=pendingUploads(),dirty=keys.length||ups.length;
- const navMap={prices:['services'],team:['team'],media:['media'],clinic:['settings']};$$('[data-nav]').forEach(n=>n.classList.toggle('dirty',navMap[n.dataset.nav].some(k=>keys.includes(k))));
+ const navMap={prices:['services'],team:['team'],media:['media'],shop:['shop'],clinic:['settings']};$$('[data-nav]').forEach(n=>n.classList.toggle('dirty',navMap[n.dataset.nav].some(k=>keys.includes(k))));
  let cls='',html='';
  if(S.saving){html='<span class="spin"></span><div class="msg"><b>Publishing your changes…</b><span>'+esc(S.saving===true?'Please keep this page open.':S.saving)+'</span></div>'}
  else if(dirty){html='<div class="msg"><b>You have unsaved changes</b><span>'+esc(summary(keys,ups).join(' · '))+'</span></div><button class="btn ghost sm" data-act="discard">Undo all</button><button class="btn" data-act="save">Save &amp; publish</button>'}
@@ -737,7 +807,7 @@ async function save(){if(S.saving)return;const keys=dirtyKeys(),ups=pendingUploa
  const act=document.activeElement;if(act&&act.matches&&act.matches('[data-money]'))act.blur();
  S.status=null;S.saving=true;updateBar();
  try{
-  if(!DEMO){for(const k of keys){const j=await gh('/contents/'+FILES[k]+'?ref=main');if(j.sha!==S.sha[FILES[k]]){S.saving=false;updateBar();
+  if(!DEMO){for(const k of keys){let j;try{j=await gh('/contents/'+FILES[k]+'?ref=main')}catch(e){if(e.status!==404)throw e;j={sha:null}}if((j.sha||null)!==(S.sha[FILES[k]]||null)){S.saving=false;updateBar();
    if(!await ask('This was changed somewhere else','Your '+FILE_LABEL[k].toLowerCase()+' were updated from another device or the advanced editor after you opened this page. Saving now will replace that version with yours.','Save mine anyway',true)){return}S.saving=true;updateBar()}}}
   const files=ups.map(p=>({path:p,b64:S.uploads[p].b64})).concat(keys.map(k=>{const text=JSON.stringify(S.data[k],null,2)+'\n';return {path:FILES[k],b64:b64enc(text),text,k}}));
   const total=files.length;
@@ -765,7 +835,7 @@ async function boot(user){if(booted)return;booted=true;S.user=user;
  try{const ent=Object.entries(FILES),res=await Promise.all(ent.map(([,p])=>readFile(p)));
   ent.forEach(([k,p],i)=>{let d={};try{d=JSON.parse(res[i].text)}catch(e){}S.data[k]=normalize(k,d);S.orig[k]=JSON.stringify(S.data[k]);S.sha[p]=res[i].sha})}
  catch(err){booted=false;$('#app').innerHTML='<div class="login"><div class="card"><img src="/img/badge.svg" alt=""><h1>Can’t load</h1><p>'+(err.status===401||err.status===403?'Your account doesn’t have access to edit the website yet. Ask Ziad to check your invite.':'The dashboard couldn’t load your website’s content. Check your internet connection and refresh the page.')+'</p><button class="btn" onclick="location.reload()">Refresh</button></div></div>';return}
- const h=location.hash.slice(1);if(['prices','team','media','clinic'].includes(h))S.view=h;
+ const h=location.hash.slice(1);if(['prices','team','media','shop','clinic'].includes(h))S.view=h;
  shell()}
 if(DEMO){window.__S=S;boot({email:'demo@localhost',user_metadata:{full_name:'Shania Burger'}})}
 else if(window.netlifyIdentity){const ni=window.netlifyIdentity;let seen=false;

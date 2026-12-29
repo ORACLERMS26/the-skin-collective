@@ -1,0 +1,4 @@
+# The site itself needs no build step. This only tells Netlify where the
+# online-shop checkout function lives (netlify/functions/checkout.mjs).
+[functions]
+  directory = "netlify/functions"
